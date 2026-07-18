@@ -3,22 +3,33 @@ package com.myAgeEducation.cbseClass3.maths.divisions.facts;
 public enum DivisionFactType
 {
     BASIC_DIVISION,
-
     DIVIDE_BY_ONE,
-
     DIVIDE_BY_SELF,
-
     MISSING_DIVISOR,
-
     MISSING_QUOTIENT,
-
     IDENTIFY_DIVISOR,
-
     IDENTIFY_DIVIDEND,
-
     IDENTIFY_QUOTIENT,
-
     PAIRS,
+    FACT_FAMILY,
 
-    FACT_FAMILY
+    // ---------- Picture Questions ----------
+
+    PICTURE_IDENTIFY_DIVIDEND,
+
+    PICTURE_IDENTIFY_DIVISOR,
+
+    PICTURE_IDENTIFY_QUOTIENT,
+
+    PICTURE_MISSING_DIVIDEND,
+
+    PICTURE_MISSING_DIVISOR,
+
+    PICTURE_MISSING_QUOTIENT,
+
+    PICTURE_MATCH_EQUATION,
+
+    PICTURE_FIND_MISTAKE,
+
+    PICTURE_COMPLETE_LONG_DIVISION
 }

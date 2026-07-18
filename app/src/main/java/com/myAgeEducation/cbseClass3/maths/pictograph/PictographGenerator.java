@@ -61,58 +61,29 @@ public class PictographGenerator
                             "Bus,Bicycle, Car, Walking",
                             "student",
                             "students",
-
-                            // MOST
                             "Which mode of transport is used by the most students?",
-
-                            // FEWEST
                             "Which mode of transport is used by the fewest students?",
-
-                            // TOTAL_IN_CATEGORY
                             "How many students travel to school by %s?",
-
-                            // MORE_THAN
                             "How many more students travel by %s than by %s?",
-
-                            // TOTAL_TWO_CATEGORIES
                             "How many students travel by %s and %s altogether?",
-
-                            // SAME_VALUE
                             "Which two modes of transport are used by the same number of students?",
-
-                            // TOTAL_ALL
                             "How many students are represented in total?",
                             "PNG_VEHICLE,SQUARE,STAR,CIRCLE,DIAMOND,HEART"
                     ),
                     new PictographScenario(
                             "LIBRARYBOOKS",
-
                             "The pictograph shows the number of different types of story books in a library.",
                             "Fairy Tales,Adventure, Animal Stories,Mystery",
                             "book",
                             "books",
-
-                            // MOST
                             "Which type has the most books?",
-
-                            // FEWEST
                             "Which type has the fewest books?",
-
-                            // TOTAL_IN_CATEGORY
                             "How many %s books are there?",
-
-                            // MORE_THAN
                             "How many more %s books are there than %s books?",
-
-                            // TOTAL_TWO_CATEGORIES
                             "How many %s and %s books are there altogether?",
-
-                            // SAME_VALUE
                             "Which two types have the same number of books?",
-
-                            // TOTAL_ALL
                             "How many books are there altogether?",
-                            "BOOK,COLOR_BOOK,PNG_BOOK,SQUARE,STAR,CIRCLE,DIAMOND,HEART"
+                            "BOOK,COLOR_BOOK,PNG_BOOK,SQUARE,STAR,CIRCLE,PNG_BOOK,PNG_BOOK"
                     ),
                     new PictographScenario(
                             "BIRDS",
@@ -120,27 +91,14 @@ public class PictographGenerator
                             "Sparrows,Parrots,Crows,Pigeons",
                             "bird",
                             "birds",
-                            // MOST
                             "Which bird was seen the most?",
-
-                            // FEWEST
                             "Which bird was seen the least?",
-
-                            // TOTAL_IN_CATEGORY
                             "How many %s were seen?",
-
-                            // MORE_THAN
                             "How many more %s were seen than %s?",
-
-                            // TOTAL_TWO_CATEGORIES
                             "How many %s and %s were seen altogether?",
-
-                            // SAME_VALUE
                             "Which two types of birds were seen in equal numbers?",
-
-                            // TOTAL_ALL
                             "What is the total number of birds seen?",
-                            "PNG_BIRD,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
+                            "PNG_BIRD,PNG_BIRD,STAR,CIRCLE,TRIANGLE,PNG_BIRD"
                     ),
 
                     new PictographScenario(

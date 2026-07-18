@@ -54,6 +54,8 @@ import com.myAgeEducation.cbseClass3.maths.datetimecalendar.ClockTime;
 import com.myAgeEducation.cbseClass3.maths.datetimecalendar.QuestionTemplate;
 import com.myAgeEducation.cbseClass3.maths.datetimecalendar.TimeGenerator;
 import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionFactQuestionGenerator;
+import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionPictureImageGenerator;
+import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionPictureQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.divisions.story.DivisionStoryQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.fractions.FractionAgeQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.fractions.FractionChoiceGenerator;
@@ -89,6 +91,8 @@ import com.myAgeEducation.cbseClass3.maths.skipcounting.SkipCountingQuestionGene
 import com.myAgeEducation.cbseClass3.maths.standardform.StandardFormQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.subtractions.SubtractionFactQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.subtractions.SubtractionStoryQuestionGenerator;
+import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeParser;
+import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeType;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.io.BufferedWriter;
@@ -108,6 +112,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.Timer;
@@ -625,12 +630,25 @@ public class QuestionPage extends Activity
 			//return;
 		}
 
-		if(imageData.contains("BARCHART_"))
+		Map<String, String> values = ImageCodeParser.parse(imageData);
+
+        if (values.get("TYPE").equals(ImageCodeType.DIVISION)) {
+			Bitmap bitmap = DivisionPictureImageGenerator.generate(imageData);
+			img.setImageBitmap(bitmap);
+			img.setVisibility(View.VISIBLE);
+			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+        }
+
+		else if(imageData.contains("BARCHART_"))
 		{
 			Bitmap bitmap = BarChartImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
 			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+		}
+		else if(imageData.contains(""))
+		{
+
 		}
 		else if(imageData.contains("TABLE_"))
 		{
@@ -1458,12 +1476,17 @@ public class QuestionPage extends Activity
 		  }
 	  }
 
-	  //question.setQuestion("number_in_standard_form_type"); //todo:
+	  //question.setQuestion("division_picture_type"); //todo:
 
 	  if(question.getQuestion().contains("barchart_type"))
 	  {
 		  question = BarChartQuestionGenerator.generateQuestion();
 	  }
+
+	  /*else if(question.getQuestion().contains("division_picture_type"))
+	  {
+		  question = DivisionPictureQuestionGenerator.generateQuestion();
+	  }*/
 
 	  else if(question.getQuestion().contains("subtraction_type"))
 	  {
@@ -1477,11 +1500,17 @@ public class QuestionPage extends Activity
 
 	  else if(question.getQuestion().contains("division_type"))
 	  {
-		  if(RANDOM.nextBoolean()) {
-			  question = DivisionStoryQuestionGenerator.generateQuestion();
+		  int number = RANDOM.nextInt(100);
+		  if(number < 10)
+		  {
+			  question = DivisionPictureQuestionGenerator.generateQuestion();
+		  }
+		  else if(number < 30)
+		  {
+			  question = DivisionFactQuestionGenerator.generateQuestion();
 		  }
 		  else {
-			  question = DivisionFactQuestionGenerator.generateQuestion();
+			  question = DivisionStoryQuestionGenerator.generateQuestion();
 		  }
 	  }
 
