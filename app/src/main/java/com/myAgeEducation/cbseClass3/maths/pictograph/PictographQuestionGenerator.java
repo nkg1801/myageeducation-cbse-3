@@ -217,20 +217,9 @@ public class PictographQuestionGenerator
 
             case MOST:
             {
-                int categoryIndex =
-                        getCategoryWithMostIcons(data);
-
-
-                questionText =
-                        data.scenario.introduction
-                                + " As per the pictograph, "
-                                + data.scenario.mostQuestion;
-
-
-                correctAnswer =
-                        data.getLabel(
-                                categoryIndex);
-
+                int categoryIndex = getCategoryWithMostIcons(data);
+                questionText = data.scenario.introduction + " As per the pictograph, " + data.scenario.mostQuestion;
+                correctAnswer = data.getLabel(categoryIndex);
                 break;
             }
 
@@ -246,56 +235,25 @@ public class PictographQuestionGenerator
 
             case TOTAL_TWO_CATEGORIES:
             {
-                int[] categories =
-                        getTwoDifferentCategories(data);
-
-                int firstIndex =
-                        categories[0];
-
-                int secondIndex =
-                        categories[1];
-
-                int firstValue =
-                        data.getValueForCategory(firstIndex);
-
-                int secondValue =
-                        data.getValueForCategory(secondIndex);
-
-                questionText =
-                        data.scenario.introduction
-                                + " "
-                                + String.format(
-                                data.scenario.totalTwoCategoriesTemplate,
-                                data.getLabel(firstIndex),
-                                data.getLabel(secondIndex));
-
-                correctAnswer =
-                        String.valueOf(
-                                firstValue + secondValue);
-
+                int[] categories = getTwoDifferentCategories(data);
+                int firstIndex = categories[0];
+                int secondIndex = categories[1];
+                int firstValue = data.getValueForCategory(firstIndex);
+                int secondValue = data.getValueForCategory(secondIndex);
+                questionText = data.scenario.introduction + " " + String.format(data.scenario.totalTwoCategoriesTemplate, data.getLabel(firstIndex), data.getLabel(secondIndex));
+                correctAnswer = String.valueOf(firstValue + secondValue);
                 break;
             }
 
             case TOTAL_ALL:
             {
                 int total = 0;
-
-                for (int i = 0;
-                     i < data.iconCounts.length;
-                     i++)
+                for (int i = 0; i < data.iconCounts.length; i++)
                 {
-                    total +=
-                            data.getValueForCategory(i);
+                    total += data.getValueForCategory(i);
                 }
-
-                questionText =
-                        data.scenario.introduction
-                                + " "
-                                + data.scenario.totalAllQuestion;
-
-                correctAnswer =
-                        String.valueOf(total);
-
+                questionText = data.scenario.introduction + " " + data.scenario.totalAllQuestion;
+                correctAnswer = String.valueOf(total);
                 break;
             }
 
@@ -388,7 +346,7 @@ public class PictographQuestionGenerator
 
             Collections.addAll(
                     options,
-                    questionData.pictographData.labels);
+                    questionData.pictographData.getLabels());
 
             Collections.shuffle(options);
 
@@ -450,16 +408,19 @@ public class PictographQuestionGenerator
     private static String[] generateSameValueOptions(PictographQuestionData questionData)
     {
         PictographData data = questionData.pictographData;
+        PictographScenario pictographScenario = data.scenario;
 
         Set<String> options = new LinkedHashSet<>();
 
         // Always add the correct answer first
         options.add(questionData.correctAnswer);
 
+
+
         // Generate every possible pair
-        for (int i = 0; i < data.labels.length; i++)
+        for (int i = 0; i < data.getLabelCount(); i++)
         {
-            for (int j = i + 1; j < data.labels.length; j++)
+            for (int j = i + 1; j < data.getLabelCount(); j++)
             {
                 String option = data.getLabel(i) + " and " + data.getLabel(j);
 
@@ -551,24 +512,6 @@ public class PictographQuestionGenerator
 
     // IMAGE CODE
 
-    private static String createImageCodeOld(PictographData data)
-    {
-        StringBuilder code = new StringBuilder("PICTOGRAPH");
-        code.append("_").append(data.scenario.scenarioCode);
-
-        // This is where getCode() is used
-        code.append("_").append(data.iconType.getCode());
-
-        code.append("_").append(data.valuePerIcon);
-
-        for (int iconCount : data.iconCounts)
-        {
-            code.append("_").append(iconCount);
-        }
-
-        return code.toString();
-    }
-
     private static String createImageCode(
             PictographData data)
     {
@@ -586,10 +529,10 @@ public class PictographQuestionGenerator
 
         // Number of categories
         code.append("_")
-                .append(data.labels.length);
+                .append(data.getLabelCount());
 
         // Store actual labels
-        for (String label : data.labels)
+        for (String label : data.getLabels())
         {
             code.append("_")
                     .append(label);

@@ -11,14 +11,14 @@ public class PersonNameUtil
 
     private static final String[] MALE_NAMES =
             {
-                    "Aarav", "Aayush", "Ajay", "Akash", "Amit", "Amol", "Animesh", "Ankur", "Arjun", "Arnab",
+                    "Aarav", "Aayush", "Ajay", "Akash", "Amar", "Amit", "Amol", "Animesh", "Ankur", "Anthony", "Arjun", "Arnab",
                     "Abhay",  "Aditya", "Aman", "Amar", "Amrit", "Ananth", "Anil", "Anirudh", "Ankit",
                     "Arjun", "Arun", "Ashish", "Atul", "Ayan",
                     "Benny", "Biman", "Bijo",
                     "Dev", "Deb", "Dheeraj", "Dinesh",
                     "Ganesh", "Gaurav", "Gautam", "Giridhar", "Girish", "Gopal", "Gyanesh",
                     "Hari", "Harish", "Hitesh", "Hrithik",
-                    "Jonh", "Jitin",
+                    "Johny", "Jitendra", "Jitender", "Jitin",
                     "Ishana", "Iswar",
                     "Kabir", "Kapil", "Karan", "Kartik", "Kiran", "Kishan", "Kripa", "Krishna",
                     "Madhav", "Manish", "Manjunath", "Manoj", "Mohan", "Mohit",

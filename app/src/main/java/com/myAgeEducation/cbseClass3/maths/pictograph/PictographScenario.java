@@ -1,10 +1,13 @@
 package com.myAgeEducation.cbseClass3.maths.pictograph;
 
+import android.text.TextUtils;
+
 public class PictographScenario
 {
     public String scenarioCode;
     public String introduction;
-    public String[] labels;
+    private String labels;
+    private transient String[] parsedLabels;
     public String itemName;
     public String pluralItemName;
     public String mostQuestion;
@@ -26,7 +29,7 @@ public class PictographScenario
     public PictographScenario(
             String scenarioCode,
             String introduction,
-            String[] labels,
+            String labels,
             String itemName,
             String pluralItemName,
             String mostQuestion,
@@ -54,4 +57,37 @@ public class PictographScenario
 
         this.allowedIconTypes = allowedIconTypes;
     }
+
+    public String[] getLabels()
+    {
+        if (parsedLabels == null)
+        {
+            if(labels == null)
+            {
+                return parsedLabels;
+            }
+            parsedLabels = labels.split("\\s*,\\s*");
+        }
+
+        return parsedLabels;
+    }
+
+    public void setLabels(String[] labels)
+    {
+        this.labels = TextUtils.join(",", labels);
+
+        // VERY IMPORTANT
+        this.parsedLabels = null;
+    }
+
+    public String getLabel(int index)
+    {
+        return getLabels()[index];
+    }
+
+    public int getLabelCount()
+    {
+        return getLabels().length;
+    }
+
 }

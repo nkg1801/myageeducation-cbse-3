@@ -5,6 +5,8 @@ import static com.myAgeEducation.cbseClass3.maths.utils.PersonNameUtil.getDiffer
 
 import com.myAgeEducation.cbseClass3.Util;
 import com.myAgeEducation.cbseClass3.maths.utils.ColorUtils;
+import com.myAgeEducation.cbseClass3.maths.utils.VehicleNameUtil;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -25,7 +27,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "BOOKSREAD",
                             "The pictograph shows the number of books read in a month by a group of students.",
-                            new String[] { "Riya", "Maya", "Piya", "Priya" },
+                            "Riya,Maya,Piya,Priya",
                             "book",
                             "books",
                             "Who read the most books?",
@@ -49,7 +51,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "FAVORITEFRUITS",
                             "The pictograph shows the favourite fruits of a group of students.",
-                            new String[] { "Apple", "Orange", "Mango", "Banana" },
+                            "Apple,Orange,Mango,Banana",
                             "fruit",
                             "fruits",
                             "Which fruit is liked by the most students?",
@@ -71,11 +73,9 @@ public class PictographGenerator
                             }
                     ),
                     new PictographScenario(
-                            "TRANSPORT",
+                            "SCHOOLTRANSPORT",
                             "The pictograph shows how students travel to school.",
-
-                            new String[] { "Bus", "Bicycle", "Car", "Walking" },
-
+                            "Bus,Bicycle, Car, Walking",
                             "student",
                             "students",
 
@@ -113,15 +113,7 @@ public class PictographGenerator
                             "LIBRARYBOOKS",
 
                             "The pictograph shows the number of different types of story books in a library.",
-
-                            new String[]
-                                    {
-                                            "Fairy Tales",
-                                            "Adventure",
-                                            "Animal Stories",
-                                            "Mystery"
-                                    },
-
+                            "Fairy Tales,Adventure, Animal Stories,Mystery",
                             "book",
                             "books",
 
@@ -160,15 +152,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "BIRDS",
                             "The pictograph shows the number of different birds seen in a park.",
-                            /*new String[]
-                                    {
-                                            "Sparrows",
-                                            "Parrots",
-                                            "Crows",
-                                            "Pigeons"
-                                    },*/
-                            //getBirdNames(4),
-                            null,
+                            "Sparrows,Parrots,Crows,Pigeons",
                             "bird",
                             "birds",
                             // MOST
@@ -205,7 +189,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "BAGS",
                             "The pictograph shows the number of students having different coloured school bags.",
-                            null,
+                            "Green,Red,Pink,Yellow",
                             "student",
                             "students",
                             // MOST
@@ -235,7 +219,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "TREES",
                             "The pictograph shows the number of trees planted by four classes.",
-                            null,
+                            "20,35,67,98",
                             "tree",
                             "trees",
                             "Which class planted the most trees?",
@@ -256,7 +240,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "PETS",
                             "The pictograph shows the number of different pets.",
-                            null,
+                            "Dog,Cat,Rabbit,Fish",
                             "pet",
                             "pets",
 
@@ -293,15 +277,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "ICECREAM",
                             "The pictograph shows the number of ice-creams sold during a recent fair at your school.",
-
-                            new String[]
-                                    {
-                                            "Vanilla",
-                                            "Chocolate",
-                                            "Strawberry",
-                                            "Mango"
-                                    },
-
+                            "Vanilla,Chocolate,Strawberry,Mango",
                             "ice-cream",
                             "ice-creams",
 
@@ -336,7 +312,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "BOOKS",
                             "The pictograph shows the number of books read by four students.",
-                            null,
+                            "Manas,Parag,Jitin,Maya",
                             "book",
                             "books",
                             // MOST
@@ -372,7 +348,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "CLASSES",
                             "The pictograph shows the number of students in four classes.",
-                            null,
+                            "Class-1,Class-2,Class-3,Class-4",
 
                             "student",
                             "students",
@@ -408,7 +384,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "FRUITS",
                             "The pictograph shows the number of fruits sold at a fruit shop.",
-                            null,
+                            "Banana,Mango,Apple,Orange",
 
                             "fruit",
                             "fruits",
@@ -444,7 +420,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "SPORTS",
                             "The pictograph shows the favourite sports of a group of students.",
-                            null,
+                            "Football,Cricket,Hockey,Tennis", //keeping some default values.. it is required as the replacement logic may not execute because of non-existence switch case
                             "student",
                             "students",
                             // MOST
@@ -606,42 +582,10 @@ public class PictographGenerator
 
         PictographIconType iconType = allowedTypes[RANDOM.nextInt(allowedTypes.length)];
 
-        // replace existing labels with random labels
-        String[] labels = generateLabels(scenario.scenarioCode);
+        // replace existing labels with random labels.
+        String[] labels = generateLabels(scenario.scenarioCode, scenario.getLabels());
 
-        /*switch (scenario.scenarioCode)
-        {
-            case "BIRDS":
-                labels = getBirdNames(4);
-                break;
-
-            case "BOOKS":
-            case "BOOKSREAD":
-                labels = getDifferentNames(4);
-                break;
-
-            case "SPORTS":
-                labels = getSportsNames(4);
-                break;
-
-            case "FRUITS":
-            case "FAVORITEFRUITS":
-                labels = getFruitNames(4);
-                break;
-
-            case "CLASSES":
-            case "TREES":
-                labels = getClassNames(4);
-                break;
-
-            case "PETS":
-                labels = getPetNames(4);
-                break;
-
-            case "BAGS":
-                labels = ColorUtils.getColorNames(4);
-                break;
-        }*/
+        scenario.setLabels(labels);
 
         int categoryCount = labels.length;
         int[] iconCounts = new int[categoryCount];
@@ -689,10 +633,10 @@ public class PictographGenerator
             }
         }
 
-        return new PictographData(valuePerIcon, iconCounts, scenario, iconType, labels);
+        return new PictographData(valuePerIcon, iconCounts, scenario, iconType);
     }
 
-    static String[] generateLabels(String scenarioCode)
+    static String[] generateLabels(String scenarioCode, String[] existingLabels)
     {
         switch (scenarioCode)
         {
@@ -720,8 +664,11 @@ public class PictographGenerator
             case "BAGS":
                 return ColorUtils.getColorNames(4);
 
+            case "SCHOOLTRANSPORT":
+                return VehicleNameUtil.getDifferentVehicles(4);
+
             default:
-                return getBirdNames(4);
+                return existingLabels;
         }
     }
 }
