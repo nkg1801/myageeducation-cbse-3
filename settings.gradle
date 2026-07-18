@@ -1,0 +1,2 @@
+include ':app',':cbsecommon_aar-release'
+//project(':cbsecommon').projectDir = new File(settingsDir, '../cbsecommon')

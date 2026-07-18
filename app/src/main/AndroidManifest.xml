@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".CbseApplication"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        >
+
+        <!--
+             admob metadata is the requirement of the future AdMob SDK and is not required now
+              To make it future-proof, it is included with Ver 1.3
+               ca-app-pub-4837855590190532~4082335009 is APP ID of CBSE-3 in AdMob
+        -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-4837855590190532~4082335009"/>
+
+        <activity
+            android:name=".QuestionPage"
+            android:label="Test"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">
+        </activity>
+        <activity
+            android:name=".SupportiveTextLargeView"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">
+        </activity>
+
+
+        <activity
+            android:name=".SubjectList"
+            android:exported="true"
+            android:label="@string/title_activity_main"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".Chapters"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">
+        </activity>
+        <activity
+            android:name=".TestReport"
+            android:label="@string/title_test_report"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".ScoreHistory"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".Settings"
+            android:label="@string/title_settings"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".SettingsActivity"
+            android:label="@string/title_settings"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <!--<activity
+            android:name="com.myAgeEducation.cbseClass8.PointSettings"
+            android:label="Points Settings"
+            android:screenOrientation="portrait">
+        </activity>-->
+        <activity
+            android:name=".RewardsTable"
+            android:label="Rewards"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".PointsTable"
+            android:label="Points Table"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".StartMode"
+            android:label="Start Mode"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+
+        <!--<activity
+            android:name="com.myAgeEducation.cbseClass8.Registration"
+            android:label="Contest Registration Form"
+            android:screenOrientation="portrait">
+        </activity>-->
+
+        <!--<activity
+            android:name="com.myAgeEducation.cbseClass8.NewUpdateRegistration"
+            android:label="New/Update Registration"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name="com.myAgeEducation.cbseClass8.UpdateRegistration"
+            android:label="Registration Update Form"
+            android:screenOrientation="portrait">
+        </activity>-->
+        <activity
+            android:name=".ContestRules"
+            android:label="Contest Rules"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".PrizeList"
+            android:label="Prize list"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".ContestChapters"
+            android:label="Test Info"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+        <activity
+            android:name=".WinnerList"
+            android:label="Winner List"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+
+
+        <activity
+            android:name=".PrivacyPolicy"
+            android:label="Privacy Policy"
+            android:exported="false"
+            android:screenOrientation="portrait">
+        </activity>
+
+
+        <service android:name=".MyFirebaseMessagingService"
+                 android:exported="false"
+                 android:stopWithTask="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

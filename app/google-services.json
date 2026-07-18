@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "317330942790",
+    "firebase_url": "https://cbse-3-f4476.firebaseio.com",
+    "project_id": "cbse-3-f4476",
+    "storage_bucket": "cbse-3-f4476.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:317330942790:android:b4ff53c0129a851405d347",
+        "android_client_info": {
+          "package_name": "com.myAgeEducation.cbseClass3"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "317330942790-8c4gil6fcvlhd6dpoiol7b9j08gvf0hi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.myAgeEducation.cbseClass3",
+            "certificate_hash": "cf319acab807f07d34d574e5afdab8c3e7312c16"
+          }
+        },
+        {
+          "client_id": "317330942790-rh08rmdaerocbk0tg1t3hqt58ip0bm04.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4lX0gcYs7DGEXQQNq19NZycu7U1qzYEs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "317330942790-rh08rmdaerocbk0tg1t3hqt58ip0bm04.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

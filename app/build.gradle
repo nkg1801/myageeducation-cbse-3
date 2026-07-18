@@ -1,0 +1,85 @@
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
+
+android {
+    compileSdkVersion 37
+    namespace "com.myAgeEducation.cbseClass3"
+
+    /*Version details
+        55 (5.5) - other modules question generation code included
+        54 (5.4) - new shapes like PENTAGON, HEXAGON and EQUILATERALTRIANGLE added for fraction type questions
+        53 (5.3) - hardcoded question on fraction type removed - it was hardcoded for testing
+        52 (5.2) - fraction generator code included
+        51 (5.1) - login related activity deleted - selected YES for collecting user data and filled the rest of the questioner related to that
+        50 (5.0) - Android Id removed - publish rejected by playstore due to data safety policy
+        49 (4.9) - Q set changed to 21-29.. clock and calendar generator code included .. qset moved to v49 in firebase - publish rejected due to android id
+        48 (4.8) - same as 47
+    	47 (4.7) - update to new sdk - release discarded
+        46 (4.6) - for Ad policy violation
+        45 (4.5) - Cue maths ads removed
+        44 (2.9): CueMaths Olympiad ad included
+        43 (2.8): cue math ad image to the local drawable folder to save firebase bandwidth
+        42 (2.7): Moving the app to its own firebase project
+        41 (2.6): Third party add included in the Chapters Activity
+        40 (2.5): - GetMore to get data from cloud database
+      */
+
+    defaultConfig {
+        applicationId "com.myAgeEducation.cbseClass3"
+        minSdkVersion 26
+        targetSdkVersion 37
+        multiDexEnabled true
+        versionCode 55
+        versionName "5.5"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../MySchoolMyTest_1.jks")
+            storePassword "duliajan"
+            keyAlias "myschoolmytest"
+            keyPassword "duliajan"
+        }
+    }
+
+    buildTypes {
+
+        release {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+}
+
+dependencies {
+    implementation project(':cbsecommon_aar-release')
+    implementation 'androidx.compose.ui:ui-graphics:1.11.4'
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.legacy:legacy-support-v13:1.0.0'
+    implementation 'com.google.android.gms:play-services-ads:25.4.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.google.firebase:firebase-database:22.0.1'
+    //implementation 'com.google.firebase:firebase-auth:24.1.0'
+    //implementation 'com.google.firebase:firebase-messaging:25.1.0'
+    implementation 'com.squareup.picasso:picasso:2.71828' // do not change this, it creates some problems - Nand
+}
+
+android {
+    packaging {
+        resources {
+            excludes += 'META-INF/LICENSE'
+            excludes += 'META-INF/NOTICE'
+        }
+    }
+}
