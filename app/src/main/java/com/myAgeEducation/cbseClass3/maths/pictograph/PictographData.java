@@ -1,5 +1,7 @@
 package com.myAgeEducation.cbseClass3.maths.pictograph;
 
+import java.util.Random;
+
 public class PictographData
 {
     public int valuePerIcon;

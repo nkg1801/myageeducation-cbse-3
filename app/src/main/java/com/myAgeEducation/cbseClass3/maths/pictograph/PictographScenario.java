@@ -2,6 +2,8 @@ package com.myAgeEducation.cbseClass3.maths.pictograph;
 
 import android.text.TextUtils;
 
+import java.util.Random;
+
 public class PictographScenario
 {
     public String scenarioCode;
@@ -19,7 +21,11 @@ public class PictographScenario
     public String sameValueTemplate;
     public String totalAllQuestion;
 
-    public PictographIconType[] allowedIconTypes;
+    //public PictographIconType[] allowedIconTypes;
+
+    private String allowedIconTypes;
+
+    private transient PictographIconType[] parsedAllowedIconTypes;
 
     public PictographScenario()
     {
@@ -39,7 +45,7 @@ public class PictographScenario
             String totalTwoCategoriesTemplate,
             String sameValueTemplate,
             String totalAllQuestion,
-            PictographIconType[] allowedIconTypes)
+            String allowedIconTypes)
     {
         this.scenarioCode = scenarioCode;
         this.introduction = introduction;
@@ -88,6 +94,38 @@ public class PictographScenario
     public int getLabelCount()
     {
         return getLabels().length;
+    }
+
+    public PictographIconType[] getAllowedIconTypes()
+    {
+        if (parsedAllowedIconTypes == null)
+        {
+            String[] values = allowedIconTypes.split("\\s*,\\s*");
+
+            parsedAllowedIconTypes =
+                    new PictographIconType[values.length];
+
+            for (int i = 0; i < values.length; i++)
+            {
+                parsedAllowedIconTypes[i] = PictographIconType.valueOf(values[i]);
+            }
+        }
+
+        return parsedAllowedIconTypes;
+    }
+
+    public void setAllowedIconTypes(String allowedIconTypes)
+    {
+        this.allowedIconTypes = allowedIconTypes;
+
+        parsedAllowedIconTypes = null;
+    }
+
+    public PictographIconType getRandomAllowedIconType()
+    {
+        PictographIconType[] types = getAllowedIconTypes();
+
+        return types[new Random().nextInt(types.length)];
     }
 
 }

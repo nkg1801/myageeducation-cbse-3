@@ -37,15 +37,7 @@ public class PictographGenerator
                             "How many books were read by %s and %s altogether?",
                             "Which two students read the same number of books?",
                             "How many books were read by all four students together?",
-                            new PictographIconType[] {
-                                    PictographIconType.BOOK,
-                                    PictographIconType.COLOR_BOOK,
-                                    PictographIconType.PNG_BOOK,
-                                    PictographIconType.SQUARE,
-                                    PictographIconType.STAR,
-                                    PictographIconType.CIRCLE,
-                                    PictographIconType.DIAMOND
-                            }
+                            "BOOK,COLOR_BOOK,PNG_BOOK,SQUARE,STAR,CIRCLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -61,16 +53,7 @@ public class PictographGenerator
                             "How many students like %s and %s altogether?",
                             "Which two fruits are liked by the same number of students?",
                             "What is the total number of students represented in the pictograph?",
-                            new PictographIconType[] {
-                                    PictographIconType.FRUIT,
-                                    PictographIconType.COLOR_APPLE,
-                                    PictographIconType.CIRCLE,
-                                    PictographIconType.STAR,
-                                    PictographIconType.DIAMOND,
-                                    PictographIconType.HEART,
-                                    PictographIconType.TRIANGLE,
-                                    PictographIconType.PNG_FRUIT
-                            }
+                            "FRUIT,COLOR_APPLE,SQUARE,STAR,CIRCLE,DIAMOND,PNG_FRUIT,HEART"
                     ),
                     new PictographScenario(
                             "SCHOOLTRANSPORT",
@@ -99,15 +82,7 @@ public class PictographGenerator
 
                             // TOTAL_ALL
                             "How many students are represented in total?",
-
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.PNG_VEHICLE,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.TRIANGLE
-                                    }
+                            "PNG_VEHICLE,SQUARE,STAR,CIRCLE,DIAMOND,HEART"
                     ),
                     new PictographScenario(
                             "LIBRARYBOOKS",
@@ -137,17 +112,7 @@ public class PictographGenerator
 
                             // TOTAL_ALL
                             "How many books are there altogether?",
-
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.BOOK,
-                                            PictographIconType.COLOR_BOOK,
-                                            PictographIconType.PNG_BOOK,
-                                            PictographIconType.SQUARE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.DIAMOND
-                                    }
+                            "BOOK,COLOR_BOOK,PNG_BOOK,SQUARE,STAR,CIRCLE,DIAMOND,HEART"
                     ),
                     new PictographScenario(
                             "BIRDS",
@@ -175,15 +140,7 @@ public class PictographGenerator
 
                             // TOTAL_ALL
                             "What is the total number of birds seen?",
-
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.PNG_BIRD,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.TRIANGLE
-                                    }
+                            "PNG_BIRD,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -206,14 +163,7 @@ public class PictographGenerator
                             "Which two bag colours are equally popular?",
                             // TOTAL_ALL
                             "How many students are shown in total?",
-
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.PNG_BAG,
-                                            PictographIconType.SQUARE,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.TRIANGLE
-                                    }
+                            "PNG_BAG,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -229,12 +179,7 @@ public class PictographGenerator
                             "How many trees did %s and %s plant altogether?",
                             "Which two classes planted the same number of trees?",
                             "What is the total number of trees planted?",
-
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.TREE,
-                                            PictographIconType.TRIANGLE
-                                    }
+                            "TREE,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -264,14 +209,7 @@ public class PictographGenerator
 
                             // TOTAL_ALL
                             "What is the total number of pets?",
-
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.TRIANGLE,
-                                            PictographIconType.PNG_PETS
-                                    }
+                            "PNG_PETS,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -295,18 +233,7 @@ public class PictographGenerator
                             "Which two flavours of ice-cream were sold in equal numbers?",
                             // TOTAL_ALL
                             "What is the total number of ice-creams sold?",
-
-                            // ICE-CREAM
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.ICE_CREAM,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.HEART,
-                                            PictographIconType.TRIANGLE,
-                                            PictographIconType.PNG_ICE_CREAM
-                                    }
+                            "ICE_CREAM,PNG_ICE_CREAM,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -329,20 +256,7 @@ public class PictographGenerator
                             "Which two students read the same number of books?",
                             // TOTAL_ALL
                             "What is the total number of books read by all four students?",
-
-                            // BOOKS
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.BOOK,
-                                            PictographIconType.COLOR_BOOK,
-                                            PictographIconType.SQUARE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.HEART,
-                                            PictographIconType.TRIANGLE,
-                                            PictographIconType.PNG_BOOK
-                                    }
+                            "BOOK,COLOR_BOOK,PNG_BOOK,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -366,19 +280,7 @@ public class PictographGenerator
                             "Which two classes have the same number of students?",
                             // TOTAL_ALL
                             "What is the total number of students in all four classes?",
-
-                            // CLASSES / STUDENTS
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.FILLED_PERSON,
-                                            PictographIconType.STICK_PERSON,
-                                            PictographIconType.PNG_PERSON,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.HEART,
-                                            PictographIconType.TRIANGLE
-                                    }
+                            "FILLED_PERSON,STICK_PERSON,PNG_PERSON,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -402,19 +304,7 @@ public class PictographGenerator
                             "Which two fruits were sold in equal numbers?",
                             // TOTAL_ALL
                             "What is the total number of fruits sold?",
-
-                            // FRUITS
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.FRUIT,
-                                            PictographIconType.COLOR_APPLE,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.HEART,
-                                            PictographIconType.TRIANGLE,
-                                            PictographIconType.PNG_FRUIT
-                                    }
+                            "FRUIT,COLOR_APPLE,PNG_FRUIT,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
                     new PictographScenario(
@@ -437,17 +327,7 @@ public class PictographGenerator
                             "Which two sports are liked by the same number of students?",
                             // TOTAL_ALL
                             "What is the total number of students represented in the pictograph?",
-                            // SPORTS
-                            new PictographIconType[]
-                                    {
-                                            PictographIconType.BALL,
-                                            PictographIconType.PNG_BALL,
-                                            PictographIconType.CIRCLE,
-                                            PictographIconType.STAR,
-                                            PictographIconType.DIAMOND,
-                                            PictographIconType.HEART,
-                                            PictographIconType.TRIANGLE
-                                    }
+                            "BALL,PNG_BALL,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     )
             };
 
@@ -578,15 +458,16 @@ public class PictographGenerator
 
         int valuePerIcon = VALUE_PER_ICON[RANDOM.nextInt(VALUE_PER_ICON.length)];
 
-        PictographIconType[] allowedTypes = scenario.allowedIconTypes;
+        /*PictographIconType[] allowedTypes = scenario.allowedIconTypes;
 
-        PictographIconType iconType = allowedTypes[RANDOM.nextInt(allowedTypes.length)];
+        PictographIconType iconType = allowedTypes[RANDOM.nextInt(allowedTypes.length)];*/
+
+        PictographIconType iconType = scenario.getRandomAllowedIconType();
 
         // replace existing labels with random labels.
         String[] labels = generateLabels(scenario.scenarioCode, scenario.getLabels());
 
         scenario.setLabels(labels);
-
         int categoryCount = labels.length;
         int[] iconCounts = new int[categoryCount];
 
