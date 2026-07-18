@@ -11,7 +11,7 @@ public class PersonNameUtil
 
     private static final String[] MALE_NAMES =
             {
-                    "Aarav", "Aayush", "Ajay", "Akash", "Amit", "Amol", "Animesh", "Arjun", "Arnab",
+                    "Aarav", "Aayush", "Ajay", "Akash", "Amit", "Amol", "Animesh", "Ankur", "Arjun", "Arnab",
                     "Abhay",  "Aditya", "Aman", "Amar", "Amrit", "Ananth", "Anil", "Anirudh", "Ankit",
                     "Arjun", "Arun", "Ashish", "Atul", "Ayan",
                     "Benny", "Biman", "Bijo",
@@ -22,21 +22,22 @@ public class PersonNameUtil
                     "Ishana", "Iswar",
                     "Kabir", "Kapil", "Karan", "Kartik", "Kiran", "Kishan", "Kripa", "Krishna",
                     "Madhav", "Manish", "Manjunath", "Manoj", "Mohan", "Mohit",
-                    "Nagaraj", "Nand", "Nataraj", "Nitin",
+                    "Nagaraj", "Nand", "Nataraj", "Nilay", "Nitin",
+                    "Om", "Omprakash", "Omkar",
                     "Pavan", "Pradeep", "Prabhu", "Prasanth", "Praveen", "Pronit",
-                    "Raghupathi", "Rahul", "Rajat", "Rajeev", "Rajnish", "Ram", "Raman", "Ramesh",   "Ranjeet", "Ravi", "Rohan",
+                    "Raghupathi", "Rahul", "Rajat", "Rajeev", "Rajnish", "Ram", "Raman", "Ramesh",   "Ranjeet", "Ravi", "Rohan", "Rupam",
                     "Sachin", "Sai", "Sandeep", "Sanjay", "Sanjeev", "Satya", "Shashi", "Srihari", "Suresh", "Sohan", "Sridhar", "Srikanth", "Sunil",  "Sudeep", "Sumit",
-                    "Vijay", "Vikram", "Virat", "Vivaan"
+                    "Vasu", "Vijay", "Vikram", "Virat", "Vivaan"
             };
 
     private static final String[] FEMALE_NAMES =
             {
                     "Aditi", "Anika", "Anita", "Anjali", "Anu", "Arushi", "Asha",
-                    "Gauri",
-                    "Karishma", "Karuna", "Kavya",
+                    "Gauri", "Gita", "Geeta",
+                    "Karishma", "Karuna", "Kavya", "Karina",
                     "Lakshmi",
                     "Manju", "Meena", "Meenu", "Meera", "Megha", "Mihika",
-                    "Nandita", "Neha", "Nisha",
+                    "Nandita", "Neha", "Nisha", "Nita", "Neeta",
                     "Pooja", "Poonam", "Preeti", "Priya", "Priyanka",
                     "Rita", "Ritu", "Riya",
                     "Sanjana", "Sanju", "Saniya", "Shruti", "Simran", "Sita", "Sneha", "Sunita", "Sushma"

@@ -477,7 +477,7 @@ public class PictographGenerator
 
     private static final String[] SPORTS = { "Cricket", "Football", "Tennis", "Badminton", "Hockey", "Basketball", "Volleyball", "Pickleball" };
     private static final String[] CLASS_NAMES = {"Class-1", "Class-2", "Class-3", "Class-4", "Class-5", "Class-6", "Class-7", "Class-8", "Class-9", "Class-10"};
-    private static final String[] BIRD_NAMES = { "Sparrows", "Parrots", "Crows", "Pigeons", "Parakeet", "Myna"};
+    private static final String[] BIRD_NAMES_IN_PARK = { "Sparrows", "Parrots", "Crows", "Pigeons", "Parakeet", "Myna", "Peacock"};
     private static final String[] FRUIT_NAMES = { "Apples", "Oranges", "Mangoes", "Bananas", "Guavas", "Watermelons", "Papayas", "Pineapples", "Kiwis", "Pomegranates", "Peaches"};
     private static final String[] PET_NAMES = {"Dog", "Cat", "Fish", "Rabbit", "Parrot"};
 
@@ -510,8 +510,8 @@ public class PictographGenerator
 
     private static String[] getBirdNames(int count)
     {
-        String[] all_names = new String[BIRD_NAMES.length];
-        System.arraycopy(BIRD_NAMES, 0, all_names, 0, BIRD_NAMES.length);
+        String[] all_names = new String[BIRD_NAMES_IN_PARK.length];
+        System.arraycopy(BIRD_NAMES_IN_PARK, 0, all_names, 0, BIRD_NAMES_IN_PARK.length);
         List<String> list = Arrays.asList(all_names);
         Collections.shuffle(list);
         return list.subList(0, count).toArray(new String[count]);
