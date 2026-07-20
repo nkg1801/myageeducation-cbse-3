@@ -87,6 +87,8 @@ import com.myAgeEducation.cbseClass3.maths.pictograph.PictographImageGenerator;
 import com.myAgeEducation.cbseClass3.maths.pictograph.PictographQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.pattern.WeekdayPatternQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.placevalue.DigitPlaceValueQuestionGenerator;
+import com.myAgeEducation.cbseClass3.maths.shapes.ShapePictureImageGenerator;
+import com.myAgeEducation.cbseClass3.maths.shapes.ShapePictureQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.skipcounting.SkipCountingQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.standardform.StandardFormQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.subtractions.SubtractionFactQuestionGenerator;
@@ -632,12 +634,20 @@ public class QuestionPage extends Activity
 
 		Map<String, String> values = ImageCodeParser.parse(imageData);
 
-        if (values.get("TYPE").equals(ImageCodeType.DIVISION)) {
+        if (Objects.equals(values.get("TYPE"), ImageCodeType.DIVISION)) {
 			Bitmap bitmap = DivisionPictureImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
 			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
         }
+
+		else if(imageData.contains("SHP_"))
+		{
+			Bitmap bitmap = ShapePictureImageGenerator.generate(imageData);
+			img.setImageBitmap(bitmap);
+			img.setVisibility(View.VISIBLE);
+			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+		}
 
 		else if(imageData.contains("BARCHART_"))
 		{
@@ -645,10 +655,6 @@ public class QuestionPage extends Activity
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
 			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
-		}
-		else if(imageData.contains(""))
-		{
-
 		}
 		else if(imageData.contains("TABLE_"))
 		{
@@ -1444,12 +1450,19 @@ public class QuestionPage extends Activity
 				  break;
 
 			  case 8:
-				  if(RANDOM.nextBoolean())
+				  int number = RANDOM.nextInt(100);
+				  if(number < 15) //15%
+				  {
+					  question.setQuestion("pattern_type");
+
+				  }
+				  else if(number < 80) //65%
 				  {
 					  question.setQuestion("shape_type");
 				  }
-				  else {
-					  question.setQuestion("pattern_type");
+				  else //rest 20%
+				  {
+					  question.setQuestion("shape_count_type");
 				  }
 				  break;
 
@@ -1477,10 +1490,15 @@ public class QuestionPage extends Activity
 	  }
 
 	  //question.setQuestion("division_picture_type"); //todo:
+	  //question.setQuestion("shape_count_type"); //todo:
 
 	  if(question.getQuestion().contains("barchart_type"))
 	  {
 		  question = BarChartQuestionGenerator.generateQuestion();
+	  }
+	  else if(question.getQuestion().contains("shape_count_type"))
+	  {
+		  question = ShapePictureQuestionGenerator.generateQuestion();
 	  }
 
 	  /*else if(question.getQuestion().contains("division_picture_type"))

@@ -6,6 +6,7 @@ android {
     namespace "com.myAgeEducation.cbseClass3"
 
     /*Version details
+        56 (5.6) - shape count type questions included
         55 (5.5) - other modules question generation code included
         54 (5.4) - new shapes like PENTAGON, HEXAGON and EQUILATERALTRIANGLE added for fraction type questions
         53 (5.3) - hardcoded question on fraction type removed - it was hardcoded for testing
@@ -29,8 +30,8 @@ android {
         minSdkVersion 26
         targetSdkVersion 37
         multiDexEnabled true
-        versionCode 55
-        versionName "5.5"
+        versionCode 56
+        versionName "5.6"
     }
 
     signingConfigs {
