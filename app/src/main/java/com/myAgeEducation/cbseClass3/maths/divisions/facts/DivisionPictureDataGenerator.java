@@ -1,27 +1,21 @@
 package com.myAgeEducation.cbseClass3.maths.divisions.facts;
-
-import com.myAgeEducation.cbseClass3.maths.divisions.DivisionPictureTemplates;
-import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionFactTemplate;
-import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionFactType;
-import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionPictureQuestionData;
 import com.myAgeEducation.cbseClass3.maths.utils.NumberPair;
 
 import java.util.Random;
 
 public class DivisionPictureDataGenerator
 {
-    private static final Random RANDOM =
-            new Random();
+    private static final Random RANDOM = new Random();
 
-    private static final DivisionFactType[] PICTURE_TYPES =
+    private static final DivisionPictureType[] PICTURE_TYPES =
             {
-                    DivisionFactType.PICTURE_IDENTIFY_DIVIDEND,
-                    DivisionFactType.PICTURE_IDENTIFY_DIVISOR,
-                    DivisionFactType.PICTURE_IDENTIFY_QUOTIENT,
+                    DivisionPictureType.PICTURE_IDENTIFY_DIVIDEND,
+                    DivisionPictureType.PICTURE_IDENTIFY_DIVISOR,
+                    DivisionPictureType.PICTURE_IDENTIFY_QUOTIENT,
 
-                    DivisionFactType.PICTURE_MISSING_DIVIDEND,
-                    DivisionFactType.PICTURE_MISSING_DIVISOR,
-                    DivisionFactType.PICTURE_MISSING_QUOTIENT
+                    DivisionPictureType.PICTURE_MISSING_DIVIDEND,
+                    DivisionPictureType.PICTURE_MISSING_DIVISOR,
+                    DivisionPictureType.PICTURE_MISSING_QUOTIENT
 
                     // Uncomment later as you implement them
 
@@ -36,9 +30,7 @@ public class DivisionPictureDataGenerator
 
     public static DivisionPictureQuestionData generate()
     {
-        DivisionFactType type =
-                PICTURE_TYPES[RANDOM.nextInt(
-                        PICTURE_TYPES.length)];
+        DivisionPictureType type = PICTURE_TYPES[RANDOM.nextInt(PICTURE_TYPES.length)];
 
         switch (type)
         {
@@ -61,27 +53,19 @@ public class DivisionPictureDataGenerator
                 return generateMissingQuotient();
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown picture type : " + type);
+                throw new IllegalArgumentException("Unknown picture type : " + type);
         }
     }
 
     private static DivisionPictureQuestionData generateIdentifyDividend()
     {
-        NumberPair pair =
-                generateDivisionNumbers();
-
-        int divisor =
-                pair.getFirst();
-
-        int quotient =
-                pair.getSecond();
-
-        int dividend =
-                divisor * quotient;
+        NumberPair pair = generateDivisionNumbers();
+        int divisor = pair.getFirst();
+        int quotient = pair.getSecond();
+        int dividend = divisor * quotient;
 
         return createQuestion(
-                DivisionPictureTemplates.IDENTIFY_DIVIDEND[0],
+                DivisionPictureTemplates.PICTURE_IDENTIFY_DIVIDEND[0],
                 dividend,
                 divisor,
                 quotient,
@@ -103,7 +87,7 @@ public class DivisionPictureDataGenerator
                 divisor * quotient;
 
         return createQuestion(
-                DivisionPictureTemplates.IDENTIFY_DIVISOR[0],
+                DivisionPictureTemplates.PICTURE_IDENTIFY_DIVISOR[0],
                 dividend,
                 divisor,
                 quotient,
@@ -112,20 +96,13 @@ public class DivisionPictureDataGenerator
 
     private static DivisionPictureQuestionData generateIdentifyQuotient()
     {
-        NumberPair pair =
-                generateDivisionNumbers();
-
-        int divisor =
-                pair.getFirst();
-
-        int quotient =
-                pair.getSecond();
-
-        int dividend =
-                divisor * quotient;
+        NumberPair pair = generateDivisionNumbers();
+        int divisor = pair.getFirst();
+        int quotient = pair.getSecond();
+        int dividend = divisor * quotient;
 
         return createQuestion(
-                DivisionPictureTemplates.IDENTIFY_QUOTIENT[0],
+                DivisionPictureTemplates.PICTURE_IDENTIFY_QUOTIENT[0],
                 dividend,
                 divisor,
                 quotient,
@@ -134,20 +111,13 @@ public class DivisionPictureDataGenerator
 
     private static DivisionPictureQuestionData generateMissingDividend()
     {
-        NumberPair pair =
-                generateDivisionNumbers();
-
-        int divisor =
-                pair.getFirst();
-
-        int quotient =
-                pair.getSecond();
-
-        int dividend =
-                divisor * quotient;
+        NumberPair pair = generateDivisionNumbers();
+        int divisor = pair.getFirst();
+        int quotient = pair.getSecond();
+        int dividend = divisor * quotient;
 
         return createQuestion(
-                DivisionPictureTemplates.MISSING_DIVIDEND[0],
+                DivisionPictureTemplates.PICTURE_MISSING_DIVIDEND[0],
                 dividend,
                 divisor,
                 quotient,
@@ -156,42 +126,22 @@ public class DivisionPictureDataGenerator
 
     private static DivisionPictureQuestionData generateMissingDivisor()
     {
-        NumberPair pair =
-                generateDivisionNumbers();
-
-        int divisor =
-                pair.getFirst();
-
-        int quotient =
-                pair.getSecond();
-
-        int dividend =
-                divisor * quotient;
-
-        return createQuestion(
-                DivisionPictureTemplates.MISSING_DIVISOR[0],
-                dividend,
-                divisor,
-                quotient,
-                divisor);
+        NumberPair pair = generateDivisionNumbers();
+        int divisor = pair.getFirst();
+        int quotient = pair.getSecond();
+        int dividend = divisor * quotient;
+        return createQuestion(DivisionPictureTemplates.PICTURE_MISSING_DIVISOR[0], dividend, divisor, quotient, divisor);
     }
 
     private static DivisionPictureQuestionData generateMissingQuotient()
     {
-        NumberPair pair =
-                generateDivisionNumbers();
-
-        int divisor =
-                pair.getFirst();
-
-        int quotient =
-                pair.getSecond();
-
-        int dividend =
-                divisor * quotient;
+        NumberPair pair = generateDivisionNumbers();
+        int divisor = pair.getFirst();
+        int quotient = pair.getSecond();
+        int dividend = divisor * quotient;
 
         return createQuestion(
-                DivisionPictureTemplates.MISSING_QUOTIENT[0],
+                DivisionPictureTemplates.PICTURE_MISSING_QUOTIENT[0],
                 dividend,
                 divisor,
                 quotient,
@@ -199,7 +149,7 @@ public class DivisionPictureDataGenerator
     }
 
     private static DivisionPictureQuestionData createQuestion(
-            DivisionFactTemplate template,
+            DivisionPictureTemplate template,
             int dividend,
             int divisor,
             int quotient,
@@ -219,14 +169,8 @@ public class DivisionPictureDataGenerator
      */
     private static NumberPair generateDivisionNumbers()
     {
-        int divisor =
-                RANDOM.nextInt(8) + 2;
-
-        int quotient =
-                RANDOM.nextInt(11) + 2;
-
-        return new NumberPair(
-                divisor,
-                quotient);
+        int divisor = RANDOM.nextInt(8) + 2;
+        int quotient = RANDOM.nextInt(11) + 2;
+        return new NumberPair(divisor,quotient);
     }
 }

@@ -69,7 +69,9 @@ import com.myAgeEducation.cbseClass3.maths.fractions.FractionSeriesQuestionGener
 import com.myAgeEducation.cbseClass3.maths.fractions.FractionStoryQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.fractions.FractionTimeStoryQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.fractions.FractionTrueFalseQuestionGenerator;
+import com.myAgeEducation.cbseClass3.maths.fractions.FractionTypes;
 import com.myAgeEducation.cbseClass3.maths.fractions.NumericFractionImageGenerator;
+import com.myAgeEducation.cbseClass3.maths.fractions.PatternTypes;
 import com.myAgeEducation.cbseClass3.maths.greatestsmallest.GreatestSmallestQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.measurement.MeasurementQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.missingvalue.MissingPlaceValueQuestionGenerator;
@@ -1348,24 +1350,140 @@ public class QuestionPage extends Activity
 		}
 	}
 
-	enum FractionTypes
+	private void setQuestionForChapterOne(Question question)
 	{
-		FRACTION_SERIES,
-		STORY_TYPE,
-		FRACTION_WITH_IMAGES,
-		FRACTION_WITH_AGE,
-		FRACTION_OF_NUMBER,
-		FRACTION_OF_MEASUREMENT_DATA,
-		FRACTION_TIME_STORY,
-		FRACTION_TRUE_FALSE,
-		FRACTION_CONCEPTS
+		int randomType = RANDOM.nextInt(11);
+		switch(randomType)
+		{
+			case 0:
+				question.setQuestion("skip_counting_type");
+				break;
+
+			case 1:
+				question.setQuestion("number_word_type");
+				break;
+
+			case 2:
+				question.setQuestion("number_order_type");
+				break;
+
+			case 3:
+				question.setQuestion("number_ordering_type");
+				break;
+
+			case 4:
+				question.setQuestion("arrange_digits_type");
+				break;
+
+			case 5:
+				question.setQuestion("place_value_type");
+				break;
+
+			case 6:
+				question.setQuestion("number_in_standard_form_type");
+				break;
+
+			case 7:
+				question.setQuestion("smallest_greatest_type");
+				break;
+
+			case 8:
+				question.setQuestion("missing_place_value_type");
+				break;
+
+			case 9:
+				question.setQuestion("number_comparison_type");
+				break;
+
+			case 10:
+				question.setQuestion("arrange_number_type");
+				break;
+		}
 	}
 
-	enum PatternTypes
+	private void setQuestionForChapterSix(Question question)
 	{
-		NUMBER_PATTERN,
-		WEEKDAY_PATTERN,
-		MONTH_PATTERN
+		int randomNumber;
+		randomNumber = RANDOM.nextInt(100);
+		if(randomNumber < 15)
+		{
+			question.setQuestion("division_picture_type");
+		}
+		else {
+			question.setQuestion("division_type");
+		}
+	}
+
+	private void setQuestionTypeByChapter(Question question)
+	{
+		int randomNumber;
+		int chapterNumber = question.getChapter();
+		switch (chapterNumber)
+		{
+			case 1:
+				setQuestionForChapterOne(question);
+				break;
+
+			case 2:
+				question.setQuestion("addition_story_type");
+				break;
+
+			case 3:
+				question.setQuestion("subtraction_type");
+				break;
+
+			case 4:
+				question.setQuestion("multiplication_type");
+				break;
+
+			case 5:
+			case 6:
+				setQuestionForChapterSix(question);
+				break;
+
+			case 7:
+				question.setQuestion("fraction_type");
+				break;
+
+			case 8:
+				randomNumber = RANDOM.nextInt(100);
+				if(randomNumber < 15) //15%
+				{
+					question.setQuestion("pattern_type");
+
+				}
+				else if(randomNumber < 80) //65%
+				{
+					question.setQuestion("shape_type");
+				}
+				else //rest 20%
+				{
+					question.setQuestion("shape_count_type");
+				}
+				break;
+
+			case 9:
+				question.setQuestion("measurement_type");
+				break;
+
+			case 10:
+				if(RANDOM.nextBoolean()) {
+					question.setQuestion("generate_this_question_calendar_type");
+				}
+				else {
+					question.setQuestion("clock_type");
+				}
+				break;
+
+			case 11:
+				question.setQuestion("money_type");
+				break;
+
+			case 12:
+				question.setQuestion("data_handling_type");
+				break;
+		}
+
 	}
 
   public void setControlTexts(Question question)
@@ -1375,122 +1493,8 @@ public class QuestionPage extends Activity
 
 	  if(Util.Subject.equals("maths"))
 	  {
-		  int chapterNumber = question.getChapter();;
-		  switch (chapterNumber)
-		  {
-			  case 1: {
-				  int randomType = RANDOM.nextInt(10);
-				  switch(randomType)
-				  {
-					  case 0:
-						  question.setQuestion("skip_counting_type");
-						  break;
-
-					  case 1:
-						  question.setQuestion("number_word_type");
-						  break;
-
-					  case 2:
-						  question.setQuestion("number_order_type");
-						  break;
-
-					  case 3:
-						  question.setQuestion("number_ordering_type");
-						  break;
-
-					  case 4:
-						  question.setQuestion("arrange_digits_type");
-						  break;
-
-					  case 5:
-						  question.setQuestion("place_value_type");
-						  break;
-
-					  case 6:
-						  question.setQuestion("number_in_standard_form_type");
-						  break;
-
-					  case 7:
-						  question.setQuestion("smallest_greatest_type");
-						  break;
-
-					  case 8:
-						  question.setQuestion("missing_place_value_type");
-						  break;
-
-					  case 9:
-						  question.setQuestion("number_comparison_type");
-						  break;
-				  }
-			  }
-			  break;
-
-			  case 2:
-				  question.setQuestion("addition_story_type");
-				  break;
-
-			  case 3:
-				  	question.setQuestion("subtraction_type");
-					break;
-
-			  case 4:
-				  question.setQuestion("multiplication_type");
-				  break;
-
-			  case 5:
-				  question.setQuestion("division_type");
-				  break;
-
-			  case 6:
-				  question.setQuestion("arrange_number_type");
-				  break;
-
-			  case 7:
-				  question.setQuestion("fraction_type");
-				  break;
-
-			  case 8:
-				  int number = RANDOM.nextInt(100);
-				  if(number < 15) //15%
-				  {
-					  question.setQuestion("pattern_type");
-
-				  }
-				  else if(number < 80) //65%
-				  {
-					  question.setQuestion("shape_type");
-				  }
-				  else //rest 20%
-				  {
-					  question.setQuestion("shape_count_type");
-				  }
-				  break;
-
-			  case 9:
-				  question.setQuestion("measurement_type");
-				  break;
-
-			  case 10:
-				  if(RANDOM.nextBoolean()) {
-					  question.setQuestion("generate_this_question_calendar_type");
-				  }
-				  else {
-					  question.setQuestion("clock_type");
-				  }
-				  break;
-
-			  case 11:
-				  question.setQuestion("money_type");
-				  break;
-
-			  case 12:
-				  question.setQuestion("data_handling_type");
-				  break;
-		  }
-	  }
-
-	  //question.setQuestion("division_picture_type"); //todo:
-	  //question.setQuestion("shape_count_type"); //todo:
+          setQuestionTypeByChapter(question);
+      }
 
 	  if(question.getQuestion().contains("barchart_type"))
 	  {
@@ -1501,10 +1505,10 @@ public class QuestionPage extends Activity
 		  question = ShapePictureQuestionGenerator.generateQuestion();
 	  }
 
-	  /*else if(question.getQuestion().contains("division_picture_type"))
+	  else if(question.getQuestion().contains("division_picture_type"))
 	  {
 		  question = DivisionPictureQuestionGenerator.generateQuestion();
-	  }*/
+	  }
 
 	  else if(question.getQuestion().contains("subtraction_type"))
 	  {

@@ -1,70 +1,67 @@
-package com.myAgeEducation.cbseClass3.maths.divisions;
-
-import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionFactTemplate;
-import com.myAgeEducation.cbseClass3.maths.divisions.facts.DivisionFactType;
+package com.myAgeEducation.cbseClass3.maths.divisions.facts;
 
 public class DivisionPictureTemplates
 {
-    public static final DivisionFactTemplate[] IDENTIFY_DIVIDEND =
+    public static final DivisionPictureTemplate[] PICTURE_IDENTIFY_DIVIDEND =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_IDENTIFY_DIVIDEND,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_IDENTIFY_DIVIDEND,
                             "What is the Dividend in the given picture?")
             };
 
-    public static final DivisionFactTemplate[] IDENTIFY_DIVISOR =
+    public static final DivisionPictureTemplate[] PICTURE_IDENTIFY_DIVISOR =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_IDENTIFY_DIVISOR,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_IDENTIFY_DIVISOR,
                             "What is the Divisor in the given picture?")
             };
 
-    public static final DivisionFactTemplate[] IDENTIFY_QUOTIENT =
+    public static final DivisionPictureTemplate[] PICTURE_IDENTIFY_QUOTIENT =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_IDENTIFY_QUOTIENT,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_IDENTIFY_QUOTIENT,
                             "What is the Quotient in the given picture?")
             };
 
-    public static final DivisionFactTemplate[] MISSING_DIVIDEND =
+    public static final DivisionPictureTemplate[] PICTURE_MISSING_DIVIDEND =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_MISSING_DIVIDEND,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_MISSING_DIVIDEND,
                             "Fill the missing Dividend.")
             };
 
-    public static final DivisionFactTemplate[] MISSING_DIVISOR =
+    public static final DivisionPictureTemplate[] PICTURE_MISSING_DIVISOR =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_MISSING_DIVISOR,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_MISSING_DIVISOR,
                             "Fill the missing Divisor.")
             };
 
-    public static final DivisionFactTemplate[] MISSING_QUOTIENT =
+    public static final DivisionPictureTemplate[] PICTURE_MISSING_QUOTIENT =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_MISSING_QUOTIENT,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_MISSING_QUOTIENT,
                             "Fill the missing Quotient.")
             };
 
-    public static final DivisionFactTemplate[] MATCH_EQUATION =
+    public static final DivisionPictureTemplate[] PICTURE_MATCH_EQUATION =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_MATCH_EQUATION,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_MATCH_EQUATION,
                             "Which division sentence matches the picture?")
             };
 
-    public static final DivisionFactTemplate[] FIND_MISTAKE =
+    public static final DivisionPictureTemplate[] PICTURE_FIND_MISTAKE =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_FIND_MISTAKE,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_FIND_MISTAKE,
                             "One number in the picture is incorrect. Which one?")
             };
 
-    public static final DivisionFactTemplate[] COMPLETE_LONG_DIVISION =
+    public static final DivisionPictureTemplate[] PICTURE_COMPLETE_LONG_DIVISION =
             {
-                    new DivisionFactTemplate(
-                            DivisionFactType.PICTURE_COMPLETE_LONG_DIVISION,
+                    new DivisionPictureTemplate(
+                            DivisionPictureType.PICTURE_COMPLETE_LONG_DIVISION,
                             "Complete the long division.")
             };
 }
