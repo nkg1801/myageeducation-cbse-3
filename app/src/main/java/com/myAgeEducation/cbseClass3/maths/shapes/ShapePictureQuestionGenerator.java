@@ -28,8 +28,12 @@ public class ShapePictureQuestionGenerator
         question.setImage(data.imageCode);
         question.setOption1(options[0]);
         question.setOption2(options[1]);
-        question.setOption3(options[2]);
-        question.setOption4(options[3]);
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }
 
         question.setAnswer(data.getCorrectAnswer());
         Log.d("NKG", "Question: " + question.getQuestion());

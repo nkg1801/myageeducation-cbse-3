@@ -11,27 +11,20 @@ import java.util.Random;
 public class ShapePictureDataGenerator
 {
     private static final Random RANDOM = new Random();
-
     private static final int MIN_SHAPES = 8;
-
     private static final int MAX_SHAPES = 15;
 
     public static ShapePictureData generate()
     {
-        int totalShapes =
-                RANDOM.nextInt(MAX_SHAPES - MIN_SHAPES + 1)
-                        + MIN_SHAPES;
+        int totalShapes = RANDOM.nextInt(MAX_SHAPES - MIN_SHAPES + 1) + MIN_SHAPES;
 
-        ShapeType[] values =
-                ShapeType.values();
+        ShapeType[] values = ShapeType.values();
 
-        ShapeType[] shapes =
-                new ShapeType[totalShapes];
+        ShapeType[] shapes = new ShapeType[totalShapes];
 
         for (int i = 0; i < totalShapes; i++)
         {
-            shapes[i] =
-                    values[RANDOM.nextInt(values.length)];
+            shapes[i] = values[RANDOM.nextInt(values.length)];
         }
 
         return new ShapePictureData(shapes);
@@ -163,80 +156,118 @@ public class ShapePictureDataGenerator
 
     public static ShapePictureData generateForMostQuestion()
     {
-        int shapeCount =
-                RANDOM.nextInt(4) + 5;
-
-        return createPicture(
-                generateUniqueCounts(shapeCount));
-    }
-
-    public static ShapePictureData generateForLeastQuestion()
-    {
-        int shapeCount =
-                RANDOM.nextInt(4) + 5;
+        int shapeCount = RANDOM.nextBoolean() ? 3 : 4;
 
         int[] counts =
-                generateUniqueCounts(shapeCount);
+                generateSmallUniqueCounts(shapeCount);
 
-        Log.d("NKG", "Counts before createPicture:");
-
-        for (int i = 0; i < counts.length; i++)
-        {
-            Log.d("NKG", "counts[" + i + "] = " + counts[i]);
-        }
+        shuffle(counts);
 
         return createPicture(counts);
     }
 
-    public static ShapePictureData generateForSameCountQuestion()
+    private static int[] generateSmallUniqueCounts(int shapeCount)
     {
-        int shapeCount =
-                RANDOM.nextInt(4) + 5;
+        switch (shapeCount)
+        {
+            case 3:
+                return new int[] { 5, 3, 2 };      // Total = 10
 
-        int[] counts =
-                generateUniqueCounts(shapeCount);
+            case 4:
+                return new int[] { 4, 3, 2, 1 };   // Total = 10
 
-        int first =
-                RANDOM.nextInt(shapeCount);
+            default:
+                throw new IllegalArgumentException(
+                        "Unsupported shape count: " + shapeCount);
+        }
+    }
+
+    public static ShapePictureData generateForLeastQuestion()
+    {
+        int shapeCount = RANDOM.nextBoolean() ? 3 : 4;
+        int[] counts = generateSmallUniqueCounts(shapeCount);
+        shuffle(counts);
+        return createPicture(counts);
+    }
+
+    private static int[] generateCountQuestionCounts(int shapeCount)
+    {
+        int[] counts = new int[shapeCount];
+        int remaining = 10;
+
+        for (int i = 0; i < shapeCount; i++)
+        {
+            int shapesLeft = shapeCount - i;
+            int max = remaining - (shapesLeft - 1);
+            counts[i] = 1 + RANDOM.nextInt(max);
+            remaining -= counts[i];
+        }
+
+        shuffle(counts);
+        return counts;
+    }
+
+   /* public static ShapePictureData generateForSameCountQuestion()
+    {
+        int shapeCount = RANDOM.nextInt(4) + 5;
+
+        int[] counts = generateUniqueCounts(shapeCount);
+
+        int first = RANDOM.nextInt(shapeCount);
 
         int second;
 
         do
         {
-            second =
-                    RANDOM.nextInt(shapeCount);
+            second = RANDOM.nextInt(shapeCount);
         }
         while (second == first);
 
         // Create exactly one matching pair
-        counts[second] =
-                counts[first];
+        counts[second] = counts[first];
+
+        return createPicture(counts);
+    }*/
+
+    public static ShapePictureData generateForSameCountQuestion()
+    {
+        // 4 different shapes
+        int[] counts = {4, 3, 2, 1};
+
+        shuffle(counts);
+
+        int first = RANDOM.nextInt(4);
+
+        int second;
+
+        do
+        {
+            second = RANDOM.nextInt(4);
+        }
+        while (second == first);
+
+        counts[second] = counts[first];
 
         return createPicture(counts);
     }
 
     public static ShapePictureData generateForCountQuestion()
     {
+        // Use 4 or 5 different shape types
         int shapeCount =
-                RANDOM.nextInt(4) + 5;
+                RANDOM.nextBoolean() ? 4 : 5;
 
         int[] counts =
-                new int[shapeCount];
-
-        for (int i = 0; i < shapeCount; i++)
-        {
-            counts[i] =
-                    RANDOM.nextInt(4) + 1;
-        }
+                generateCountQuestionCounts(shapeCount);
 
         return createPicture(counts);
     }
 
-    private static int[] generateUniqueCounts(int shapeCount)
+    /*private static int[] generateUniqueCounts(int shapeCount)
     {
         int[] counts = new int[shapeCount];
 
-        int value = shapeCount;// + 2;
+        int value = shapeCount + 2;
 
         for (int i = 0; i < shapeCount; i++)
         {
@@ -244,6 +275,5 @@ public class ShapePictureDataGenerator
         }
 
         return counts;
-    }
-
+    }*/
 }

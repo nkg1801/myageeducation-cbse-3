@@ -298,4 +298,20 @@ public class ShapePictureQuestionDataGenerator
 
         return builder.build();
     }
+
+    private static int[] generateSmallUniqueCounts(int shapeCount)
+    {
+        switch (shapeCount)
+        {
+            case 3:
+                return new int[] { 5, 3, 2 };      // Total = 10
+
+            case 4:
+                return new int[] { 4, 3, 2, 1 };   // Total = 10
+
+            default:
+                throw new IllegalArgumentException(
+                        "Unsupported shape count: " + shapeCount);
+        }
+    }
 }
