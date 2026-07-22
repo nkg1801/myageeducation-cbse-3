@@ -39,7 +39,6 @@ public class Util
 
     static String forLogD = "";
     static AdData adData;
-    static String UserNamePrefix = "cbse3";
     static boolean isFullPageAdDisplayed = false;
 
     /// Firebase related
@@ -58,25 +57,16 @@ public class Util
     /// Contest related
     static String ContestRoot = DefaultDatabaseLocation + "/contest";
     static String ContestClassRoot = DefaultDatabaseLocation + "/contest/cbse-3";
-    static String ContestUserRoot = DefaultDatabaseLocation + "/contest/users";
     static String PrizeListRoot = "contest/cbse-3/";//Jan-2018/prizes";
     static String WinnerListRoot = "contest/cbse-3/winners";
     static int TestTimeOut = 15; // timeout in minute
-    public static int AttemptNumber = 0;
-    static boolean IsUserSignedIn = false;
     static boolean IsContestTest = false;
     public static PojoTestAttemptDetails pojoTestAttemptDetails;
     public static ArrayList<PojoTestAttemptDetails> pojoTestAttemptDetailsList = new ArrayList<>();
-    static String ContestChapters;
-    static int QuestionCountForContest = 25;
     static LinkedHashMap SubjectTestAttemptDetailsMaps = new LinkedHashMap();
-    static boolean IsMockTest = false;
     static int CurrentDate = 0;
     static Date ServerDate;
-    static String ReasonForMockTest;
     static ArrayList<PojoPrizeDetails> Pojo_prizeDetails = new ArrayList<>();
-    static String ContestRules;
-    static String Faq;
     // contest related data ends here
 
     public static String AdDataRoot = SubjectRoot + "/extras/ads/activeAd";

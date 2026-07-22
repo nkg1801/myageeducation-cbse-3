@@ -18,10 +18,7 @@ public class AdditionStoryDataGenerator
 
     public static AdditionStoryQuestionData generate()
     {
-        AdditionStoryTemplate template =
-                AdditionStoryTemplates.TEMPLATES[
-                        RANDOM.nextInt(
-                                AdditionStoryTemplates.TEMPLATES.length)];
+        AdditionStoryTemplate template = AdditionStoryTemplates.TEMPLATES[RANDOM.nextInt(AdditionStoryTemplates.TEMPLATES.length)];
 
         switch (template.type)
         {
@@ -41,20 +38,15 @@ public class AdditionStoryDataGenerator
                 return generateUnknownStart(template);
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown story type");
+                throw new IllegalArgumentException("Unknown story type");
         }
     }
 
-    private static AdditionStoryQuestionData generateHasMore(
-            AdditionStoryTemplate template)
+    private static AdditionStoryQuestionData generateHasMore(AdditionStoryTemplate template)
     {
-        StoryCharacter character =
-                StoryCharacterUtil.getRandomCharacter();
+        StoryCharacter character = StoryCharacterUtil.getRandomCharacter();
 
-        String secondPerson =
-                StoryCharacterUtil.getAnotherPersonName(
-                        character);
+        String secondPerson = StoryCharacterUtil.getAnotherPersonName(character);
 
         NumberPair numbers =
                 NumberPairUtil.randomPair(
@@ -75,11 +67,9 @@ public class AdditionStoryDataGenerator
                         + numbers.getSecond());
     }
 
-    private static AdditionStoryQuestionData generateTwoPeople(
-            AdditionStoryTemplate template)
+    private static AdditionStoryQuestionData generateTwoPeople(AdditionStoryTemplate template)
     {
-        StoryCharacter character =
-                StoryCharacterUtil.getRandomCharacter();
+        StoryCharacter character = StoryCharacterUtil.getRandomCharacter();
 
         String secondPerson =
                 StoryCharacterUtil.getAnotherPersonName(

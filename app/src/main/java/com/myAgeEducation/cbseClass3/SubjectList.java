@@ -444,7 +444,15 @@ public class SubjectList extends Activity
 
     private void getQuestions()
     {
-        _randomQuestionSet = Util.getRandomQuestionSet(); //getRandomQuestionSet();
+        if(Util.Subject.equalsIgnoreCase("maths"))
+        {
+            // we have only one question set for maths, since all questions are generated dynamically
+            _randomQuestionSet = 21;
+        }
+        else {
+            _randomQuestionSet = Util.getRandomQuestionSet(); //getRandomQuestionSet();
+        }
+
         _pendingDownloads = _databaseHelper.pendingDownloads(Util.Subject, _randomQuestionSet);
         Log.d("CBSE_PendingDownloads", String.valueOf(_pendingDownloads.size()));
 

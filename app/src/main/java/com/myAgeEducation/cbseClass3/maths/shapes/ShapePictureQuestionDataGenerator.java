@@ -78,22 +78,11 @@ public class ShapePictureQuestionDataGenerator
 
     private static ShapePictureQuestionData generateMostQuestion()
     {
-        ShapePictureData pictureData =
-                ShapePictureDataGenerator.generateForMostQuestion();
-
-        ShapePictureTemplate template =
-                ShapePictureTemplates.IDENTIFY_MOST[
-                        RANDOM.nextInt(
-                                ShapePictureTemplates.IDENTIFY_MOST.length)];
-
-        ShapeType answerShape =
-                getMostFrequentShape(pictureData);
-
-        String question =
-                template.questionTemplate;
-
-        String imageCode =
-                createImageCode(pictureData);
+        ShapePictureData pictureData = ShapePictureDataGenerator.generateForMostQuestion();
+        ShapePictureTemplate template = ShapePictureTemplates.IDENTIFY_MOST[RANDOM.nextInt(ShapePictureTemplates.IDENTIFY_MOST.length)];
+        ShapeType answerShape = getMostFrequentShape(pictureData);
+        String question = template.questionTemplate;
+        String imageCode = createImageCode(pictureData);
 
         return new ShapePictureQuestionData(
                 template,
@@ -107,8 +96,7 @@ public class ShapePictureQuestionDataGenerator
                         });
     }
 
-    private static ShapeType[] getSameCountShapes(
-            ShapePictureData picture)
+    private static ShapeType[] getSameCountShapes(ShapePictureData picture)
     {
         for (ShapeType first : ShapeType.values())
         {
@@ -192,32 +180,24 @@ public class ShapePictureQuestionDataGenerator
     }
 
 
-    private static ShapeType getMostFrequentShape(
-            ShapePictureData pictureData)
+    private static ShapeType getMostFrequentShape(ShapePictureData pictureData)
     {
-        return getExtremeShape(
-                pictureData,
-                true);
+        return getExtremeShape(pictureData, true);
     }
 
     private static ShapeType getLeastFrequentShape(ShapePictureData pictureData)
     {
-        return getExtremeShape(
-                pictureData,
-                false);
+        return getExtremeShape(pictureData, false);
     }
 
     private static ShapeType getExtremeShape(ShapePictureData pictureData,boolean most)
     {
         ShapeType answer = null;
-
-        int extreme =
-                most ? -1 : Integer.MAX_VALUE;
+        int extreme = most ? -1 : Integer.MAX_VALUE;
 
         for (ShapeType shape : ShapeType.values())
         {
-            int count =
-                    pictureData.getCount(shape);
+            int count = pictureData.getCount(shape);
 
             if (count == 0)
             {
@@ -247,22 +227,15 @@ public class ShapePictureQuestionDataGenerator
 
     private static ShapePictureQuestionData generateLeastQuestion()
     {
-        ShapePictureData pictureData =
-                ShapePictureDataGenerator.generateForLeastQuestion();
+        ShapePictureData pictureData = ShapePictureDataGenerator.generateForLeastQuestion();
 
-        ShapePictureTemplate template =
-                ShapePictureTemplates.IDENTIFY_LEAST[
-                        RANDOM.nextInt(
-                                ShapePictureTemplates.IDENTIFY_LEAST.length)];
+        ShapePictureTemplate template = ShapePictureTemplates.IDENTIFY_LEAST[RANDOM.nextInt(ShapePictureTemplates.IDENTIFY_LEAST.length)];
 
-        ShapeType answerShape =
-                getLeastFrequentShape(pictureData);
+        ShapeType answerShape = getLeastFrequentShape(pictureData);
 
-        String question =
-                template.questionTemplate;
+        String question = template.questionTemplate;
 
-        String imageCode =
-                createImageCode(pictureData);
+        String imageCode = createImageCode(pictureData);
 
         return new ShapePictureQuestionData(
                 template,
@@ -276,24 +249,20 @@ public class ShapePictureQuestionDataGenerator
                         });
     }
 
-    private static String getDisplayName(
-            ShapeType shape)
+    private static String getDisplayName(ShapeType shape)
     {
         return shape.name()
                 .toLowerCase()
                 .replace('_', ' ');
     }
 
-    private static String createImageCode(
-            ShapePictureData pictureData)
+    private static String createImageCode(ShapePictureData pictureData)
     {
         ImageCodeBuilder builder = new ImageCodeBuilder("SHP");
 
         for (int i = 0; i < pictureData.getShapeCount(); i++)
         {
-            builder.add(
-                    "S" + i,
-                    pictureData.getShape(i).name());
+            builder.add("S" + i, pictureData.getShape(i).name());
         }
 
         return builder.build();

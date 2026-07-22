@@ -23,7 +23,7 @@ public class FractionQuestionGenerator {
     }
     private static final Random RANDOM = new Random();
 
-    public Question generateQuestion()
+    public static Question generateQuestion()
     {
         FractionQuestionType type =
                 FractionQuestionType.values()[
@@ -69,7 +69,7 @@ public class FractionQuestionGenerator {
         }
     }
 
-    private Question generateIdentifyFractionQuestion()
+    private static Question generateIdentifyFractionQuestion()
     {
         ChoiceFractionData data = FractionChoiceGenerator.generateIdentifyFractionQuestion();
         Question question = new Question();
@@ -86,7 +86,7 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    private Question generateColouredFractionQuestion(FractionData fraction)
+    private static Question generateColouredFractionQuestion(FractionData fraction)
     {
         int numerator = fraction.numerator;
         int denominator = fraction.denominator;
@@ -118,7 +118,7 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    public Question generateUncolouredFractionQuestion(FractionData fraction)
+    public static Question generateUncolouredFractionQuestion(FractionData fraction)
     {
         int numerator = fraction.numerator;
         int denominator = fraction.denominator;
@@ -161,7 +161,7 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    public Question generateColouredPartsQuestion(
+    public static Question generateColouredPartsQuestion(
             FractionData fraction)
     {
         int numerator = fraction.numerator;
@@ -177,33 +177,24 @@ public class FractionQuestionGenerator {
                 "How many parts have been coloured?"
         };
 
-        String questionText =
-                questionVariants[
-                        RANDOM.nextInt(questionVariants.length)];
+        String questionText = questionVariants[RANDOM.nextInt(questionVariants.length)];
 
         String answer = String.valueOf(numerator);
 
         List<String> options = OptionUtils.generateNumberOptions(numerator, denominator);
 
         Question question = new Question();
-
         question.setQuestion(questionText);
-
         question.setOption1(options.get(0));
         question.setOption2(options.get(1));
         question.setOption3(options.get(2));
         question.setOption4(options.get(3));
-
         question.setAnswer(answer);
-
         question.setImage(fraction.getImageCode());
-
         return question;
     }
 
-
-
-    public Question generateUncolouredPartsQuestion(FractionData fraction)
+    public static Question generateUncolouredPartsQuestion(FractionData fraction)
     {
         int numerator = fraction.numerator;
         int denominator = fraction.denominator;
@@ -220,9 +211,7 @@ public class FractionQuestionGenerator {
                 "How many parts remain uncoloured?"
         };
 
-        String questionText =
-                questionVariants[
-                        RANDOM.nextInt(questionVariants.length)];
+        String questionText = questionVariants[RANDOM.nextInt(questionVariants.length)];
 
         String answer = String.valueOf(uncoloured);
 
@@ -244,7 +233,7 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    public Question generateTotalPartsQuestion(FractionData fraction)
+    public static Question generateTotalPartsQuestion(FractionData fraction)
     {
         int denominator = fraction.denominator;
 
@@ -280,9 +269,8 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    public Question generateNumeratorQuestion(FractionData fraction)
+    public static Question generateNumeratorQuestion(FractionData fraction)
     {
-        //Log.d("NKG_LOG", "Inside generateNumeratorQuestion");
         int numerator = fraction.numerator;
         int denominator = fraction.denominator;
 
@@ -297,34 +285,20 @@ public class FractionQuestionGenerator {
         };
 
         String questionText = questionVariants[RANDOM.nextInt(questionVariants.length)];
-        //Log.d("NKG_LOG", "1");
         String answer = String.valueOf(numerator);
-        //Log.d("NKG_LOG", "2");
         List<String> options = OptionUtils.generateNumberOptions(numerator,denominator);
-        //Log.d("NKG_LOG", "3");
         Question question = new Question();
-        //Log.d("NKG_LOG", "4");
         question.setQuestion(questionText);
-        //Log.d("NKG_LOG", "5");
         question.setOption1(options.get(0));
-        //Log.d("NKG_LOG", "6");
         question.setOption2(options.get(1));
-        //Log.d("NKG_LOG", "7");
         question.setOption3(options.get(2));
-        //Log.d("NKG_LOG", "8");
         question.setOption4(options.get(3));
-        //Log.d("NKG_LOG", "9");
-
         question.setAnswer(answer);
-        //Log.d("NKG_LOG", "10");
         question.setImage(fraction.getImageCode());
-        //Log.d("NKG_LOG", "11");
-        //Log.d("NKG_LOG", "End of generateNumeratorQuestion");
-
         return question;
     }
 
-    public Question generateDenominatorQuestion(FractionData fraction)
+    public static Question generateDenominatorQuestion(FractionData fraction)
     {
         int numerator = fraction.numerator;
         int denominator = fraction.denominator;
@@ -363,7 +337,7 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    private Question generateOddOneOutFractionQuestion()
+    private static Question generateOddOneOutFractionQuestion()
     {
         ChoiceFractionData data = FractionChoiceGenerator.generateOddOneOutQuestion();
 
@@ -381,7 +355,7 @@ public class FractionQuestionGenerator {
         return question;
     }
 
-    private String fractionToWords(int numerator, int denominator)
+    private static String fractionToWords(int numerator, int denominator)
     {
         String[] numbers = {
                 "Zero",

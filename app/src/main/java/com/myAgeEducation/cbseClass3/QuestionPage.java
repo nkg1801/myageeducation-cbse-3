@@ -841,7 +841,6 @@ public class QuestionPage extends Activity
 				QuestionTemplate.CalendarQuestionType.values()[RANDOM.nextInt(QuestionTemplate.CalendarQuestionType.values().length)];
 
 		switch (type) {
-
 			case WEEKDAY_COUNT:
 				return generateWeekdayCountQuestion(year, month);
 
@@ -1486,6 +1485,106 @@ public class QuestionPage extends Activity
 
 	}
 
+	private static Question setQuestionForSubtractionType()
+	{
+		if(RANDOM.nextBoolean()) {
+			return SubtractionStoryQuestionGenerator.generateQuestion();
+		}
+		else {
+			return SubtractionFactQuestionGenerator.generateQuestion();
+		}
+	}
+
+	private static Question setQuestionForDivisionType()
+	{
+		int number = RANDOM.nextInt(100);
+		if(number < 10)
+		{
+			return DivisionPictureQuestionGenerator.generateQuestion();
+		}
+		else if(number < 30)
+		{
+			return DivisionFactQuestionGenerator.generateQuestion();
+		}
+		else {
+			return DivisionStoryQuestionGenerator.generateQuestion();
+		}
+	}
+
+	private static Question setQuestionForPatternType()
+	{
+		PatternTypes[] types = PatternTypes.values();
+		PatternTypes type = types[RANDOM.nextInt(types.length)];
+		switch(type)
+		{
+			case NUMBER_PATTERN:
+				return NumberPatternQuestionGenerator.generateQuestion();
+
+			case WEEKDAY_PATTERN:
+				return WeekdayPatternQuestionGenerator.generateQuestion();
+
+            default:
+				return MonthPatternQuestionGenerator.generateQuestion();
+		}
+	}
+
+	private static Question setQuestionForFractionType()
+	{
+		FractionTypes[] types = FractionTypes.values();
+		FractionTypes type = types[RANDOM.nextInt(types.length)];
+
+		switch(type)
+		{
+			case FRACTION_SERIES:
+				return FractionSeriesQuestionGenerator.generateQuestion();
+
+			case STORY_TYPE:
+				return FractionStoryQuestionGenerator.generateRemainingQuestion();
+
+			case FRACTION_WITH_AGE:
+				return FractionAgeQuestionGenerator.generateQuestion();
+
+			case FRACTION_OF_NUMBER:
+				return FractionOfNumberQuestionGenerator.generateQuestion();
+
+			case FRACTION_OF_MEASUREMENT_DATA:
+				return FractionOfMeasurementQuestionGenerator.generateQuestion();
+
+			case FRACTION_TIME_STORY:
+				return FractionTimeStoryQuestionGenerator.generateQuestion();
+
+			case FRACTION_TRUE_FALSE:
+				return FractionTrueFalseQuestionGenerator.generateQuestion();
+
+			case FRACTION_CONCEPTS:
+				return FractionConceptQuestionGenerator.generateQuestion();
+
+			default:
+				return FractionQuestionGenerator.generateQuestion();
+		}
+	}
+
+	private Question setQuestionForDataHandlingType()
+	{
+		int number = RANDOM.nextInt(100);
+		if (number < 5) // 5% of concept questions and rest of them are pictograph questions
+		{
+			return PictographConceptQuestionGenerator.generateQuestion();
+		}
+		else if(number < 20) //20% table type
+		{
+			return TableQuestionGenerator.generateQuestion();
+		}
+		else if(number < 40) // 20% bar chart type
+		{
+			return BarChartQuestionGenerator.generateQuestion();
+		}
+		else //60% pictograph questions
+		{
+			return PictographQuestionGenerator.generateQuestion();
+		}
+	}
+
   public void setControlTexts(Question question)
   {
 	  showAllOptions();
@@ -1512,28 +1611,12 @@ public class QuestionPage extends Activity
 
 	  else if(question.getQuestion().contains("subtraction_type"))
 	  {
-		  if(RANDOM.nextBoolean()) {
-			  question = SubtractionStoryQuestionGenerator.generateQuestion();
-		  }
-		  else {
-			  question = SubtractionFactQuestionGenerator.generateQuestion();
-		  }
+		  question = setQuestionForSubtractionType();
 	  }
 
 	  else if(question.getQuestion().contains("division_type"))
 	  {
-		  int number = RANDOM.nextInt(100);
-		  if(number < 10)
-		  {
-			  question = DivisionPictureQuestionGenerator.generateQuestion();
-		  }
-		  else if(number < 30)
-		  {
-			  question = DivisionFactQuestionGenerator.generateQuestion();
-		  }
-		  else {
-			  question = DivisionStoryQuestionGenerator.generateQuestion();
-		  }
+		  question = setQuestionForDivisionType();
 	  }
 
 	  else if(question.getQuestion().contains("addition_story_type"))
@@ -1624,22 +1707,7 @@ public class QuestionPage extends Activity
 
 	  else if(question.getQuestion().contains("pattern_type"))
 	  {
-		  PatternTypes[] types = PatternTypes.values();
-		  PatternTypes type = types[RANDOM.nextInt(types.length)];
-		  switch(type)
-		  {
-			  case NUMBER_PATTERN:
-				  question = NumberPatternQuestionGenerator.generateQuestion();
-				  break;
-
-			  case WEEKDAY_PATTERN:
-				  question = WeekdayPatternQuestionGenerator.generateQuestion();
-				  break;
-
-			  case MONTH_PATTERN:
-				  question = MonthPatternQuestionGenerator.generateQuestion();
-				  break;
-		  }
+		  question = setQuestionForPatternType();
 	  }
 
 	  else if(question.getQuestion().contains("measurement_type"))
@@ -1653,68 +1721,12 @@ public class QuestionPage extends Activity
 	  }
 
 	  else if(question.getQuestion().contains("fraction_type")) {
-		  FractionTypes[] types = FractionTypes.values();
-		  FractionTypes type = types[RANDOM.nextInt(types.length)];
-
-		  switch(type)
-		  {
-			  case FRACTION_SERIES:
-				  question = FractionSeriesQuestionGenerator.generateQuestion();
-				  break;
-
-			  case STORY_TYPE:
-				  question = FractionStoryQuestionGenerator.generateRemainingQuestion();
-				  break;
-
-			  case FRACTION_WITH_AGE:
-				  question = FractionAgeQuestionGenerator.generateQuestion();
-				  break;
-
-			  case FRACTION_OF_NUMBER:
-				  question = FractionOfNumberQuestionGenerator.generateQuestion();
-				  break;
-
-			  case FRACTION_OF_MEASUREMENT_DATA:
-				  question = FractionOfMeasurementQuestionGenerator.generateQuestion();
-				  break;
-
-			  case FRACTION_TIME_STORY:
-				  question = FractionTimeStoryQuestionGenerator.generateQuestion();
-				  break;
-
-			  case FRACTION_TRUE_FALSE:
-				  question = FractionTrueFalseQuestionGenerator.generateQuestion();
-				  break;
-
-			  case FRACTION_CONCEPTS:
-				  question = FractionConceptQuestionGenerator.generateQuestion();
-				  break;
-
-			  default:
-				  question = fractionQuestionGenerator.generateQuestion();
-				  break;
-		  }
+		  question = setQuestionForFractionType();
 	  }
 
 	  else if(question.getQuestion().contains("pictograph_type") || question.getQuestion().contains("data_handling_type"))
 	  {
-		  int number = RANDOM.nextInt(100);
-		  if (number < 5) // 5% of concept questions and rest of them are pictograph questions
-		  {
-				  question = PictographConceptQuestionGenerator.generateQuestion();
-		  }
-		  else if(number < 20) //20% table type
-		  {
-			  question = TableQuestionGenerator.generateQuestion();
-		  }
-		  else if(number < 40) // 20% bar chart type
-		  {
-			  question = BarChartQuestionGenerator.generateQuestion();
-		  }
-		  else //60% pictograph questions
-		  {
-			  question = PictographQuestionGenerator.generateQuestion();
-		  }
+		 question = setQuestionForDataHandlingType();
 	  }
 
 	  else if(question.getQuestion().contains("calendar_type"))

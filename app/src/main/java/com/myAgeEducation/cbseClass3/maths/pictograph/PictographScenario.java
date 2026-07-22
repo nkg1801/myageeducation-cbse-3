@@ -1,7 +1,5 @@
 package com.myAgeEducation.cbseClass3.maths.pictograph;
-
 import android.text.TextUtils;
-
 import java.util.Random;
 
 public class PictographScenario
@@ -14,20 +12,16 @@ public class PictographScenario
     public String pluralItemName;
     public String mostQuestion;
     public String fewestQuestion;
-
     public String totalInCategoryTemplate;
     public String moreThanTemplate;
     public String totalTwoCategoriesTemplate;
     public String sameValueTemplate;
     public String totalAllQuestion;
-
-    //public PictographIconType[] allowedIconTypes;
-
     private String allowedIconTypes;
 
     private transient PictographIconType[] parsedAllowedIconTypes;
 
-    public PictographScenario()
+    private PictographScenario()
     {
 
     }
@@ -101,9 +95,7 @@ public class PictographScenario
         if (parsedAllowedIconTypes == null)
         {
             String[] values = allowedIconTypes.split("\\s*,\\s*");
-
-            parsedAllowedIconTypes =
-                    new PictographIconType[values.length];
+            parsedAllowedIconTypes = new PictographIconType[values.length];
 
             for (int i = 0; i < values.length; i++)
             {
@@ -117,15 +109,12 @@ public class PictographScenario
     public void setAllowedIconTypes(String allowedIconTypes)
     {
         this.allowedIconTypes = allowedIconTypes;
-
         parsedAllowedIconTypes = null;
     }
 
     public PictographIconType getRandomAllowedIconType()
     {
         PictographIconType[] types = getAllowedIconTypes();
-
         return types[new Random().nextInt(types.length)];
     }
-
 }

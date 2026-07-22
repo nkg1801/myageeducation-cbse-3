@@ -12,25 +12,17 @@ public final class StoryCharacterUtil
 
     public static StoryCharacter getRandomCharacter()
     {
-        boolean male =
-                RANDOM.nextBoolean();
+        boolean male = RANDOM.nextBoolean();
 
         if (male)
         {
-            return new StoryCharacter(
-                    PersonNameUtil.getMaleName(), true,
-                    "His",
-                    "him");
+            return new StoryCharacter(PersonNameUtil.getMaleName(), true, "His", "him");
         }
 
-        return new StoryCharacter(
-                PersonNameUtil.getFemaleName(), false,
-                "Her",
-                "her");
+        return new StoryCharacter( PersonNameUtil.getFemaleName(), false, "Her", "her");
     }
 
-    public static String getAnotherPersonName(
-            StoryCharacter character)
+    public static String getAnotherPersonName(StoryCharacter character)
     {
         String name;
 
@@ -38,17 +30,14 @@ public final class StoryCharacterUtil
         {
             if (character.isMale())
             {
-                name =
-                        PersonNameUtil.getFemaleName();
+                name = PersonNameUtil.getFemaleName();
             }
             else
             {
-                name =
-                        PersonNameUtil.getMaleName();
+                name = PersonNameUtil.getMaleName();
             }
         }
         while (name.equals(character.getName()));
-
         return name;
     }
 }
