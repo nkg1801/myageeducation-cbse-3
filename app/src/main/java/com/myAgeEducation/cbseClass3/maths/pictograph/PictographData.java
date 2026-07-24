@@ -1,7 +1,5 @@
 package com.myAgeEducation.cbseClass3.maths.pictograph;
 
-import java.util.Random;
-
 public class PictographData
 {
     public int valuePerIcon;
@@ -39,6 +37,6 @@ public class PictographData
 
     public String[] getLabels()
     {
-        return scenario.getLabels();
+        return scenario.getParsedLabels();
     }
 }

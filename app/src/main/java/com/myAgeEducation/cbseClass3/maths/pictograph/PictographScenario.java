@@ -6,7 +6,7 @@ public class PictographScenario
 {
     public String scenarioCode;
     public String introduction;
-    private String labels;
+    public String labels;
     private transient String[] parsedLabels;
     public String itemName;
     public String pluralItemName;
@@ -17,11 +17,11 @@ public class PictographScenario
     public String totalTwoCategoriesTemplate;
     public String sameValueTemplate;
     public String totalAllQuestion;
-    private String allowedIconTypes;
+    public String allowedIconTypes;
 
     private transient PictographIconType[] parsedAllowedIconTypes;
 
-    private PictographScenario()
+    public PictographScenario()
     {
 
     }
@@ -58,7 +58,7 @@ public class PictographScenario
         this.allowedIconTypes = allowedIconTypes;
     }
 
-    public String[] getLabels()
+    /*public String[] getLabels()
     {
         if (parsedLabels == null)
         {
@@ -70,9 +70,24 @@ public class PictographScenario
         }
 
         return parsedLabels;
+    }*/
+
+    public String[] getParsedLabels()
+    {
+        if (parsedLabels == null)
+        {
+            if (labels == null)
+            {
+                return new String[0];
+            }
+
+            parsedLabels = labels.split("\\s*,\\s*");
+        }
+
+        return parsedLabels;
     }
 
-    public void setLabels(String[] labels)
+    public void setLabelsForPictograph(String[] labels)
     {
         this.labels = TextUtils.join(",", labels);
 
@@ -80,7 +95,7 @@ public class PictographScenario
         this.parsedLabels = null;
     }
 
-    public String getLabel(int index)
+    /*public String getLabel(int index)
     {
         return getLabels()[index];
     }
@@ -88,9 +103,20 @@ public class PictographScenario
     public int getLabelCount()
     {
         return getLabels().length;
+    }*/
+
+    public String getLabel(int index)
+    {
+        return getParsedLabels()[index];
     }
 
-    public PictographIconType[] getAllowedIconTypes()
+    public int getLabelCount()
+    {
+        return getParsedLabels().length;
+    }
+
+
+    /*public PictographIconType[] getAllowedIconTypes()
     {
         if (parsedAllowedIconTypes == null)
         {
@@ -115,6 +141,28 @@ public class PictographScenario
     public PictographIconType getRandomAllowedIconType()
     {
         PictographIconType[] types = getAllowedIconTypes();
+        return types[new Random().nextInt(types.length)];
+    }*/
+
+    public PictographIconType[] getParsedAllowedIconTypes()
+    {
+        if (parsedAllowedIconTypes == null)
+        {
+            String[] values = allowedIconTypes.split("\\s*,\\s*");
+            parsedAllowedIconTypes = new PictographIconType[values.length];
+
+            for (int i = 0; i < values.length; i++)
+            {
+                parsedAllowedIconTypes[i] = PictographIconType.valueOf(values[i]);
+            }
+        }
+
+        return parsedAllowedIconTypes;
+    }
+
+    public PictographIconType getRandomAllowedIconType()
+    {
+        PictographIconType[] types = getParsedAllowedIconTypes();
         return types[new Random().nextInt(types.length)];
     }
 }

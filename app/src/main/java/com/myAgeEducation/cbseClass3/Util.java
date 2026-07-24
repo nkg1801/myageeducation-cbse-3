@@ -87,6 +87,7 @@ public class Util
     static Double ServerTime;
     static String ServerTimeInMonth = "";
 
+    static boolean downloadPictographScenarios = true;
     public static ArrayList<PictographScenario> DownloadedPictographScenarios = new ArrayList<>();
 
     public enum BackgroundTheme {

@@ -16,30 +16,18 @@ public class MultiplicationStoryQuestionGenerator {
 
     public static Question generateQuestion() {
         MultiplicationStoryQuestionData data = MultiplicationStoryDataGenerator.generate();
-
         String[] options = generateOptions(data);
-
         Question question = new Question();
-
         question.setQuestion(data.question);
-
         question.setOption1(options[0]);
-
         question.setOption2(options[1]);
-
         question.setOption3(options[2]);
-
-        question.setOption4(
-                options[3]);
-
-        question.setAnswer(
-                String.valueOf(data.answer));
-
+        question.setOption4(options[3]);
+        question.setAnswer(String.valueOf(data.answer));
         return question;
     }
 
-    private static String[] generateOptions(
-            MultiplicationStoryQuestionData data)
+    private static String[] generateOptions(MultiplicationStoryQuestionData data)
     {
         switch (data.template.type)
         {
@@ -59,147 +47,82 @@ public class MultiplicationStoryQuestionGenerator {
                 return createScalingOptions(data);
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown multiplication story type");
+                throw new IllegalArgumentException("Unknown multiplication story type");
         }
     }
 
-    private static String[] createEqualGroupsOptions(
-            MultiplicationStoryQuestionData data)
+    private static String[] createEqualGroupsOptions(MultiplicationStoryQuestionData data)
     {
-        return createGeneralMultiplicationOptions(
-                data.firstNumber,
-                data.secondNumber);
+        return createGeneralMultiplicationOptions(data.firstNumber, data.secondNumber);
     }
 
-
-    private static String[] createMultiplyBy10Options(
-            MultiplicationStoryQuestionData data)
+    private static String[] createMultiplyBy10Options(MultiplicationStoryQuestionData data)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
-
-        int number =
-                data.firstNumber;
-
-        int answer =
-                number * 10;
-
+        Set<String> options = new LinkedHashSet<>();
+        int number = data.firstNumber;
+        int answer = number * 10;
         options.add(String.valueOf(answer));
-
         addOption(options, number);
-
-        addOption(options,
-                Integer.parseInt(number + "0") + 10);
-
-        addOption(options,
-                Integer.parseInt("2" + number));
-
-        addOption(options,
-                answer + 10);
-
-        addOption(options,
-                answer - 10);
-
+        addOption(options, Integer.parseInt(number + "0") + 10);
+        addOption(options, Integer.parseInt("2" + number));
+        addOption(options, answer + 10);
+        addOption(options, answer - 10);
         return finalizeOptions(options);
     }
 
-    private static String[] createTimeConversionOptions(
-            MultiplicationStoryQuestionData data)
+    private static String[] createTimeConversionOptions(MultiplicationStoryQuestionData data)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
-
-        int weeks =
-                data.firstNumber;
-
-        options.add(
-                String.valueOf(weeks * 7));
-
+        Set<String> options = new LinkedHashSet<>();
+        int weeks = data.firstNumber;
+        options.add(String.valueOf(weeks * 7));
         addOption(options, weeks * 5);
-
         addOption(options, weeks * 6);
-
         addOption(options, weeks * 8);
-
         addOption(options, weeks * 9);
-
         return finalizeOptions(options);
     }
 
-    private static String[] createRepeatedEventOptions(
-            MultiplicationStoryQuestionData data)
+    private static String[] createRepeatedEventOptions(MultiplicationStoryQuestionData data)
     {
-        return createGeneralMultiplicationOptions(
-                data.firstNumber,
-                data.secondNumber);
+        return createGeneralMultiplicationOptions(data.firstNumber, data.secondNumber);
     }
 
-    private static String[] createGeneralMultiplicationOptions(
-            int firstNumber,
-            int secondNumber)
+    private static String[] createGeneralMultiplicationOptions(int firstNumber, int secondNumber)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
-
-        int answer =
-                firstNumber * secondNumber;
+        Set<String> options = new LinkedHashSet<>();
+        int answer = firstNumber * secondNumber;
 
         options.add(String.valueOf(answer));
 
         // Typical multiplication mistakes
         addOption(options, (firstNumber - 1) * secondNumber);
         addOption(options, (firstNumber + 1) * secondNumber);
-
         addOption(options, firstNumber * (secondNumber - 1));
         addOption(options, firstNumber * (secondNumber + 1));
-
         addOption(options, (firstNumber - 1) * (secondNumber - 1));
         addOption(options, (firstNumber + 1) * (secondNumber + 1));
-
         addOption(options, answer + firstNumber);
         addOption(options, answer - firstNumber);
-
         addOption(options, answer + secondNumber);
         addOption(options, answer - secondNumber);
-
         return finalizeOptions(options);
     }
 
-    private static String[] createScalingOptions(
-            MultiplicationStoryQuestionData data)
+    private static String[] createScalingOptions(MultiplicationStoryQuestionData data)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
-
-        int weight =
-                data.firstNumber;
-
-        int factor =
-                data.secondNumber;
-
-        int answer =
-                weight * factor;
-
-        options.add(
-                String.valueOf(answer));
-
-        addOption(options,
-                weight + factor);
-
-        addOption(options,
-                weight * (factor - 1));
-
-        addOption(options,
-                weight * (factor + 1));
-
-        addOption(options,
-                answer + factor);
-
+        Set<String> options = new LinkedHashSet<>();
+        int weight = data.firstNumber;
+        int factor = data.secondNumber;
+        int answer = weight * factor;
+        options.add(String.valueOf(answer));
+        addOption(options, weight + factor);
+        addOption(options, weight * (factor - 1));
+        addOption(options, weight * (factor + 1));
+        addOption(options, answer + factor);
         return finalizeOptions(options);
     }
 
-    private static String[] finalizeOptions(
+    /*private static String[] finalizeOptions(
             Set<String> options)
     {
         List<String> list =
@@ -232,61 +155,45 @@ public class MultiplicationStoryQuestionGenerator {
         Collections.shuffle(list);
 
         return list.toArray(new String[0]);
-    }
+    }*/
 
-    private static String[] createOptions(
-            int a,
-            int b)
+    private static String[] finalizeOptions(Set<String> options)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
+        // First element in the LinkedHashSet is always the correct answer
+        String correctAnswer = options.iterator().next();
 
-        int answer =
-                a * b;
+        List<String> distractors = new ArrayList<>(options);
+        distractors.remove(correctAnswer);
 
-        options.add(
-                String.valueOf(answer));
+        Collections.shuffle(distractors);
 
-        addOption(options, (a - 1) * b);
-        addOption(options, (a + 1) * b);
+        List<String> finalOptions = new ArrayList<>();
+        finalOptions.add(correctAnswer);
 
-        addOption(options, a * (b - 1));
-        addOption(options, a * (b + 1));
-
-        addOption(options, (a - 1) * (b - 1));
-        addOption(options, (a + 1) * (b + 1));
-
-        addOption(options, answer + a);
-        addOption(options, answer - a);
-
-        addOption(options, answer + b);
-        addOption(options, answer - b);
-
-        while (options.size() < 4)
+        while (finalOptions.size() < 4 && !distractors.isEmpty())
         {
-            int value =
-                    answer + RANDOM.nextInt(21) - 10;
-
-            addOption(options, value);
+            finalOptions.add(distractors.remove(0));
         }
 
-        List<String> list =
-                new ArrayList<>(options);
+        while (finalOptions.size() < 4)
+        {
+            String option = String.valueOf(RANDOM.nextInt(300) + 1);
 
-        Collections.shuffle(list);
+            if (!finalOptions.contains(option))
+            {
+                finalOptions.add(option);
+            }
+        }
 
-        return list.subList(0, 4)
-                .toArray(new String[0]);
+        Collections.shuffle(finalOptions);
+        return finalOptions.toArray(new String[0]);
     }
 
-    private static void addOption(
-            Set<String> options,
-            int value)
+    private static void addOption(Set<String> options, int value)
     {
         if (value > 0)
         {
-            options.add(
-                    String.valueOf(value));
+            options.add(String.valueOf(value));
         }
     }
 }

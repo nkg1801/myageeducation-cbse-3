@@ -344,12 +344,19 @@ public class PictographQuestionGenerator
         {
             List<String> options = new ArrayList<>();
 
-            Collections.addAll(
-                    options,
-                    questionData.pictographData.getLabels());
+            // Always include the correct answer
+            options.add(questionData.correctAnswer);
+
+            List<String> labels = new ArrayList<>(Arrays.asList(questionData.pictographData.getLabels()));
+            labels.remove(questionData.correctAnswer);
+            Collections.shuffle(labels);
+
+            while (options.size() < 4 && !labels.isEmpty())
+            {
+                options.add(labels.remove(0));
+            }
 
             Collections.shuffle(options);
-
             return options.toArray(new String[0]);
         }
 
@@ -384,8 +391,7 @@ public class PictographQuestionGenerator
         }
 
         // Select only 3 distractors
-        List<Integer> distractorList =
-                new ArrayList<>(distractors);
+        List<Integer> distractorList = new ArrayList<>(distractors);
 
         Collections.shuffle(distractorList);
 
@@ -396,26 +402,21 @@ public class PictographQuestionGenerator
 
         for (int i = 0; i < 3; i++)
         {
-            options.add(
-                    String.valueOf(distractorList.get(i)));
+            options.add(String.valueOf(distractorList.get(i)));
         }
 
         Collections.shuffle(options);
-
         return options.toArray(new String[0]);
     }
 
     private static String[] generateSameValueOptions(PictographQuestionData questionData)
     {
         PictographData data = questionData.pictographData;
-        PictographScenario pictographScenario = data.scenario;
 
         Set<String> options = new LinkedHashSet<>();
 
         // Always add the correct answer first
         options.add(questionData.correctAnswer);
-
-
 
         // Generate every possible pair
         for (int i = 0; i < data.getLabelCount(); i++)
@@ -446,8 +447,7 @@ public class PictographQuestionGenerator
         // Add only 3 wrong answers
         for (int i = 0; i < 3 && i < wrongOptions.size(); i++)
         {
-            finalOptions.add(
-                    wrongOptions.get(i));
+            finalOptions.add(wrongOptions.get(i));
         }
 
         Collections.shuffle(finalOptions);
@@ -512,53 +512,38 @@ public class PictographQuestionGenerator
 
     // IMAGE CODE
 
-    private static String createImageCode(
-            PictographData data)
+    private static String createImageCode(PictographData data)
     {
-        StringBuilder code =
-                new StringBuilder("PICTOGRAPH");
-
-        code.append("_")
-                .append(data.scenario.scenarioCode);
-
-        code.append("_")
-                .append(data.iconType.getCode());
-
-        code.append("_")
-                .append(data.valuePerIcon);
+        StringBuilder code = new StringBuilder("PICTOGRAPH");
+        code.append("_").append(data.scenario.scenarioCode.replace("_", ""));
+        code.append("_").append(data.iconType.getCode());
+        code.append("_").append(data.valuePerIcon);
 
         // Number of categories
-        code.append("_")
-                .append(data.getLabelCount());
+        code.append("_").append(data.getLabelCount());
 
         // Store actual labels
         for (String label : data.getLabels())
         {
-            code.append("_")
-                    .append(label);
+            code.append("_").append(label);
         }
 
         // Store icon counts
         for (int iconCount : data.iconCounts)
         {
-            code.append("_")
-                    .append(iconCount);
+            code.append("_").append(iconCount);
         }
 
         return code.toString();
     }
 
-    private static boolean hasMatchingPair(
-            PictographData data)
+    private static boolean hasMatchingPair(PictographData data)
     {
         for (int i = 0; i < data.iconCounts.length; i++)
         {
-            for (int j = i + 1;
-                 j < data.iconCounts.length;
-                 j++)
+            for (int j = i + 1; j < data.iconCounts.length; j++)
             {
-                if (data.iconCounts[i]
-                        == data.iconCounts[j])
+                if (data.iconCounts[i] == data.iconCounts[j])
                 {
                     return true;
                 }
@@ -568,14 +553,9 @@ public class PictographQuestionGenerator
         return false;
     }
 
-    private static boolean hasUniqueMost(
-            PictographData data)
+    private static boolean hasUniqueMost(PictographData data)
     {
-        int max =
-                Arrays.stream(data.iconCounts)
-                        .max()
-                        .orElse(0);
-
+        int max = Arrays.stream(data.iconCounts).max().orElse(0);
         int count = 0;
 
         for (int value : data.iconCounts)
@@ -589,14 +569,9 @@ public class PictographQuestionGenerator
         return count == 1;
     }
 
-    private static boolean hasUniqueFewest(
-            PictographData data)
+    private static boolean hasUniqueFewest(PictographData data)
     {
-        int min =
-                Arrays.stream(data.iconCounts)
-                        .min()
-                        .orElse(0);
-
+        int min = Arrays.stream(data.iconCounts).min().orElse(0);
         int count = 0;
 
         for (int value : data.iconCounts)

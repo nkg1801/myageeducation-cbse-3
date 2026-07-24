@@ -1,15 +1,11 @@
 package com.myAgeEducation.cbseClass3.maths.pictograph;
 
-import static com.myAgeEducation.cbseClass3.maths.pictograph.PictographImageGenerator.getIconType;
 import static com.myAgeEducation.cbseClass3.maths.utils.PersonNameUtil.getDifferentNames;
-
 import com.myAgeEducation.cbseClass3.Util;
 import com.myAgeEducation.cbseClass3.maths.utils.ColorUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.VehicleNameUtil;
-
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -24,6 +20,22 @@ public class PictographGenerator
 
     private static final PictographScenario[] SCENARIOS =
             {
+                    new PictographScenario(
+                            "BUSROUTES",
+                            "The pictograph shows the number of students travel on different routes.",
+                            "Route A, Route B, Route C, Route D",
+                            "student",
+                            "students",
+                            "Which route has the most students?",
+                            "Which route has the least students?",
+                            "How many students travel on %s?",
+                            "How many more students travel on %s than %s?",
+                            "How many students use %s and %s together?",
+                            "Which two routes is used by the same number of students?",
+                            "How many students travel on all routes together?",
+                            "PNGVEHICLE,STAR,DIAMOND,PNGVEHICLE,TRIANGLE,PNGVEHICLE,PNGVEHICLE"
+                    ),
+
                     new PictographScenario(
                             "BOOKSREAD",
                             "The pictograph shows the number of books read in a month by a group of students.",
@@ -107,19 +119,12 @@ public class PictographGenerator
                             "Green,Red,Pink,Yellow",
                             "student",
                             "students",
-                            // MOST
                             "Which bag colour is the most popular?",
-                            // FEWEST
                             "Which bag colour is the least popular?",
-                            // TOTAL_IN_CATEGORY
                             "How many students have %s bags?",
-                            // MORE_THAN
                             "How many more students have %s bags than %s bags?",
-                            // TOTAL_TWO_CATEGORIES
                             "How many students have %s and %s bags altogether?",
-                            // SAME_VALUE
                             "Which two bag colours are equally popular?",
-                            // TOTAL_ALL
                             "How many students are shown in total?",
                             "PNG_BAG,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
@@ -127,7 +132,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "TREES",
                             "The pictograph shows the number of trees planted by four classes.",
-                            "20,35,67,98",
+                            "Class 1,Class 2,Class 3,Class 4",
                             "tree",
                             "trees",
                             "Which class planted the most trees?",
@@ -146,26 +151,12 @@ public class PictographGenerator
                             "Dog,Cat,Rabbit,Fish",
                             "pet",
                             "pets",
-
-                            // MOST
                             "Which pet is the most common?",
-
-                            // FEWEST
                             "Which pet is the least common?",
-
-                            // TOTAL_IN_CATEGORY
                             "How many %s are there?",
-
-                            // MORE_THAN
                             "How many more %s are there than %s?",
-
-                            // TOTAL_TWO_CATEGORIES
                             "How many %s and %s are there altogether?",
-
-                            // SAME_VALUE
                             "Which two types of pets are equal in number?",
-
-                            // TOTAL_ALL
                             "What is the total number of pets?",
                             "PNG_PETS,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
@@ -176,20 +167,12 @@ public class PictographGenerator
                             "Vanilla,Chocolate,Strawberry,Mango",
                             "ice-cream",
                             "ice-creams",
-
-                            // MOST
                             "Which flavour of ice-cream was sold the most?",
-                            // FEWEST
                             "Which flavour of ice-cream was sold the least?",
-                            // TOTAL_IN_CATEGORY
                             "How many %s ice-creams were sold?",
-                            // MORE_THAN
                             "How many more %s ice-creams were sold than %s ice-creams?",
-                            // TOTAL_TWO_CATEGORIES
                             "How many %s and %s ice-creams were sold altogether?",
-                            // SAME_VALUE
                             "Which two flavours of ice-cream were sold in equal numbers?",
-                            // TOTAL_ALL
                             "What is the total number of ice-creams sold?",
                             "ICE_CREAM,PNG_ICE_CREAM,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
@@ -200,19 +183,12 @@ public class PictographGenerator
                             "Manas,Parag,Jitin,Maya",
                             "book",
                             "books",
-                            // MOST
                             "Who read the most books?",
-                            // FEWEST
                             "Who read the fewest books?",
-                            // TOTAL_IN_CATEGORY
                             "How many books did %s read?",
-                            // MORE_THAN
                             "How many more books did %s read than %s?",
-                            // TOTAL_TWO_CATEGORIES
                             "How many books did %s and %s read altogether?",
-                            // SAME_VALUE
                             "Which two students read the same number of books?",
-                            // TOTAL_ALL
                             "What is the total number of books read by all four students?",
                             "BOOK,COLOR_BOOK,PNG_BOOK,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
@@ -221,22 +197,14 @@ public class PictographGenerator
                             "CLASSES",
                             "The pictograph shows the number of students in four classes.",
                             "Class-1,Class-2,Class-3,Class-4",
-
                             "student",
                             "students",
-                            // MOST
                             "Which class has the most students?",
-                            // FEWEST
                             "Which class has the fewest students?",
-                            // TOTAL_IN_CATEGORY
                             "How many students are there in %s?",
-                            // MORE_THAN
                             "How many more students are there in %s than in %s?",
-                            // TOTAL_TWO_CATEGORIES
                             "How many students are there in %s and %s altogether?",
-                            // SAME_VALUE
                             "Which two classes have the same number of students?",
-                            // TOTAL_ALL
                             "What is the total number of students in all four classes?",
                             "FILLED_PERSON,STICK_PERSON,PNG_PERSON,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
@@ -245,22 +213,14 @@ public class PictographGenerator
                             "FRUITS",
                             "The pictograph shows the number of fruits sold at a fruit shop.",
                             "Banana,Mango,Apple,Orange",
-
                             "fruit",
                             "fruits",
-                            // MOST
                             "Which fruit was sold the most?",
-                            // FEWEST
                             "Which fruit was sold the least?",
-                            // TOTAL_IN_CATEGORY
                             "How many %s were sold?",
-                            // MORE_THAN
                             "How many more %s were sold than %s?",
-                            // TOTAL_TWO_CATEGORIES
                             "How many %s and %s were sold altogether?",
-                            // SAME_VALUE
                             "Which two fruits were sold in equal numbers?",
-                            // TOTAL_ALL
                             "What is the total number of fruits sold?",
                             "FRUIT,COLOR_APPLE,PNG_FRUIT,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
@@ -268,22 +228,15 @@ public class PictographGenerator
                     new PictographScenario(
                             "SPORTS",
                             "The pictograph shows the favourite sports of a group of students.",
-                            "Football,Cricket,Hockey,Tennis", //keeping some default values.. it is required as the replacement logic may not execute because of non-existence switch case
+                            "Football,Cricket,Hockey,Tennis", //keeping some default values. it is required as the replacement logic may not execute because of non-existence switch case
                             "student",
                             "students",
-                            // MOST
                             "Which sport is liked by the most students?",
-                            // FEWEST
                             "Which sport is liked by the fewest students?",
-                            // TOTAL_IN_CATEGORY
                             "How many students like %s?",
-                            // MORE_THAN
                             "How many more students like %s than %s?",
-                            // TOTAL_TWO_CATEGORIES
                             "How many students like %s and %s altogether?",
-                            // SAME_VALUE
                             "Which two sports are liked by the same number of students?",
-                            // TOTAL_ALL
                             "What is the total number of students represented in the pictograph?",
                             "BALL,PNG_BALL,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     )
@@ -342,90 +295,24 @@ public class PictographGenerator
         return selectedClasses.toArray(new String[count]);
     }
 
-    private static String[] getAnyFourLabels(String commaSeparatedLabels)
-    {
-        String[] labels = commaSeparatedLabels.split(",");
-        List<String> list = Arrays.asList(labels);
-        Collections.shuffle(list);
-        return list.subList(0, 4).toArray(new String[4]);
-    }
-
-   /*rivate static PictographScenario addScenario()
-    {
-        String tempLabels = "Apple,Orange,Mango,Banana,Dragon Fruit,Guava,Pomegranate";
-        String code = "FAVORITEFRUITS";
-        String introduction = "The pictograph shows the favourite fruits of a group of students.";
-
-        // we need only four items from the list so randomly selecting four from the list
-        String[] labels = getAnyFourLabels(tempLabels);
-
-        String singular = "fruit";
-        String plural = "fruits";
-        String most = "Which fruit is liked by the most students?";
-        String fewest = "Which fruit is liked by the fewest students?";
-        String totalInCategory = "How many students like %s?";
-        String moreThan = "How many more students like %s than %s?";
-        String totalTwoCategories = "How many students like %s and %s altogether?";
-        String sameValue = "Which two fruits are liked by the same number of students?";
-        String totalAll = "What is the total number of students represented in the pictograph?";
-
-        String iconNames = "FILLED, STICK, STAR, DIAMOND, HEART, TRIANGLE";
-        String[] iconTypes = iconNames.split(",");
-
-        PictographIconType[] pictographIconTypes = new PictographIconType[iconTypes.length];
-        for (int i = 0; i < iconTypes.length; i++)
-        {
-            pictographIconTypes[i] = getIconType(iconTypes[i].trim());
-        }
-
-        return new PictographScenario(code, introduction, labels, singular, plural, most, fewest, totalInCategory,
-                moreThan, totalTwoCategories, sameValue, totalAll, pictographIconTypes);
-    }*/
-
     private static ArrayList<PictographScenario> getAllScenarios()
     {
         ArrayList<PictographScenario> scenarios = new ArrayList<>();
         Collections.addAll(scenarios, SCENARIOS);
-        //Collections.addAll(scenarios, Util.DownloadedPictographScenarios);
-
-        /*for(PictographScenario scenario : Util.DownloadedPictographScenarios)
-        {
-            if(scenario.allowedIconTypes.length == 0)
-            {
-                scenario.allowedIconTypes = new PictographIconType[]
-                        {
-                                PictographIconType.CIRCLE,
-                                PictographIconType.STAR,
-                                PictographIconType.DIAMOND,
-                                PictographIconType.TRIANGLE
-                        };
-            }
-            scenarios.add(scenario);
-        }*/
-
-        //scenarios.addAll(Util.DownloadedPictographScenarios);
-        //adding downloaded scenarios here
-        //scenarios.add(addScenario());
+        scenarios.addAll(Util.DownloadedPictographScenarios);
         return scenarios;
     }
 
     public static PictographData generate()
     {
-        //PictographScenario scenario = SCENARIOS[RANDOM.nextInt(SCENARIOS.length)];
         PictographScenario scenario = getAllScenarios().get(RANDOM.nextInt(getAllScenarios().size()));
-
         int valuePerIcon = VALUE_PER_ICON[RANDOM.nextInt(VALUE_PER_ICON.length)];
-
-        /*PictographIconType[] allowedTypes = scenario.allowedIconTypes;
-
-        PictographIconType iconType = allowedTypes[RANDOM.nextInt(allowedTypes.length)];*/
-
         PictographIconType iconType = scenario.getRandomAllowedIconType();
 
         // replace existing labels with random labels.
-        String[] labels = generateLabels(scenario.scenarioCode, scenario.getLabels());
+        String[] labels = generateLabels(scenario.scenarioCode, scenario.getParsedLabels());
 
-        scenario.setLabels(labels);
+        scenario.setLabelsForPictograph(labels);
         int categoryCount = labels.length;
         int[] iconCounts = new int[categoryCount];
 
@@ -467,8 +354,7 @@ public class PictographGenerator
             // All categories have different values
             for (int i = 0; i < categoryCount; i++)
             {
-                iconCounts[i] =
-                        availableCounts.get(i);
+                iconCounts[i] = availableCounts.get(i);
             }
         }
 
@@ -480,31 +366,31 @@ public class PictographGenerator
         switch (scenarioCode)
         {
             case "BIRDS":
-                return getBirdNames(4);
+                return getBirdNames(existingLabels.length);
 
             case "BOOKS":
             case "BOOKSREAD":
-                return getDifferentNames(4);
+                return getDifferentNames(existingLabels.length);
 
             case "SPORTS":
-                return getSportsNames(4);
+                return getSportsNames(existingLabels.length);
 
             case "FRUITS":
             case "FAVORITEFRUITS":
-                return getFruitNames(4);
+                return getFruitNames(existingLabels.length);
 
             case "CLASSES":
             case "TREES":
-                return getClassNames(4);
+                return getClassNames(existingLabels.length);
 
             case "PETS":
-                return getPetNames(4);
+                return getPetNames(existingLabels.length);
 
             case "BAGS":
-                return ColorUtils.getColorNames(4);
+                return ColorUtils.getColorNames(existingLabels.length);
 
             case "SCHOOLTRANSPORT":
-                return VehicleNameUtil.getDifferentVehicles(4);
+                return VehicleNameUtil.getDifferentVehicles(existingLabels.length);
 
             default:
                 return existingLabels;

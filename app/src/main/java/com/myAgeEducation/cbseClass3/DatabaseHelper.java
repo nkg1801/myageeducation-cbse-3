@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
+import com.myAgeEducation.cbseClass3.maths.pictograph.PictographScenario;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.io.File;
@@ -18,9 +19,9 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Objects;
 
-class DatabaseHelper extends SQLiteOpenHelper
+public class DatabaseHelper extends SQLiteOpenHelper
 {
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
     private static String DB_PATH;
     private static String DB_NAME = "questions_cbse3.db";
     private static final int CHAPTER_COLUMN = 1;
@@ -48,7 +49,7 @@ class DatabaseHelper extends SQLiteOpenHelper
     /**
      * Creates a empty database on the system and rewrites it with your own database.
      * */
-    void createDataBase() throws IOException
+    public void createDataBase() throws IOException
     {
         boolean dbExist = checkDataBase();
         boolean doCopy;
@@ -122,7 +123,7 @@ class DatabaseHelper extends SQLiteOpenHelper
         myInput.close();
     }
 
-    void openDataBase() throws SQLException {
+    public void openDataBase() throws SQLException {
 
         //Open the database
         String myPath = DB_PATH + DB_NAME;
@@ -216,9 +217,7 @@ class DatabaseHelper extends SQLiteOpenHelper
 
     boolean addQuestions(String tableName, ArrayList<Question> questionList, int set)
     {
-
         tableName = tableName.toUpperCase();
-
         deleteTableData(tableName, set);// lets delete existing questions for this set just to make sure previous things are not there
 
 		for(int i = 0; i < questionList.size(); i++) {
@@ -249,11 +248,158 @@ class DatabaseHelper extends SQLiteOpenHelper
         return true;
     }
 
+    boolean addPictographScenarios(ArrayList<PictographScenario> pictographScenarios)
+    {
+        String tableName = "PICTOGRAPH_SCENARIO";
+
+        deletePictographScenarioTableData();
+
+        for(int i = 0; i < pictographScenarios.size(); i++) {
+            PictographScenario pictographScenario = pictographScenarios.get(i);
+
+            ContentValues columnValues = new ContentValues();
+            columnValues.put("scenarioCode", pictographScenario.scenarioCode);
+            columnValues.put("introduction", pictographScenario.introduction);
+            columnValues.put("labels", pictographScenario.labels);
+            columnValues.put("itemName", pictographScenario.itemName);
+            columnValues.put("pluralItemName", pictographScenario.pluralItemName);
+            columnValues.put("mostQuestion", pictographScenario.mostQuestion);
+            columnValues.put("fewestQuestion", pictographScenario.fewestQuestion);
+            columnValues.put("totalInCategoryTemplate", pictographScenario.totalInCategoryTemplate);
+            columnValues.put("moreThanTemplate", pictographScenario.moreThanTemplate);
+            columnValues.put("totalTwoCategoriesTemplate", pictographScenario.totalTwoCategoriesTemplate);
+            columnValues.put("sameValueTemplate", pictographScenario.sameValueTemplate);
+            columnValues.put("totalAllQuestion", pictographScenario.totalAllQuestion);
+            columnValues.put("allowedIconTypes", pictographScenario.allowedIconTypes);
+
+            try {
+                myDataBase.insert(tableName, null, columnValues);
+            }
+            catch(Exception e)
+            {
+                Log.d("InsertError", Objects.requireNonNull(e.getMessage()));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public ArrayList<PictographScenario> getPictographScenarios()
+    {
+        ArrayList<PictographScenario> scenarios = new ArrayList<>();
+
+        Cursor cursor = null;
+
+        try
+        {
+            cursor = myDataBase.query(
+                    "PICTOGRAPH_SCENARIO",
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    "scenarioCode");
+
+            if (cursor.moveToFirst())
+            {
+                do
+                {
+                    PictographScenario scenario = new PictographScenario();
+
+                    scenario.scenarioCode =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("scenarioCode"));
+
+                    scenario.introduction =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("introduction"));
+
+                    scenario.labels =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("labels"));
+
+                    scenario.itemName =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("itemName"));
+
+                    scenario.pluralItemName =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("pluralItemName"));
+
+                    scenario.mostQuestion =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("mostQuestion"));
+
+                    scenario.fewestQuestion =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("fewestQuestion"));
+
+                    scenario.totalInCategoryTemplate =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("totalInCategoryTemplate"));
+
+                    scenario.moreThanTemplate =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("moreThanTemplate"));
+
+                    scenario.totalTwoCategoriesTemplate =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("totalTwoCategoriesTemplate"));
+
+                    scenario.sameValueTemplate =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("sameValueTemplate"));
+
+                    scenario.totalAllQuestion =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("totalAllQuestion"));
+
+                    scenario.allowedIconTypes =
+                            cursor.getString(
+                                    cursor.getColumnIndexOrThrow("allowedIconTypes"));
+
+                    scenarios.add(scenario);
+
+                }
+                while (cursor.moveToNext());
+            }
+        }
+        catch (Exception e)
+        {
+            Log.e("DB_ERROR", "Error reading pictograph scenarios", e);
+        }
+        finally
+        {
+            if (cursor != null)
+            {
+                cursor.close();
+            }
+        }
+
+        return scenarios;
+    }
+
+    void deletePictographScenarioTableData()
+    {
+        String tableName = "PICTOGRAPH_SCENARIO";
+        String query = "delete from " + tableName;
+        try
+        {
+            myDataBase.execSQL(query);
+            Log.d("DELETE", "DELETE Successful");
+        }
+        catch(Exception e)
+        {
+            Log.d("ERROR", Objects.requireNonNull(e.getMessage()));
+        }
+    }
+
     void updateDownloadStatus(String subject, int set)
     {
         try {
             String tableName = "DOWNLOAD_STATUS_" + subject.toUpperCase();
-            String columnName = "SET" + String.valueOf(set);
+            String columnName = "SET" + set;
             //update DOWNLOAD_STATUS_MATHS set SET1=1
             String query = "update " + tableName + " set " + columnName + " = 1";
             Log.d("QueryString", query);
@@ -429,86 +575,5 @@ class DatabaseHelper extends SQLiteOpenHelper
         }
 
         return downloadedSet;
-    }
-
-    public String getContestRules()
-    {
-        String tableName = "contest_related";
-        Cursor cursor;
-        String contestRules = "";
-
-        String query = "select rules from " + tableName;
-            try
-            {
-                cursor = myDataBase.rawQuery(query, null);
-            }
-            catch(Exception e)
-            {
-                Log.d("CBSE_3_Error", Objects.requireNonNull(e.getMessage()));
-                return contestRules;
-            }
-
-        if(cursor.getCount() > 0)
-        {
-            cursor.moveToFirst();
-            contestRules = cursor.getString(0);
-        }
-        cursor.close();
-
-        return contestRules;
-    }
-
-    public String getContestFaq()
-    {
-        String tableName = "contest_related";
-        Cursor cursor;
-        String faq = "";
-
-        String query = "select faq from " + tableName;
-        try
-        {
-            cursor = myDataBase.rawQuery(query, null);
-        }
-        catch(Exception e)
-        {
-            Log.d("CBSE_4_Error", Objects.requireNonNull(e.getMessage()));
-            return faq;
-        }
-
-        if(cursor.getCount() > 0)
-        {
-            cursor.moveToFirst();
-            faq = cursor.getString(0);
-        }
-        cursor.close();
-
-        return faq;
-    }
-
-    int getLocalContestRuleVersion()
-    {
-        int localContestRuleVersion = 0;
-
-        String query = "select contest_rules from QUESTION_DATABASE_VERSION";
-
-        Cursor cursor;
-
-        try
-        {
-            cursor = myDataBase.rawQuery(query, null);
-        }
-        catch(Exception e)
-        {
-            return -1;
-        }
-
-        if(cursor.getCount() > 0)
-        {
-            cursor.moveToFirst();
-            localContestRuleVersion = cursor.getInt(0);
-        }
-        cursor.close();
-
-        return localContestRuleVersion;
     }
 }

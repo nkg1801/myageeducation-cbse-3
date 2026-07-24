@@ -25,45 +25,29 @@ public class PictographImageGenerator
     }
     private static final Random RANDOM = new Random();
 
-    public static Bitmap generate(
-            Context context,
-            String imageCode)
+    public static Bitmap generate(Context context, String imageCode)
     {
-        String[] parts =
-                imageCode.split("_");
+        String[] parts = imageCode.split("_");
 
-        if (parts.length < 6
-                || !parts[0].equals("PICTOGRAPH"))
+        if (parts.length < 6 || !parts[0].equals("PICTOGRAPH"))
         {
-            throw new IllegalArgumentException(
-                    "Invalid pictograph image code: "
-                            + imageCode);
+            throw new IllegalArgumentException("Invalid pictograph image code: " + imageCode);
         }
 
-        int index = 1;
-
-        // Scenario
-        String scenarioCode =
-                parts[index++];
+        int index = 2;
 
         // Icon type
-        String iconCode =
-                parts[index++];
-
+        String iconCode = parts[index++];
+        //index++;
         // Value represented by one icon
-        int valuePerIcon =
-                Integer.parseInt(
-                        parts[index++]);
+        int valuePerIcon = Integer.parseInt(parts[index++]);
 
         // Number of categories
-        int categoryCount =
-                Integer.parseInt(
-                        parts[index++]);
+        int categoryCount = Integer.parseInt(parts[index++]);
 
         // Validate expected number of parts:
         // 5 fixed parts + labels + icon counts
-        int expectedLength =
-                5 + (categoryCount * 2);
+        int expectedLength = 5 + (categoryCount * 2);
 
         if (parts.length != expectedLength)
         {
@@ -78,49 +62,30 @@ public class PictographImageGenerator
         }
 
         // Read labels
-        String[] labels =
-                new String[categoryCount];
+        String[] labels = new String[categoryCount];
 
-        for (int i = 0;
-             i < categoryCount;
-             i++)
+        for (int i = 0; i < categoryCount; i++)
         {
-            labels[i] =
-                    parts[index++];
+            labels[i] = parts[index++];
         }
 
         // Read icon counts
-        int[] iconCounts =
-                new int[categoryCount];
+        int[] iconCounts = new int[categoryCount];
 
-        for (int i = 0;
-             i < categoryCount;
-             i++)
+        for (int i = 0; i < categoryCount; i++)
         {
-            iconCounts[i] =
-                    Integer.parseInt(
-                            parts[index++]);
+            iconCounts[i] = Integer.parseInt(parts[index++]);
         }
 
         PictographIconType iconType = getIconType(iconCode);
 
-        return generate(
-                context,
-                labels,
-                valuePerIcon,
-                iconCounts,
-                iconType);
+        return generate(context, labels, valuePerIcon, iconCounts, iconType);
     }
 
-    private static Bitmap generate(
-            Context context,
-            String[] labels,
-            int valuePerIcon,
-            int[] iconCounts,
-            PictographIconType iconType)
+    private static Bitmap generate(Context context, String[] labels, int valuePerIcon, int[] iconCounts, PictographIconType iconType)
     {
         int width = 1000;
-        int height = 650;
+        int height = 800;
 
         Bitmap bitmap =
                 Bitmap.createBitmap(
@@ -1482,8 +1447,9 @@ public class PictographImageGenerator
                 return PictographIconType.PNG_VEHICLE;
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown pictograph icon: " + iconCode);
+                /*throw new IllegalArgumentException(
+                        "Unknown pictograph icon: " + iconCode);*/
+                return PictographIconType.TRIANGLE;
         }
     }
 }

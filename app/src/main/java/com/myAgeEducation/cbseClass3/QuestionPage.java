@@ -665,7 +665,7 @@ public class QuestionPage extends Activity
 			img.setVisibility(View.VISIBLE);
 			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 		}
-		else if(imageData.contains("PICTOGRAPH"))
+		else if(imageData.contains("PICTOGRAPH_"))
 		{
 			Bitmap bitmap = PictographImageGenerator.generate(this, imageData);
 			img.setImageBitmap(bitmap);

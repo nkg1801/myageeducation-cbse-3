@@ -338,12 +338,10 @@ public class SubjectList extends Activity
                 try
                 {
                     isDownloadDisabled = temp;
-                    //Log.d("CBSE_isDownloadDisabled", String.valueOf(isDownloadDisabled));
                 }
 
-                catch(Exception e)
+                catch(Exception ignored)
                 {
-                    //Log.d("CBSE_Exception", e.getMessage());
                 }
 
                 if(isDownloadDisabled == 1) // download is disabled
@@ -363,14 +361,10 @@ public class SubjectList extends Activity
                         _randomQuestionSet = random.nextInt(downloadedSets.size());
                         _randomQuestionSet = downloadedSets.get(_randomQuestionSet);
 
-                        runnable = new Runnable(){
-                            @Override
-                            public void run()
-                            {
-                                runnableStarted = true;
-                                readQuestionsFromLocalDatabase();
-                                runnableStarted = false;
-                            }
+                        runnable = () -> {
+                            runnableStarted = true;
+                            readQuestionsFromLocalDatabase();
+                            runnableStarted = false;
                         };
                         new Thread(runnable).start();
                     }
@@ -378,6 +372,10 @@ public class SubjectList extends Activity
                 else
                 {
                     downloadQuestions(_downloadLinks.get(0));
+                    if(Util.downloadPictographScenarios)
+                    {
+                        downloadPictographScenarios();
+                    }
                 }
             }
 
@@ -447,7 +445,7 @@ public class SubjectList extends Activity
         if(Util.Subject.equalsIgnoreCase("maths"))
         {
             // we have only one question set for maths, since all questions are generated dynamically
-            _randomQuestionSet = 21;
+            _randomQuestionSet = Util.FIRST_SET;
         }
         else {
             _randomQuestionSet = Util.getRandomQuestionSet(); //getRandomQuestionSet();
@@ -475,7 +473,26 @@ public class SubjectList extends Activity
             {
                 Util.displayAlert("reading questions from local database failed. " + e.getMessage(), "Error", SubjectList.this);
             }
+
+            try {
+                runnable = () -> {
+                    runnableStarted = true;
+                    getScenariosFromDb();
+                    runnableStarted = false;
+                };
+                new Thread(runnable).start();
+            }
+
+            catch(Exception e)
+            {
+                Util.displayAlert("reading questions from local database failed. " + e.getMessage(), "Error", SubjectList.this);
+            }
+
         }
+        /*if(Util.downloadPictographScenarios)
+        {
+            downloadPictographScenarios();
+        }*/
     }
 
 	public void readQuestionsFromLocalDatabase()
@@ -487,8 +504,8 @@ public class SubjectList extends Activity
 		Util.allQuestions = _databaseHelper.getAllQuestions(tableName.toUpperCase(), _randomQuestionSet);
         if(Util.allQuestions == null)
         {
-            //Something went wrong, the database has returned null .. will use the questions from the cloud .. hope it does not rain
-            String downloadLink = Util.Subject + "/set" + String.valueOf(_randomQuestionSet);
+            //Something went wrong, the database has returned null. will use the questions from the cloud .. hope it does not rain
+            String downloadLink = Util.Subject + "/set" + _randomQuestionSet;
             downloadQuestions(downloadLink);
             return;
         }
@@ -497,7 +514,7 @@ public class SubjectList extends Activity
 
 		if(!Util.allQuestions.isEmpty()) {
 			{
-				openChapters("set" + String.valueOf(_randomQuestionSet));
+				openChapters("set" + _randomQuestionSet);
 			}
 		}
 	}
@@ -505,6 +522,12 @@ public class SubjectList extends Activity
 	private void GetDatabaseLocation()
     {
         GetCloudQuestionDatabaseVersion();
+    }
+
+    private void getScenariosFromDb()
+    {
+        Util.DownloadedPictographScenarios.clear();
+        Util.DownloadedPictographScenarios.addAll(_databaseHelper.getPictographScenarios());
     }
 
     private void addQuestionToLocalDatabase(String downloadLink) {
@@ -517,7 +540,6 @@ public class SubjectList extends Activity
         String subject = tokens[0];
         String set = tokens[1]; // will be of the form SetNN (NN = 11 to NN = 19)
         int setNumber = Integer.parseInt(set.substring(set.length() - 2)); // get the last 2 chars
-        //int setNumber = 19;
 
         ArrayList<Question> questions = (ArrayList<Question>)_questionList.clone();
         _questionList.clear();
@@ -565,9 +587,8 @@ public class SubjectList extends Activity
         });
     }
 
-    /*public void downloadPictographScenarios()
+    public void downloadPictographScenarios()
     {
-        showProgressDialog("Connecting to online question database...");
         FirebaseDatabase firebaseDatabase = FirebaseDatabase.getInstance();
         DatabaseReference databaseReference = firebaseDatabase.getReference(QuestionSetRoot + "/maths/scenarios/pictograph");
 
@@ -576,38 +597,17 @@ public class SubjectList extends Activity
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 try {
                     for (DataSnapshot postSnapshot : snapshot.getChildren()) {
-                        PictographScenario scenario = new PictographScenario();
-                        scenario.scenarioCode = postSnapshot.child("scenarioCode").getValue(String.class);
-                        scenario.introduction = postSnapshot.child("introduction").getValue(String.class);
-                        String labels = postSnapshot.child("labels").getValue(String.class);
-                        assert labels != null;
-                        scenario.labels = getAnyFourLabels(labels);
-                        scenario.itemName = postSnapshot.child("singular").getValue(String.class);
-                        scenario.pluralItemName = postSnapshot.child("plural").getValue(String.class);
-                        scenario.mostQuestion = postSnapshot.child("most").getValue(String.class);
-                        scenario.fewestQuestion = postSnapshot.child("fewest").getValue(String.class);
-                        scenario.totalInCategoryTemplate = postSnapshot.child("totalInCategory").getValue(String.class);
-                        scenario.moreThanTemplate = postSnapshot.child("moreThan").getValue(String.class);
-                        scenario.totalTwoCategoriesTemplate = postSnapshot.child("totalTwoCategories").getValue(String.class);
-                        scenario.sameValueTemplate = postSnapshot.child("sameValue").getValue(String.class);
-                        scenario.totalAllQuestion = postSnapshot.child("totalAll").getValue(String.class);
-                        String iconNames = postSnapshot.child("iconNames").getValue(String.class);
-                        if(iconNames != null && !iconNames.isEmpty()) {
-                            String[] iconTypes = iconNames.split(",");
-
-                            PictographIconType[] pictographIconTypes = new PictographIconType[iconTypes.length];
-                            for (int i = 0; i < iconTypes.length; i++) {
-                                pictographIconTypes[i] = getIconType(iconTypes[i].trim());
-                            }
-                            scenario.allowedIconTypes = pictographIconTypes;
-                        }
-                        addScenario(scenario);
+                        Log.d("CBSE_ERROR", postSnapshot.getValue().toString());
+                        PictographScenario scenario =postSnapshot.getValue(PictographScenario.class);
+                        Util.DownloadedPictographScenarios.add(scenario);
                     }
 
-                    dismissProgressDialog();
+                    Runnable runnable = () -> _databaseHelper.addPictographScenarios(Util.DownloadedPictographScenarios);
+                    new Thread(runnable).start();
                 }
                 catch(Exception e) {
-                    Log.d("CBSE_ERROR", Objects.requireNonNull(e.getMessage()));
+                    //Log.d("CBSE_ERROR", Objects.requireNonNull(e.getMessage()));
+                    Log.e("CBSE_ERROR", "Firebase error", e);
                 }
             }
 
@@ -618,29 +618,13 @@ public class SubjectList extends Activity
         });
     }
 
-    private static String[] getAnyFourLabels(String commaSeparatedLabels)
-    {
-        String[] labels = commaSeparatedLabels.split(",");
-        List<String> list = Arrays.asList(labels);
-        Collections.shuffle(list);
-        return list.subList(0, 4).toArray(new String[4]);
-    }
-
-    private void addScenario(PictographScenario scenario)
-    {
-        Util.DownloadedPictographScenarios.add(scenario);
-    }*/
-
     public void downloadQuestions(final String downloadLink)
     {
         showProgressDialog("Connecting to online question database...");
 
         FirebaseDatabase firebaseDatabase = FirebaseDatabase.getInstance();
-        //DatabaseReference databaseReference = firebaseDatabase.getReference(downloadLink);
         DatabaseReference databaseReference = firebaseDatabase.getReference(QuestionSetRoot + "/" + downloadLink);
         Query queryRef = databaseReference.orderByChild("chapter");
-        //Firebase ref = new Firebase(downloadLink);
-        //Query queryRef = ref.orderByChild("chapter");
         queryRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -654,7 +638,7 @@ public class SubjectList extends Activity
                         }
                     }
 
-                    Log.d("CBSE_", String.valueOf(_questionList.size()) + " were downloaded");
+                    Log.d("CBSE_", _questionList.size() + " were downloaded");
 
                     if (!_questionList.isEmpty()) {
                         Util.allQuestions = (ArrayList<Question>) _questionList.clone();
@@ -677,6 +661,7 @@ public class SubjectList extends Activity
 
                     openChapters("set" + String.valueOf(_randomQuestionSet));
                 }
+
                 catch(Exception e)
                 {
                     Util.displayAlert(e.getMessage(), "ERROR_SUB_589", SubjectList.this);
@@ -693,7 +678,6 @@ public class SubjectList extends Activity
     private void addDownloadLinksToDownload()
     {
         _downloadLinks.clear();
-        //final String subjectRoot = Util.SubjectRoot;
 
         for(int i = 0; i < _pendingDownloads.size(); i++)
         {

@@ -8,7 +8,6 @@ public class PictographQuestionData
     public String correctAnswer;
     public String[] options;
 
-
     public PictographQuestionData(PictographData pictographData, PictographQuestionType questionType, String questionText, String correctAnswer)
     {
         this.pictographData = pictographData;
