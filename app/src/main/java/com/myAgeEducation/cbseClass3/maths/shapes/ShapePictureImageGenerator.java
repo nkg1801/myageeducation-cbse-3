@@ -17,7 +17,7 @@ import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeParser;
 public class ShapePictureImageGenerator
 {
     private static final int WIDTH = 1000;
-    private static final int HEIGHT = 700;
+    private static final int HEIGHT = 1000;
 
     private static final int SHAPE_SIZE = 80;
     private static final int GAP = 40;
@@ -70,11 +70,26 @@ public class ShapePictureImageGenerator
         switch (shape)
         {
             case CIRCLE:
-                canvas.drawCircle(x + SHAPE_SIZE / 2f, y + SHAPE_SIZE / 2f, SHAPE_SIZE / 2f, paint);
+                float r1 = SHAPE_SIZE / 2f - paint.getStrokeWidth() / 2f;
+
+                canvas.drawCircle(
+                        x + SHAPE_SIZE / 2f,
+                        y + SHAPE_SIZE / 2f,
+                        r1,
+                        paint);
+                //canvas.drawCircle(x + SHAPE_SIZE / 2f, y + SHAPE_SIZE / 2f, SHAPE_SIZE / 2f, paint);
                 break;
 
             case SQUARE:
-                canvas.drawRect(x, y, x + SHAPE_SIZE, y + SHAPE_SIZE, paint);
+                float inset = paint.getStrokeWidth() / 2f;
+
+                canvas.drawRect(
+                        x + inset,
+                        y + inset,
+                        x + SHAPE_SIZE - inset,
+                        y + SHAPE_SIZE - inset,
+                        paint);
+                //canvas.drawRect(x, y, x + SHAPE_SIZE, y + SHAPE_SIZE, paint);
                 break;
 
             case RECTANGLE:

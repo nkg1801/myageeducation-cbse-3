@@ -28,6 +28,7 @@ public enum PictographIconType
 
     PNG_BOOK,
     PNG_FRUIT,
+    PNGAPPLES,
     PNG_BALL,
     PNG_FLOWER,
     PNG_ICE_CREAM,
@@ -35,7 +36,9 @@ public enum PictographIconType
     PNG_PETS,
     PNG_BAG,
     PNG_BIRD,
-    PNG_VEHICLE;
+    PNG_BICYCLE,
+    PNG_VEHICLE,
+    PNGTEDDYBEAR;
 
     public String getCode()
     {
@@ -86,6 +89,9 @@ public enum PictographIconType
             case PNG_PETS:
                 return "PNGPETS";
 
+            case PNG_BICYCLE:
+                return "PNGBICYCLE";
+
             case TREE:
                 return "TREE";
 
@@ -95,8 +101,8 @@ public enum PictographIconType
             case PNG_BIRD:
                 return "PNGBIRD";
 
-                case PNG_VEHICLE:
-                    return "PNGVEHICLE";
+            case PNG_VEHICLE:
+                return "PNGVEHICLE";
 
             default:
                 return name();

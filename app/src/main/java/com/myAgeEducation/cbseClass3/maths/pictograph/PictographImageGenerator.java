@@ -51,14 +51,8 @@ public class PictographImageGenerator
 
         if (parts.length != expectedLength)
         {
-            throw new IllegalArgumentException(
-                    "Invalid pictograph image code. "
-                            + "Expected "
-                            + expectedLength
-                            + " parts but got "
-                            + parts.length
-                            + ": "
-                            + imageCode);
+            throw new IllegalArgumentException("Invalid pictograph image code. " + "Expected " + expectedLength
+                            + " parts but got " + parts.length + ": " + imageCode);
         }
 
         // Read labels
@@ -85,73 +79,45 @@ public class PictographImageGenerator
     private static Bitmap generate(Context context, String[] labels, int valuePerIcon, int[] iconCounts, PictographIconType iconType)
     {
         int width = 1000;
-        int height = 800;
+        int height = 800; //old value 650
 
-        Bitmap bitmap =
-                Bitmap.createBitmap(
-                        width,
-                        height,
-                        Bitmap.Config.ARGB_8888);
-
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         canvas.drawColor(Color.WHITE);
-
-        Bitmap pngBitmap =
-                loadPngBitmap(context, iconType);
-
-        Paint paint =
-                new Paint(Paint.ANTI_ALIAS_FLAG);
-
+        Bitmap pngBitmap = loadPngBitmap(context, iconType);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setStyle(Paint.Style.FILL);
 
         // Select tree style ONCE for this pictograph
-        TreeType treeType =
-                TreeType.values()[
-                        RANDOM.nextInt(
-                                TreeType.values().length)];
+        TreeType treeType = TreeType.values()[RANDOM.nextInt(TreeType.values().length)];
 
         float leftMargin = 60;
         float topMargin = 50;
         float labelColumnWidth = 250;
         float rowHeight = 110;
-        float iconStartX =
-                leftMargin + labelColumnWidth + 40;
+        float iconStartX = leftMargin + labelColumnWidth + 40;
         float iconSpacing = 75;
         float iconScale = 1.0f;
 
-        int color =
-                ColorUtils.getRandomColorForWhiteBackground();
+        int color = ColorUtils.getRandomColorForWhiteBackground();
 
-        for (int row = 0;
-             row < labels.length;
-             row++)
+        for (int row = 0; row < labels.length; row++)
         {
-            float centerY =
-                    topMargin
-                            + (row * rowHeight)
-                            + (rowHeight / 2);
+            float centerY = topMargin + (row * rowHeight) + (rowHeight / 2);
 
             // DRAW LABEL
             paint.setColor(Color.BLACK);
             paint.setTextSize(38);
             paint.setTextAlign(Paint.Align.LEFT);
 
-            canvas.drawText(
-                    labels[row],
-                    leftMargin,
-                    centerY + 12,
-                    paint);
+            canvas.drawText(labels[row], leftMargin, centerY + 12, paint);
 
             // DRAW ICONS
             paint.setColor(color);
 
-            for (int iconIndex = 0;
-                 iconIndex < iconCounts[row];
-                 iconIndex++)
+            for (int iconIndex = 0; iconIndex < iconCounts[row]; iconIndex++)
             {
-                float centerX =
-                        iconStartX
-                                + (iconIndex * iconSpacing);
+                float centerX = iconStartX + (iconIndex * iconSpacing);
 
                 drawIcon(
                         context,
@@ -167,25 +133,14 @@ public class PictographImageGenerator
         }
 
         // DRAW KEY
-        float keyY =
-                topMargin
-                        + (labels.length * rowHeight)
-                        + 60;
+        float keyY = topMargin + (labels.length * rowHeight) + 60;
 
         paint.setColor(Color.BLACK);
         paint.setTextSize(34);
         paint.setTextAlign(Paint.Align.LEFT);
-
-        canvas.drawText(
-                "Key:",
-                leftMargin,
-                keyY,
-                paint);
-
+        canvas.drawText("Key:", leftMargin, keyY, paint);
         paint.setColor(color);
-
-        float keyIconX =
-                leftMargin + 150;
+        float keyIconX = leftMargin + 150;
 
         // Use the SAME tree style in the key
         drawIcon(
@@ -201,16 +156,9 @@ public class PictographImageGenerator
 
         paint.setColor(Color.BLACK);
         paint.setTextSize(34);
-
-        canvas.drawText(
-                "= " + valuePerIcon,
-                keyIconX + 60,
-                keyY,
-                paint);
-
+        canvas.drawText("= " + valuePerIcon, keyIconX + 60, keyY, paint);
         return bitmap;
     }
-
 
     private static Bitmap loadPngBitmap(Context context, PictographIconType iconType)
     {
@@ -218,6 +166,43 @@ public class PictographImageGenerator
 
         switch (iconType)
         {
+            case PNGAPPLES: {
+                int[] iconResources =
+                        {
+                                R.drawable.apple,
+                                R.drawable.apple_1,
+                                R.drawable.apple_2,
+                                R.drawable.apple_3
+                        };
+                resourceId = iconResources[RANDOM.nextInt(iconResources.length)];
+                break;
+            }
+
+            case PNGTEDDYBEAR: {
+                int[] teddyResources =
+                        {
+                                R.drawable.teddybear_1,
+                                R.drawable.teddybear_2,
+                                R.drawable.teddybear_3,
+                                R.drawable.teddybear_4
+                        };
+                resourceId = teddyResources[RANDOM.nextInt(teddyResources.length)];
+                break;
+            }
+
+            case PNG_BICYCLE: {
+                int[] birdResources =
+                        {
+                                R.drawable.bicycle_1,
+                                R.drawable.bicycle_2,
+                                R.drawable.bicycle_3,
+                                R.drawable.bicycle_4,
+                                R.drawable.bicycle_5
+                        };
+                resourceId = birdResources[RANDOM.nextInt(birdResources.length)];
+                break;
+            }
+
             case PNG_BIRD: {
                 int[] birdResources =
                         {
@@ -402,16 +387,8 @@ public class PictographImageGenerator
         return BitmapFactory.decodeResource(context.getResources(), resourceId);
     }
 
-    private static void drawIcon(
-            Context context,
-            Canvas canvas,
-            float centerX,
-            float centerY,
-            float scale,
-            Paint paint,
-            PictographIconType iconType,
-            Bitmap pngBitmap,
-            TreeType treeType)
+    private static void drawIcon(Context context, Canvas canvas, float centerX, float centerY, float scale, Paint paint,
+                                 PictographIconType iconType, Bitmap pngBitmap, TreeType treeType)
     {
         switch (iconType)
         {
@@ -421,10 +398,6 @@ public class PictographImageGenerator
 
             case STICK_PERSON:
                 drawStickPerson(canvas, centerX, centerY, scale, paint);
-                break;
-
-            case CIRCLE:
-                canvas.drawCircle(centerX, centerY, 22 * scale, paint);
                 break;
 
             case SQUARE:
@@ -489,14 +462,8 @@ public class PictographImageGenerator
                 break;
 
             case TREE:
-                drawTree(
-                        canvas,
-                        centerX,
-                        centerY,
-                        scale,
-                        treeType);
+                drawTree(canvas, centerX, centerY, scale, treeType);
                 break;
-
 
             case PNG_BOOK:
             case PNG_FRUIT:
@@ -506,9 +473,16 @@ public class PictographImageGenerator
             case PNG_PERSON:
             case PNG_PETS:
             case PNG_BAG:
-                case PNG_BIRD:
-                    case PNG_VEHICLE:
+            case PNG_BIRD:
+            case PNG_VEHICLE:
+            case PNG_BICYCLE:
+            case PNGTEDDYBEAR:
+            case PNGAPPLES:
                 drawPngIcon(canvas,pngBitmap,centerX,centerY,scale);
+                break;
+
+            default:
+                canvas.drawCircle(centerX, centerY, 22 * scale, paint);
                 break;
         }
     }
@@ -572,13 +546,7 @@ public class PictographImageGenerator
         canvas.drawCircle(centerX, centerY - (18 * scale), 8 * scale, paint);
 
         // Body
-        canvas.drawLine(
-                centerX,
-                centerY - (10 * scale),
-                centerX,
-                centerY + (12 * scale),
-                paint);
-
+        canvas.drawLine(centerX, centerY - (10 * scale), centerX, centerY + (12 * scale), paint);
 
         // Arms
         canvas.drawLine(
@@ -605,7 +573,6 @@ public class PictographImageGenerator
                 centerY + (28 * scale),
                 paint);
 
-
         canvas.drawLine(
                 centerX,
                 centerY + (12 * scale),
@@ -613,41 +580,20 @@ public class PictographImageGenerator
                 centerY + (28 * scale),
                 paint);
 
-
-        paint.setStrokeWidth(
-                oldStrokeWidth);
+        paint.setStrokeWidth(oldStrokeWidth);
     }
 
     // STAR
 
-    private static void drawStar(
-            Canvas canvas,
-            float centerX,
-            float centerY,
-            float outerRadius,
-            Paint paint)
+    private static void drawStar(Canvas canvas, float centerX, float centerY, float outerRadius, Paint paint)
     {
-        Path path =
-                new Path();
+        Path path = new Path();
+        float innerRadius = outerRadius * 0.45f;
 
-
-        float innerRadius =
-                outerRadius * 0.45f;
-
-
-        for (int i = 0;
-             i < 10;
-             i++)
+        for (int i = 0; i < 10; i++)
         {
-            double angle =
-                    -Math.PI / 2
-                            + i * Math.PI / 5;
-
-
-            float radius =
-                    (i % 2 == 0)
-                            ? outerRadius
-                            : innerRadius;
+            double angle = -Math.PI / 2 + i * Math.PI / 5;
+            float radius = (i % 2 == 0) ? outerRadius : innerRadius;
 
 
             float x =
@@ -672,21 +618,11 @@ public class PictographImageGenerator
             }
         }
 
-
         path.close();
-
-
-        canvas.drawPath(
-                path,
-                paint);
+        canvas.drawPath(path, paint);
     }
 
-    private static void drawBook(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale,
-            Paint paint)
+    private static void drawBook(Canvas canvas, float x, float y, float scale, Paint paint)
     {
         float w = 42 * scale;
         float h = 34 * scale;
@@ -714,38 +650,17 @@ public class PictographImageGenerator
 
     private static void drawFruit(Canvas canvas, float x, float y, float scale,Paint paint)
     {
-        canvas.drawCircle(
-                x - 8 * scale,
-                y + 3 * scale,
-                15 * scale,
-                paint);
-
-        canvas.drawCircle(
-                x + 8 * scale,
-                y + 3 * scale,
-                15 * scale,
-                paint);
+        canvas.drawCircle(x - 8 * scale, y + 3 * scale, 15 * scale, paint);
+        canvas.drawCircle(x + 8 * scale, y + 3 * scale, 15 * scale, paint);
 
         // Stem
         float oldWidth = paint.getStrokeWidth();
         paint.setStrokeWidth(5 * scale);
-
-        canvas.drawLine(
-                x,
-                y - 10 * scale,
-                x + 4 * scale,
-                y - 25 * scale,
-                paint);
-
+        canvas.drawLine(x, y - 10 * scale, x + 4 * scale, y - 25 * scale, paint);
         paint.setStrokeWidth(oldWidth);
 
         // Leaf
-        canvas.drawOval(
-                x + 2 * scale,
-                y - 25 * scale,
-                x + 20 * scale,
-                y - 13 * scale,
-                paint);
+        canvas.drawOval(x + 2 * scale, y - 25 * scale, x + 20 * scale, y - 13 * scale, paint);
     }
 
     private static void drawBall(Canvas canvas, float x, float y, float scale, Paint paint)
@@ -788,97 +703,47 @@ public class PictographImageGenerator
         canvas.drawPath(path, paint);
     }
 
-    private static void drawDiamond(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale,
-            Paint paint)
+    private static void drawDiamond(Canvas canvas, float x, float y, float scale, Paint paint)
     {
         Path path = new Path();
-
         path.moveTo(x, y - 25 * scale);
         path.lineTo(x + 22 * scale, y);
         path.lineTo(x, y + 25 * scale);
         path.lineTo(x - 22 * scale, y);
         path.close();
-
         canvas.drawPath(path, paint);
     }
 
-    private static void drawTriangle(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale,
-            Paint paint)
+    private static void drawTriangle(Canvas canvas, float x, float y, float scale, Paint paint)
     {
         Path path = new Path();
-
         path.moveTo(x, y - 25 * scale);
-        path.lineTo(
-                x + 24 * scale,
-                y + 20 * scale);
-
-        path.lineTo(
-                x - 24 * scale,
-                y + 20 * scale);
-
+        path.lineTo(x + 24 * scale, y + 20 * scale);
+        path.lineTo(x - 24 * scale, y + 20 * scale);
         path.close();
-
         canvas.drawPath(path, paint);
     }
 
-    private static void drawColorApple(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawColorApple(Canvas canvas, float x, float y, float scale)
     {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         // Apple
         paint.setColor(Color.rgb(220, 50, 50));
-
-        canvas.drawCircle(
-                x - 7 * scale,
-                y + 3 * scale,
-                15 * scale,
-                paint);
-
-        canvas.drawCircle(
-                x + 7 * scale,
-                y + 3 * scale,
-                15 * scale,
-                paint);
+        canvas.drawCircle(x - 7 * scale, y + 3 * scale, 15 * scale, paint);
+        canvas.drawCircle(x + 7 * scale, y + 3 * scale, 15 * scale, paint);
 
         // Stem
         paint.setColor(Color.rgb(100, 65, 35));
         paint.setStrokeWidth(5 * scale);
-
-        canvas.drawLine(
-                x,
-                y - 10 * scale,
-                x + 3 * scale,
-                y - 25 * scale,
-                paint);
+        canvas.drawLine(x, y - 10 * scale, x + 3 * scale, y - 25 * scale, paint);
 
         // Leaf
         paint.setColor(Color.rgb(50, 160, 70));
-
-        canvas.drawOval(
-                x + 2 * scale,
-                y - 25 * scale,
-                x + 20 * scale,
-                y - 13 * scale,
-                paint);
+        canvas.drawOval(x + 2 * scale, y - 25 * scale, x + 20 * scale, y - 13 * scale, paint);
     }
 
-    private static void drawColorBook(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawColorBook(Canvas canvas, float x, float y, float scale)
     {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -915,69 +780,33 @@ public class PictographImageGenerator
         paint.setColor(Color.DKGRAY);
         paint.setStrokeWidth(2 * scale);
 
-        canvas.drawLine(
-                x,
-                y - h / 2,
-                x,
-                y + h / 2 + 4 * scale,
-                paint);
+        canvas.drawLine(x, y - h / 2, x, y + h / 2 + 4 * scale, paint);
     }
 
-    private static void drawColorBall(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawColorBall(Canvas canvas, float x, float y, float scale)
     {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
         float radius = 23 * scale;
 
-        // Base ball
+        // baseball
         paint.setColor(Color.rgb(244, 67, 54));
         canvas.drawCircle(x, y, radius, paint);
 
         // Yellow section
         paint.setColor(Color.rgb(255, 193, 7));
-
-        RectF oval = new RectF(
-                x - radius,
-                y - radius,
-                x + radius,
-                y + radius);
-
-        canvas.drawArc(
-                oval,
-                -70,
-                100,
-                true,
-                paint);
+        RectF oval = new RectF(x - radius, y - radius, x + radius, y + radius);
+        canvas.drawArc(oval, -70, 100, true, paint);
 
         // Blue section
         paint.setColor(Color.rgb(33, 150, 243));
-
-        canvas.drawArc(
-                oval,
-                80,
-                100,
-                true,
-                paint);
+        canvas.drawArc(oval, 80, 100, true, paint);
 
         // Centre
         paint.setColor(Color.WHITE);
-
-        canvas.drawCircle(
-                x,
-                y,
-                6 * scale,
-                paint);
+        canvas.drawCircle(x, y, 6 * scale, paint);
     }
 
-    private static void drawColorFlower(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawColorFlower(Canvas canvas, float x, float y, float scale)
     {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -996,93 +825,45 @@ public class PictographImageGenerator
 
         for (int i = 0; i < 6; i++)
         {
-            double angle =
-                    (Math.PI * 2 * i) / 6;
-
-            float petalX =
-                    x + (float) Math.cos(angle)
-                            * petalDistance;
-
-            float petalY =
-                    y + (float) Math.sin(angle)
-                            * petalDistance;
-
+            double angle = (Math.PI * 2 * i) / 6;
+            float petalX = x + (float) Math.cos(angle) * petalDistance;
+            float petalY = y + (float) Math.sin(angle) * petalDistance;
             paint.setColor(petalColors[i]);
-
-            canvas.drawCircle(
-                    petalX,
-                    petalY,
-                    petalRadius,
-                    paint);
+            canvas.drawCircle(petalX, petalY, petalRadius, paint);
         }
 
         // Yellow centre
         paint.setColor(Color.rgb(255, 193, 7));
-
         canvas.drawCircle(x, y,9 * scale, paint);
     }
 
     private static void drawColorIceCream(Canvas canvas, float x, float y, float scale)
     {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
         // Cone
         paint.setColor(Color.rgb(210, 150, 75));
-
         Path cone = new Path();
-
-        cone.moveTo(
-                x - 14 * scale,
-                y);
-
-        cone.lineTo(
-                x + 14 * scale,
-                y);
-
-        cone.lineTo(
-                x,
-                y + 32 * scale);
-
+        cone.moveTo(x - 14 * scale, y);
+        cone.lineTo(x + 14 * scale, y);
+        cone.lineTo(x, y + 32 * scale);
         cone.close();
-
         canvas.drawPath(cone, paint);
 
         // Main scoop
         paint.setColor(Color.rgb(244, 143, 177));
-
-        canvas.drawCircle(
-                x,
-                y - 12 * scale,
-                16 * scale,
-                paint);
+        canvas.drawCircle(x, y - 12 * scale, 16 * scale, paint);
 
         // Highlight
         paint.setColor(Color.rgb(255, 205, 220));
-
-        canvas.drawCircle(
-                x - 6 * scale,
-                y - 18 * scale,
-                5 * scale,
-                paint);
+        canvas.drawCircle(x - 6 * scale, y - 18 * scale, 5 * scale, paint);
 
         // Cherry
         paint.setColor(Color.rgb(200, 30, 45));
-
-        canvas.drawCircle(
-                x + 5 * scale,
-                y - 31 * scale,
-                5 * scale,
-                paint);
+        canvas.drawCircle(x + 5 * scale, y - 31 * scale, 5 * scale, paint);
     }
 
-    private static void drawTree(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale, TreeType treeType)
+    private static void drawTree(Canvas canvas, float x, float y, float scale, TreeType treeType)
     {
-        //int treeType = RANDOM.nextInt(4);
-
         switch (treeType)
         {
             case ROUND:
@@ -1103,81 +884,41 @@ public class PictographImageGenerator
         }
     }
 
-    private static void drawRoundTree(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawRoundTree(Canvas canvas, float x, float y, float scale)
     {
-        Paint paint =
-                new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         // Trunk
         paint.setColor(Color.rgb(130, 85, 45));
         //paint.setColor(Color.GREEN);
 
-        canvas.drawRect(
-                x - 6 * scale,
-                y,
-                x + 6 * scale,
-                y + 30 * scale,
-                paint);
+        canvas.drawRect(x - 6 * scale, y, x + 6 * scale, y + 30 * scale, paint);
 
         // Canopy
-        paint.setColor(
-                Color.rgb(65, 160, 75));
-
-        canvas.drawCircle(
-                x,
-                y - 15 * scale,
-                25 * scale,
-                paint);
+        paint.setColor(Color.rgb(65, 160, 75));
+        canvas.drawCircle(x, y - 15 * scale, 25 * scale,paint);
     }
 
-    private static void drawPineTree(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawPineTree(Canvas canvas, float x, float y, float scale)
     {
-        Paint paint =
-                new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         // Trunk
         paint.setColor(Color.rgb(130, 85, 45));
 
-        //paint.setColor(Color.GREEN);
-
-        canvas.drawRect(
-                x - 5 * scale,
-                y + 5 * scale,
+        canvas.drawRect(x - 5 * scale, y + 5 * scale,
                 x + 5 * scale,
                 y + 32 * scale,
                 paint);
 
         // Tree top
-        paint.setColor(
-                Color.rgb(45, 140, 70));
-
+        paint.setColor(Color.rgb(45, 140, 70));
         Path path = new Path();
-
-        path.moveTo(
-                x,
-                y - 40 * scale);
-
-        path.lineTo(
-                x - 25 * scale,
-                y + 12 * scale);
-
-        path.lineTo(
-                x + 25 * scale,
-                y + 12 * scale);
-
+        path.moveTo(x, y - 40 * scale);
+        path.lineTo(x - 25 * scale, y + 12 * scale);
+        path.lineTo(x + 25 * scale, y + 12 * scale);
         path.close();
-
-        canvas.drawPath(
-                path,
-                paint);
+        canvas.drawPath(path, paint);
     }
 
     private static void drawWideTree(
@@ -1186,12 +927,10 @@ public class PictographImageGenerator
             float y,
             float scale)
     {
-        Paint paint =
-                new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         // Trunk
         paint.setColor(Color.rgb(130, 85, 45));
-        //paint.setColor(Color.GREEN);
 
         canvas.drawRect(
                 x - 6 * scale,
@@ -1201,8 +940,7 @@ public class PictographImageGenerator
                 paint);
 
         // Wide canopy
-        paint.setColor(
-                Color.rgb(75, 165, 80));
+        paint.setColor(Color.rgb(75, 165, 80));
 
         canvas.drawOval(
                 x - 32 * scale,
@@ -1212,14 +950,9 @@ public class PictographImageGenerator
                 paint);
     }
 
-    private static void drawThreeTopTree(
-            Canvas canvas,
-            float x,
-            float y,
-            float scale)
+    private static void drawThreeTopTree(Canvas canvas, float x, float y, float scale)
     {
-        Paint paint =
-                new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         // Trunk
         paint.setColor(Color.rgb(130, 85, 45));
@@ -1232,8 +965,7 @@ public class PictographImageGenerator
                 paint);
 
         // Canopy
-        paint.setColor(
-                Color.rgb(60, 155, 70));
+        paint.setColor(Color.rgb(60, 155, 70));
 
         canvas.drawCircle(
                 x,
@@ -1269,16 +1001,11 @@ public class PictographImageGenerator
                         centerX + size / 2,
                         centerY + size / 2);
 
-        Paint bitmapPaint =
-                new Paint(
+        Paint bitmapPaint = new Paint(
                         Paint.ANTI_ALIAS_FLAG
                                 | Paint.FILTER_BITMAP_FLAG);
 
-        canvas.drawBitmap(
-                bitmap,
-                null,
-                destination,
-                bitmapPaint);
+        canvas.drawBitmap(bitmap, null, destination, bitmapPaint);
     }
 
     // SCENARIO LABELS
@@ -1443,12 +1170,13 @@ public class PictographImageGenerator
             case "PNGBIRD":
                 return PictographIconType.PNG_BIRD;
 
+            case "PNGBICYCLE":
+                return PictographIconType.PNG_BICYCLE;
+
             case "PNGVEHICLE":
                 return PictographIconType.PNG_VEHICLE;
 
             default:
-                /*throw new IllegalArgumentException(
-                        "Unknown pictograph icon: " + iconCode);*/
                 return PictographIconType.TRIANGLE;
         }
     }

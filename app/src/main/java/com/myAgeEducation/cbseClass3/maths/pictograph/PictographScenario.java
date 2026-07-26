@@ -58,20 +58,6 @@ public class PictographScenario
         this.allowedIconTypes = allowedIconTypes;
     }
 
-    /*public String[] getLabels()
-    {
-        if (parsedLabels == null)
-        {
-            if(labels == null)
-            {
-                return parsedLabels;
-            }
-            parsedLabels = labels.split("\\s*,\\s*");
-        }
-
-        return parsedLabels;
-    }*/
-
     public String[] getParsedLabels()
     {
         if (parsedLabels == null)
@@ -95,16 +81,6 @@ public class PictographScenario
         this.parsedLabels = null;
     }
 
-    /*public String getLabel(int index)
-    {
-        return getLabels()[index];
-    }
-
-    public int getLabelCount()
-    {
-        return getLabels().length;
-    }*/
-
     public String getLabel(int index)
     {
         return getParsedLabels()[index];
@@ -114,35 +90,6 @@ public class PictographScenario
     {
         return getParsedLabels().length;
     }
-
-
-    /*public PictographIconType[] getAllowedIconTypes()
-    {
-        if (parsedAllowedIconTypes == null)
-        {
-            String[] values = allowedIconTypes.split("\\s*,\\s*");
-            parsedAllowedIconTypes = new PictographIconType[values.length];
-
-            for (int i = 0; i < values.length; i++)
-            {
-                parsedAllowedIconTypes[i] = PictographIconType.valueOf(values[i]);
-            }
-        }
-
-        return parsedAllowedIconTypes;
-    }
-
-    public void setAllowedIconTypes(String allowedIconTypes)
-    {
-        this.allowedIconTypes = allowedIconTypes;
-        parsedAllowedIconTypes = null;
-    }
-
-    public PictographIconType getRandomAllowedIconType()
-    {
-        PictographIconType[] types = getAllowedIconTypes();
-        return types[new Random().nextInt(types.length)];
-    }*/
 
     public PictographIconType[] getParsedAllowedIconTypes()
     {

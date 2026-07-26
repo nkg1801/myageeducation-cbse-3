@@ -436,9 +436,7 @@ public class PictographQuestionGenerator
 
         // Remove the correct answer from the wrong-option list
         wrongOptions.remove(questionData.correctAnswer);
-
         Collections.shuffle(wrongOptions);
-
         List<String> finalOptions = new ArrayList<>();
 
         // Add the correct answer first
@@ -491,7 +489,6 @@ public class PictographQuestionGenerator
                 result = i;
             }
         }
-
         return result;
     }
 
@@ -506,7 +503,6 @@ public class PictographQuestionGenerator
                 result = i;
             }
         }
-
         return result;
     }
 
@@ -533,7 +529,6 @@ public class PictographQuestionGenerator
         {
             code.append("_").append(iconCount);
         }
-
         return code.toString();
     }
 
@@ -549,7 +544,6 @@ public class PictographQuestionGenerator
                 }
             }
         }
-
         return false;
     }
 
@@ -565,7 +559,6 @@ public class PictographQuestionGenerator
                 count++;
             }
         }
-
         return count == 1;
     }
 
@@ -581,7 +574,6 @@ public class PictographQuestionGenerator
                 count++;
             }
         }
-
         return count == 1;
     }
 }

@@ -20,6 +20,58 @@ public class PictographGenerator
 
     private static final PictographScenario[] SCENARIOS =
             {
+                    //One
+                    new PictographScenario(
+                            "TEDDYBEARSSOLD",
+                            "A toy shop tracked the number of teddy bears sold over three days and the same is shown in the pictograph.",
+                            "Friday,Saturday,Sunday",
+                            "teddy bear",
+                            "teddy bears",
+                            "On which day were the maximum teddy bears sold?",
+                            "On which day were the fewest teddy bears sold?",
+                            "How many teddy bears sold on %s?",
+                            "How many more teddy bears were sold on %s than on %s?",
+                            "How many teddy bears were sold on %s and %s combined?",
+                            "Which two days were the same number of teddy bears sold?",
+                            "Find the total number of teddy bears sold during the three days.",
+                            "PNGTEDDYBEAR,STAR,PNGTEDDYBEAR,DIAMOND,PNGTEDDYBEAR,TRIANGLE"
+                    ),
+
+                    //Two
+                    new PictographScenario(
+                            "BICYLESRENTAL",
+                            "A park rental shop tracked how many bicycles were rented over four days and the same is shown in the pictograph.",
+                            "Thursday,Friday,Saturday,Sunday",
+                            "bicycle",
+                            "bicycles",
+                            "On which day were the maximum bicycles rented?",
+                            "On which day were the fewest bicycles rented?",
+                            "How many bicycles were rented on %s?",
+                            "How many more bicycles were rented on %s than on %s?",
+                            "How many total bicycles were rented on %s and %s combined?",
+                            "Which two days were the same number of bicycles rented?",
+                            "Find the total number of bicycles rented during the four days.",
+                            "PNG_BICYCLE,STAR,DIAMOND,PNG_BICYCLE,HEART,TRIANGLE,PNG_BICYCLE"
+                    ),
+
+                    //Three
+                    new PictographScenario(
+                            "BICYLESPARKED",
+                            "The pictograph shows the number of bicycles parked in a park day wise.",
+                            "Monday,Tuesday,Wednesday,Thursday,Friday",
+                            "bicycle",
+                            "bicycles",
+                            "On which day were the maximum bicycles parked?",
+                            "On which day were the fewest bicycles parked?",
+                            "How many bicycles were parked on %s?",
+                            "How many more bicycles were parked on %s than %s",
+                            "How many bicycles were parked on %s and %s together?",
+                            "Which two days were the same number of bicycles parked?",
+                            "Find the total number of bicycles parked during the week.",
+                            "PNG_BICYCLE,STAR,DIAMOND,PNG_BICYCLE,HEART,TRIANGLE,PNG_BICYCLE"
+                    ),
+
+                    //Four
                     new PictographScenario(
                             "BUSROUTES",
                             "The pictograph shows the number of students travel on different routes.",
@@ -36,6 +88,7 @@ public class PictographGenerator
                             "PNG_VEHICLE,STAR,DIAMOND,PNG_VEHICLE,TRIANGLE,PNG_VEHICLE,PNG_VEHICLE"
                     ),
 
+                    //Five
                     new PictographScenario(
                             "BOOKSREAD",
                             "The pictograph shows the number of books read in a month by a group of students.",
@@ -52,6 +105,7 @@ public class PictographGenerator
                             "BOOK,COLOR_BOOK,PNG_BOOK,SQUARE,STAR,CIRCLE,DIAMOND"
                     ),
 
+                    //Six
                     new PictographScenario(
                             "FAVORITEFRUITS",
                             "The pictograph shows the favourite fruits of a group of students.",
@@ -67,6 +121,8 @@ public class PictographGenerator
                             "What is the total number of students represented in the pictograph?",
                             "FRUIT,COLOR_APPLE,SQUARE,STAR,CIRCLE,DIAMOND,PNG_FRUIT,HEART"
                     ),
+
+                    //Seven
                     new PictographScenario(
                             "SCHOOLTRANSPORT",
                             "The pictograph shows how students travel to school.",
@@ -82,6 +138,8 @@ public class PictographGenerator
                             "How many students are represented in total?",
                             "PNG_VEHICLE,SQUARE,STAR,CIRCLE,DIAMOND,HEART"
                     ),
+
+                    //Eight
                     new PictographScenario(
                             "LIBRARYBOOKS",
                             "The pictograph shows the number of different types of story books in a library.",
@@ -97,6 +155,8 @@ public class PictographGenerator
                             "How many books are there altogether?",
                             "BOOK,COLOR_BOOK,PNG_BOOK,SQUARE,STAR,CIRCLE,PNG_BOOK,PNG_BOOK"
                     ),
+
+                    //Nine
                     new PictographScenario(
                             "BIRDS",
                             "The pictograph shows the number of different birds seen in a park.",
@@ -113,6 +173,7 @@ public class PictographGenerator
                             "PNG_BIRD,PNG_BIRD,STAR,CIRCLE,TRIANGLE,PNG_BIRD"
                     ),
 
+                    //Ten
                     new PictographScenario(
                             "BAGS",
                             "The pictograph shows the number of students having different coloured school bags.",
@@ -129,6 +190,7 @@ public class PictographGenerator
                             "PNG_BAG,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //11
                     new PictographScenario(
                             "TREES",
                             "The pictograph shows the number of trees planted by four classes.",
@@ -145,6 +207,7 @@ public class PictographGenerator
                             "TREE,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //12
                     new PictographScenario(
                             "PETS",
                             "The pictograph shows the number of different pets.",
@@ -161,6 +224,7 @@ public class PictographGenerator
                             "PNG_PETS,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //13
                     new PictographScenario(
                             "ICECREAM",
                             "The pictograph shows the number of ice-creams sold during a recent fair at your school.",
@@ -177,6 +241,7 @@ public class PictographGenerator
                             "ICE_CREAM,PNG_ICE_CREAM,SQUARE,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //14
                     new PictographScenario(
                             "BOOKS",
                             "The pictograph shows the number of books read by four students.",
@@ -193,6 +258,7 @@ public class PictographGenerator
                             "BOOK,COLOR_BOOK,PNG_BOOK,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //15
                     new PictographScenario(
                             "CLASSES",
                             "The pictograph shows the number of students in four classes.",
@@ -209,6 +275,7 @@ public class PictographGenerator
                             "FILLED_PERSON,STICK_PERSON,PNG_PERSON,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //16
                     new PictographScenario(
                             "FRUITS",
                             "The pictograph shows the number of fruits sold at a fruit shop.",
@@ -225,6 +292,7 @@ public class PictographGenerator
                             "FRUIT,COLOR_APPLE,PNG_FRUIT,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     ),
 
+                    //17
                     new PictographScenario(
                             "SPORTS",
                             "The pictograph shows the favourite sports of a group of students.",
@@ -238,6 +306,23 @@ public class PictographGenerator
                             "How many students like %s and %s altogether?",
                             "Which two sports are liked by the same number of students?",
                             "What is the total number of students represented in the pictograph?",
+                            "BALL,PNG_BALL,STAR,CIRCLE,TRIANGLE,DIAMOND"
+                    ),
+
+                    //18
+                    new PictographScenario(
+                            "APPLESEATEN",
+                            "The pictograph below shows the number of apples eaten by three friends in a week.",
+                            "Aarav, Bhavna, Chetan", //keeping some default values. it is required as the replacement logic may not execute because of non-existence switch case
+                            "apple",
+                            "apples",
+                            "Who ate the most apples",
+                            "Who ate the least apples",
+                            "How many apples did %s eat?",
+                            "How many more apples did %s ate than %s?",
+                            "How many apples did %s and %s ate altogether?",
+                            "Which two friends ate the same number of apples?",
+                            "How many total apples did the three friends eat altogether?",
                             "BALL,PNG_BALL,STAR,CIRCLE,TRIANGLE,DIAMOND"
                     )
             };
@@ -370,6 +455,7 @@ public class PictographGenerator
 
             case "BOOKS":
             case "BOOKSREAD":
+            case "APPLESEATEN":
                 return getDifferentNames(existingLabels.length);
 
             case "SPORTS":

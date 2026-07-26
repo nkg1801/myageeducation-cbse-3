@@ -228,21 +228,12 @@ public class ShapePictureQuestionDataGenerator
     private static ShapePictureQuestionData generateLeastQuestion()
     {
         ShapePictureData pictureData = ShapePictureDataGenerator.generateForLeastQuestion();
-
         ShapePictureTemplate template = ShapePictureTemplates.IDENTIFY_LEAST[RANDOM.nextInt(ShapePictureTemplates.IDENTIFY_LEAST.length)];
-
         ShapeType answerShape = getLeastFrequentShape(pictureData);
-
         String question = template.questionTemplate;
-
         String imageCode = createImageCode(pictureData);
 
-        return new ShapePictureQuestionData(
-                template,
-                pictureData,
-                question,
-                imageCode,
-                0,
+        return new ShapePictureQuestionData(template, pictureData, question, imageCode, 0,
                 new ShapeType[]
                         {
                                 answerShape
@@ -251,36 +242,16 @@ public class ShapePictureQuestionDataGenerator
 
     private static String getDisplayName(ShapeType shape)
     {
-        return shape.name()
-                .toLowerCase()
-                .replace('_', ' ');
+        return shape.name().toLowerCase().replace('_', ' ');
     }
 
     private static String createImageCode(ShapePictureData pictureData)
     {
         ImageCodeBuilder builder = new ImageCodeBuilder("SHP");
-
         for (int i = 0; i < pictureData.getShapeCount(); i++)
         {
             builder.add("S" + i, pictureData.getShape(i).name());
         }
-
         return builder.build();
-    }
-
-    private static int[] generateSmallUniqueCounts(int shapeCount)
-    {
-        switch (shapeCount)
-        {
-            case 3:
-                return new int[] { 5, 3, 2 };      // Total = 10
-
-            case 4:
-                return new int[] { 4, 3, 2, 1 };   // Total = 10
-
-            default:
-                throw new IllegalArgumentException(
-                        "Unsupported shape count: " + shapeCount);
-        }
     }
 }

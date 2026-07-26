@@ -631,7 +631,6 @@ public class QuestionPage extends Activity
 		if(imageData == null)
 		{
 			imageData = "";
-			//return;
 		}
 
 		Map<String, String> values = ImageCodeParser.parse(imageData);
@@ -640,15 +639,29 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = DivisionPictureImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			setImageViewWidth(img,bitmap.getWidth());
         }
 
 		else if(imageData.contains("SHP_"))
 		{
 			Bitmap bitmap = ShapePictureImageGenerator.generate(imageData);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setSquareImageView(img, bitmap.getWidth());
+			setImageViewWidth(img, bitmap.getWidth());
 			img.setImageBitmap(bitmap);
+
+			img.post(() -> {
+				Log.d("NKG", "Bitmap = "
+						+ bitmap.getWidth() + " x "
+						+ bitmap.getHeight());
+
+				Log.d("NKG_IMAGE", "ImageView = "
+						+ img.getWidth() + " x "
+						+ img.getHeight());
+			});
+
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 		}
 
 		else if(imageData.contains("BARCHART_"))
@@ -656,21 +669,24 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = BarChartImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
 		else if(imageData.contains("TABLE_"))
 		{
 			Bitmap bitmap = TableImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
 		else if(imageData.contains("PICTOGRAPH_"))
 		{
 			Bitmap bitmap = PictographImageGenerator.generate(this, imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
 
 		else if(imageData.contains("SHAPE_"))
@@ -678,7 +694,8 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = ShapeImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
 
 		else if(imageData.contains("use_fraction_generator_code"))
@@ -695,15 +712,17 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = FractionGenerator.generateFraction(600,600, fraction);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, 600, 600, 0);
+			//setImageViewWidthHeight(img, 600, 600, 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
-		else if(imageData.contains("NUMERICFRACTION"))
+		else if(imageData.contains("NUMERICFRACTION_"))
 		{
 			Bitmap bitmap  = NumericFractionImageGenerator.generate(imageData);
 			img.setImageDrawable(null);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, 600, 600, 0);
+			//setImageViewWidthHeight(img, 600, 600, 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
 
 		else if(imageData.contains("use_clock_generator_code"))
@@ -715,7 +734,8 @@ public class QuestionPage extends Activity
 			img.setImageDrawable(null);
 			img.setImageBitmap(ClockGenerator.generateClock(hours, minute, IMAGE_WIDTH, Util.BackgroundTheme.RANDOM));
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, IMAGE_WIDTH, IMAGE_WIDTH, 0);
+			//setImageViewWidthHeight(img, IMAGE_WIDTH, IMAGE_WIDTH, 0);
+			setImageViewWidth(img,IMAGE_WIDTH);
 		}
 
 		else if(imageData.contains("use_calendar_generator_code"))
@@ -728,17 +748,15 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = CalendarGenerator.generateCalendar(year,month - 1, 900);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
+			setImageViewWidth(img,bitmap.getWidth());
 		}
 
 		else if(imageData.contains("use_fraction_choice_generator_code"))
 		{
 			FractionData[] fractions = FractionChoiceGenerator.parseImageCode(imageData);
 
-			Bitmap bitmap = FractionChoiceGenerator.generateCompositeBitmap(
-							900,
-							900,
-							fractions);
+			Bitmap bitmap = FractionChoiceGenerator.generateCompositeBitmap(900,900,fractions);
 
 			img.setImageDrawable(null);
 			img.setImageBitmap(bitmap);
@@ -760,7 +778,8 @@ public class QuestionPage extends Activity
 				try {
 					int width = Integer.parseInt(imageParameters[1]);
 					int height = Integer.parseInt(imageParameters[2]);
-					setImageWidthHeight(img, width, height,0);
+					//setImageViewWidthHeight(img, width, height,0);
+					setImageViewWidth(img,width);
 				}
 				catch(NumberFormatException ignored)
 				{
@@ -771,10 +790,12 @@ public class QuestionPage extends Activity
 				if(Util.Subject.equalsIgnoreCase("maths"))
 				{
 					resourceName = MATH_IMAGES[RANDOM.nextInt(IMAGES.length)];
+					//setImageViewWidth(img, 100);
 				}
 				else
 				{
 					resourceName = IMAGES[RANDOM.nextInt(IMAGES.length)];
+					//setImageViewWidth(img, 300);
 				}
 			}
 			int resourceIdentifier = getResources().getIdentifier(resourceName, "drawable", getPackageName());
@@ -790,7 +811,8 @@ public class QuestionPage extends Activity
 				float factor = (float) IMAGE_WIDTH / size.getWidth();
 				int width = (int) (size.getWidth() * factor);
 				int height = (int)(size.getHeight() * factor);
-				setImageWidthHeight(img, width, height, 20);
+				setImageViewWidthHeight(img, width/2, height/2, 20);
+				//setImageViewWidth(img, width);
 			}
 		}
 		else {
@@ -802,13 +824,14 @@ public class QuestionPage extends Activity
             float factor = (float) 800 / bitmap.getWidth();
 			int width = (int) (bitmap.getWidth() * factor);
 			int height = (int)(bitmap.getHeight() * factor);
-			setImageWidthHeight(img, width, height, 0);
+			//setImageViewWidthHeight(img, width, height, 0);
+			setImageViewWidth(img,bitmap.getWidth());
 
 			//setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 		}
 	}
 
-    private void setImageWidthHeight(ImageView img, int width, int height, int top)
+    private void setImageViewWidthHeight(ImageView img, int width, int height, int top)
 	{
 		ViewGroup.LayoutParams params = img.getLayoutParams();
 		params.width = width;
@@ -817,14 +840,33 @@ public class QuestionPage extends Activity
 		img.setTop(top);
 	}
 
+	private void setSquareImageView(ImageView img, int bitmapSize)
+	{
+		int availableWidth = getResources().getDisplayMetrics().widthPixels;
+		int size = Math.min(bitmapSize, availableWidth);
+		ViewGroup.LayoutParams params = img.getLayoutParams();
+		params.width = size;
+		params.height = size;
+		img.setLayoutParams(params);
+	}
+
+	private void setImageViewWidth(ImageView img, int bitmapWidth)
+	{
+		//int availableWidth = getResources().getDisplayMetrics().widthPixels - 30;
+		int availableWidth =
+				getResources().getDisplayMetrics().widthPixels
+						- (int)(16 * getResources().getDisplayMetrics().density);
+		ViewGroup.LayoutParams params = img.getLayoutParams();
+		params.width = Math.min(bitmapWidth, availableWidth);
+		params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+		img.setLayoutParams(params);
+	}
+
 	public Size getDrawableSize(Context context, String drawableName) {
 		int resId = context.getResources().getIdentifier(drawableName,"drawable",context.getPackageName());
-
 		BitmapFactory.Options options = new BitmapFactory.Options();
 		options.inJustDecodeBounds = true;
-
 		BitmapFactory.decodeResource(context.getResources(),resId,options);
-
 		return new Size(options.outWidth, options.outHeight);
 	}
 
