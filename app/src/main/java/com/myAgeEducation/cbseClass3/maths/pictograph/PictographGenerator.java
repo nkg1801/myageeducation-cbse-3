@@ -33,7 +33,7 @@ public class PictographGenerator
                             "How many students use %s and %s together?",
                             "Which two routes is used by the same number of students?",
                             "How many students travel on all routes together?",
-                            "PNGVEHICLE,STAR,DIAMOND,PNGVEHICLE,TRIANGLE,PNGVEHICLE,PNGVEHICLE"
+                            "PNG_VEHICLE,STAR,DIAMOND,PNG_VEHICLE,TRIANGLE,PNG_VEHICLE,PNG_VEHICLE"
                     ),
 
                     new PictographScenario(

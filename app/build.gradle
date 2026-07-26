@@ -6,6 +6,7 @@ android {
     namespace "com.myAgeEducation.cbseClass3"
 
     /*Version details
+        58 (5.8) - crash fix due to "PNGVEHICLE"
         57 (5.7) - dynamic downloading of pictograph scenario
         56 (5.6) - shape count type questions included
         55 (5.5) - other modules question generation code included
@@ -31,8 +32,8 @@ android {
         minSdkVersion 26
         targetSdkVersion 37
         multiDexEnabled true
-        versionCode 57
-        versionName "5.7"
+        versionCode 58
+        versionName "5.8"
     }
 
     signingConfigs {
