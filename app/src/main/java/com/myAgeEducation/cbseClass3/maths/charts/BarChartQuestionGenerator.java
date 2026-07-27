@@ -1,5 +1,7 @@
 package com.myAgeEducation.cbseClass3.maths.charts;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.maths.utils.OptionUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -14,39 +16,29 @@ public class BarChartQuestionGenerator
     public static Question generateQuestion()
     {
         BarChartQuestionData data = generate();
-
         Question question = new Question();
+        question.setQuestion(data.questionText);
 
-        question.setQuestion(
-                data.questionText);
+        /*question.setOption1(data.options[0]);
+        question.setOption2(data.options[1]);
 
-        question.setOption1(
-                data.options[0]);
+        if(data.options.length > 2) {
+            question.setOption3(data.options[2]);
+        }
+        if(data.options.length > 3) {
+            question.setOption4(data.options[3]);
+        }*/
 
-        question.setOption2(
-                data.options[1]);
+        OptionUtils.setQuestionOptions(question, data.options);
 
-        question.setOption3(
-                data.options[2]);
-
-        question.setOption4(
-                data.options[3]);
-
-        question.setAnswer(
-                data.correctAnswer);
-
-        question.setImage(
-                createImageCode(
-                        data.barChartData));
-
+        question.setAnswer(data.correctAnswer);
+        question.setImage(createImageCode(data.barChartData));
         return question;
     }
 
-    private static String createImageCode(
-            BarChartData data)
+    private static String createImageCode(BarChartData data)
     {
-        StringBuilder code =
-                new StringBuilder("BARCHART");
+        StringBuilder code = new StringBuilder("BARCHART");
 
         code.append("_")
                 .append(data.scenario.scenarioCode);

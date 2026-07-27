@@ -126,7 +126,7 @@ public class PictographGenerator
                     new PictographScenario(
                             "SCHOOLTRANSPORT",
                             "The pictograph shows how students travel to school.",
-                            "Bus,Bicycle, Car, Walking",
+                            "Bus,Bicycle,Car,Walking",
                             "student",
                             "students",
                             "Which mode of transport is used by the most students?",
@@ -324,6 +324,23 @@ public class PictographGenerator
                             "Which two friends ate the same number of apples?",
                             "How many total apples did the three friends eat altogether?",
                             "BALL,PNG_BALL,STAR,CIRCLE,TRIANGLE,DIAMOND"
+                    ),
+
+                    //19
+                    new PictographScenario(
+                            "LIBRARYVISITORS",
+                            "The pictograph shows the number of library visitors day wise..",
+                            "Monday,Tuesday,Wednesday,Thursday,Friday", //keeping some default values. it is required as the replacement logic may not execute because of non-existence switch case
+                            "visitor",
+                            "visitors",
+                            "Which day had the maximum visitors?",
+                            "Which day had the fewest visitors?",
+                            "How many visitors came on %s?",
+                            "How many more visitors visited on %s than %s?",
+                            "How many visitors came on %s and %s together?",
+                            "Which two days had the same number of visitors?",
+                            "How many visitors came during the week?",
+                            "FILLED_PERSON,STICK_PERSON,PNG_PERSON"
                     )
             };
 

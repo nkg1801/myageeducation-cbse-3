@@ -2,6 +2,8 @@ package com.myAgeEducation.cbseClass3;
 
 import android.util.Log;
 
+import com.myAgeEducation.cbsecommon.Question;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -214,5 +216,30 @@ public class OptionUtils {
         }
 
         return numbers[numerator] + " " + denominatorWord;
+    }
+
+    public static void setQuestionOptions(Question question, String[] options)
+    {
+        question.setOption1(options[0]);
+        question.setOption2(options[1]);
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }
+    }
+
+    public static void setQuestionOptions(Question question, List<String> options)
+    {
+        question.setOption1(options.get(0));
+        question.setOption2(options.get(1));
+        if(options.size() > 2) {
+            question.setOption3(options.get(2));
+        }
+
+        if(options.size() > 3) {
+            question.setOption4(options.get(3));
+        }
     }
 }

@@ -1,4 +1,5 @@
 package com.myAgeEducation.cbseClass3.maths.numberword;
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ public class NumberWordsQuestionGenerator
         question.setQuestion(
                 data.questionText);
 
-        question.setOption1(
+        /*question.setOption1(
                 data.options[0]);
 
         question.setOption2(
@@ -43,7 +44,9 @@ public class NumberWordsQuestionGenerator
                 data.options[2]);
 
         question.setOption4(
-                data.options[3]);
+                data.options[3]);*/
+
+        OptionUtils.setQuestionOptions(question, data.options);
 
         question.setAnswer(
                 data.correctAnswer);

@@ -1,5 +1,7 @@
 package com.myAgeEducation.cbseClass3.maths.utils;
 
+import com.myAgeEducation.cbsecommon.Question;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -104,4 +106,16 @@ public final class OptionUtil
         Collections.shuffle(list);
         return list.toArray(new String[0]);
     }
+
+    /*public static void setQuestionOptions(Question question, String[] options)
+    {
+        question.setOption1(options[0]);
+        question.setOption2(options[1]);
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }
+    }*/
 }

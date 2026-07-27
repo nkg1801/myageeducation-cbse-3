@@ -142,8 +142,7 @@ public class CalendarGenerator {
         gridPaint.setStyle(Paint.Style.STROKE);
         gridPaint.setStrokeWidth(2);
 
-        Calendar calendar =
-                Calendar.getInstance();
+        Calendar calendar = Calendar.getInstance();
 
         calendar.set(
                 year,

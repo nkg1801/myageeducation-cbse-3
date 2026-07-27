@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.placevalue;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.text.NumberFormat;
@@ -17,22 +18,13 @@ public class DigitPlaceValueQuestionGenerator
 
     public static Question generateQuestion()
     {
-        DigitPlaceValueQuestionData data =
-                DigitPlaceValueDataGenerator.generate();
+        DigitPlaceValueQuestionData data = DigitPlaceValueDataGenerator.generate();
+        String questionText = buildQuestionText(data);
+        String[] options = generateOptions(data);
+        Question question = new Question();
+        question.setQuestion(questionText);
 
-        String questionText =
-                buildQuestionText(data);
-
-        String[] options =
-                generateOptions(data);
-
-        Question question =
-                new Question();
-
-        question.setQuestion(
-                questionText);
-
-        question.setOption1(
+        /*question.setOption1(
                 options[0]);
 
         question.setOption2(
@@ -42,27 +34,22 @@ public class DigitPlaceValueQuestionGenerator
                 options[2]);
 
         question.setOption4(
-                options[3]);
+                options[3]);*/
 
-        question.setAnswer(
-                data.correctAnswer);
-
+        OptionUtils.setQuestionOptions(question, options);
+        question.setAnswer(data.correctAnswer);
         return question;
     }
 
-    private static String[] generateOptions(
-            DigitPlaceValueQuestionData data)
+    private static String[] generateOptions(DigitPlaceValueQuestionData data)
     {
-        List<Integer> positions =
-                new ArrayList<>();
+        List<Integer> positions = new ArrayList<>();
 
         // Add the correct position first
         positions.add(data.position);
 
         // Add all other possible positions
-        for (int position = 0;
-             position <= 4;
-             position++)
+        for (int position = 0; position <= 4; position++)
         {
             if (position != data.position)
             {
@@ -72,39 +59,18 @@ public class DigitPlaceValueQuestionGenerator
 
         // Keep correct position and randomly select
         // three other positions
-        List<Integer> wrongPositions =
-                new ArrayList<>(
-                        positions.subList(
-                                1,
-                                positions.size()));
+        List<Integer> wrongPositions = new ArrayList<>(positions.subList(1, positions.size()));
+        Collections.shuffle(wrongPositions);
+        List<String> options = new ArrayList<>();
+        options.add(DigitPlaceValueDataGenerator.getPlaceValueText(data.digit, data.position));
 
-        Collections.shuffle(
-                wrongPositions);
-
-        List<String> options =
-                new ArrayList<>();
-
-        options.add(
-                DigitPlaceValueDataGenerator
-                        .getPlaceValueText(
-                                data.digit,
-                                data.position));
-
-        for (int i = 0;
-             i < 3;
-             i++)
+        for (int i = 0; i < 3; i++)
         {
-            options.add(
-                    DigitPlaceValueDataGenerator
-                            .getPlaceValueText(
-                                    data.digit,
-                                    wrongPositions.get(i)));
+            options.add(DigitPlaceValueDataGenerator.getPlaceValueText(data.digit, wrongPositions.get(i)));
         }
 
         Collections.shuffle(options);
-
-        return options.toArray(
-                new String[0]);
+        return options.toArray(new String[0]);
     }
 
     private static String buildQuestionText(

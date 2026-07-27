@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.arrangedigits;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -14,51 +15,37 @@ public class ArrangeDigitsQuestionGenerator
 {
     public static Question generateQuestion()
     {
-        ArrangeDigitsQuestionData data =
-                generate();
+        ArrangeDigitsQuestionData data = generate();
+        Question question = new Question();
+        question.setQuestion(data.questionText);
+        /*question.setOption1(data.options[0]);
+        question.setOption2(data.options[1]);
 
-        Question question =
-                new Question();
+        if(data.options.length > 2) {
+            question.setOption3(data.options[2]);
+        }
+        if(data.options.length > 3) {
+            question.setOption4(data.options[3]);
+        }*/
 
-        question.setQuestion(
-                data.questionText);
+        OptionUtils.setQuestionOptions(question, data.options);
 
-        question.setOption1(
-                data.options[0]);
-
-        question.setOption2(
-                data.options[1]);
-
-        question.setOption3(
-                data.options[2]);
-
-        question.setOption4(
-                data.options[3]);
-
-        question.setAnswer(
-                data.correctAnswer);
-
+        question.setAnswer(data.correctAnswer);
         return question;
     }
 
     private static ArrangeDigitsQuestionData generate()
     {
         // Generate question and correct answer
-        ArrangeDigitsQuestionData data =
-                generateQuestionData();
-
+        ArrangeDigitsQuestionData data = generateQuestionData();
         // Generate and shuffle 4 options
-        data.options =
-                generateOptions(data);
-
+        data.options = generateOptions(data);
         return data;
     }
 
-    private static String[] generateOptions(
-            ArrangeDigitsQuestionData questionData)
+    private static String[] generateOptions(ArrangeDigitsQuestionData questionData)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
+        Set<String> options = new LinkedHashSet<>();
 
         // Add correct answer
         options.add(questionData.correctAnswer);
@@ -68,8 +55,7 @@ public class ArrangeDigitsQuestionGenerator
 
         while (options.size() < 4)
         {
-            int[] shuffledDigits =
-                    questionData.digits.clone();
+            int[] shuffledDigits = questionData.digits.clone();
 
             shuffleDigits(shuffledDigits);
 
@@ -78,154 +64,92 @@ public class ArrangeDigitsQuestionGenerator
             {
                 continue;
             }
-
-            options.add(
-                    digitsToString(shuffledDigits));
+            options.add(digitsToString(shuffledDigits));
         }
-
 
         // Shuffle option positions
 
-        List<String> optionList =
-                new ArrayList<>(options);
-
+        List<String> optionList = new ArrayList<>(options);
         Collections.shuffle(optionList);
-
-        return optionList.toArray(
-                new String[0]);
+        return optionList.toArray(new String[0]);
     }
 
     private static void shuffleDigits(int[] digits)
     {
-        for (int i = digits.length - 1;
-             i > 0;
-             i--)
+        for (int i = digits.length - 1; i > 0; i--)
         {
-            int j =
-                    RANDOM.nextInt(i + 1);
-
-            int temp =
-                    digits[i];
-
-            digits[i] =
-                    digits[j];
-
-            digits[j] =
-                    temp;
+            int j = RANDOM.nextInt(i + 1);
+            int temp = digits[i];
+            digits[i] = digits[j];
+            digits[j] = temp;
         }
     }
 
     private static String digitsToString(int[] digits)
     {
-        StringBuilder result =
-                new StringBuilder();
-
+        StringBuilder result = new StringBuilder();
         for (int digit : digits)
         {
             result.append(digit);
         }
-
         return result.toString();
     }
 
     private static ArrangeDigitsQuestionData generateQuestionData()
     {
         // Generate random unique digits
-
-        int[] digits =
-                generateDigits();
-
+        int[] digits = generateDigits();
 
         // Randomly choose GREATEST or SMALLEST
-
-        ArrangeDigitsQuestionType[] types =
-                ArrangeDigitsQuestionType.values();
-
-        ArrangeDigitsQuestionType type =
-                types[RANDOM.nextInt(types.length)];
-
+        ArrangeDigitsQuestionType[] types = ArrangeDigitsQuestionType.values();
+        ArrangeDigitsQuestionType type = types[RANDOM.nextInt(types.length)];
 
         // Convert digits to display text
-
-        String digitsText =
-                formatDigits(digits);
-
-
+        String digitsText = formatDigits(digits);
         String questionText;
         String correctAnswer;
-
 
         switch (type)
         {
             case GREATEST:
-
-                questionText =
-                        "Write the greatest number by using: "
-                                + digitsText;
-
-                correctAnswer =
-                        getGreatestNumber(digits);
-
+                questionText = "Write the greatest number by using: " + digitsText;
+                correctAnswer = getGreatestNumber(digits);
                 break;
-
 
             case SMALLEST:
-
-                questionText =
-                        "Write the smallest number by using: "
-                                + digitsText;
-
-                correctAnswer =
-                        getSmallestNumber(digits);
-
+                questionText = "Write the smallest number by using: " + digitsText;
+                correctAnswer = getSmallestNumber(digits);
                 break;
 
-
             default:
-                throw new IllegalArgumentException(
-                        "Unknown question type: "
-                                + type);
+                throw new IllegalArgumentException("Unknown question type: " + type);
         }
-
-
-        return new ArrangeDigitsQuestionData(
-                type,
-                digits,
-                questionText,
-                correctAnswer);
+        return new ArrangeDigitsQuestionData(type, digits, questionText, correctAnswer);
     }
 
     private static String formatDigits(int[] digits)
     {
-        StringBuilder result =
-                new StringBuilder();
-
+        StringBuilder result = new StringBuilder();
         for (int i = 0; i < digits.length; i++)
         {
             if (i > 0)
             {
                 result.append(", ");
             }
-
             result.append(digits[i]);
         }
-
         return result.toString();
     }
 
     private static String getGreatestNumber(int[] digits)
     {
-        int[] sortedDigits =
-                digits.clone();
+        int[] sortedDigits = digits.clone();
 
         Arrays.sort(sortedDigits);
 
-        StringBuilder result =
-                new StringBuilder();
+        StringBuilder result = new StringBuilder();
 
-        for (int i = sortedDigits.length - 1;
-             i >= 0;
-             i--)
+        for (int i = sortedDigits.length - 1; i >= 0; i--)
         {
             result.append(sortedDigits[i]);
         }
@@ -235,8 +159,7 @@ public class ArrangeDigitsQuestionGenerator
 
     private static String getSmallestNumber(int[] digits)
     {
-        int[] sortedDigits =
-                digits.clone();
+        int[] sortedDigits = digits.clone();
 
         Arrays.sort(sortedDigits);
 
@@ -245,28 +168,19 @@ public class ArrangeDigitsQuestionGenerator
 
         if (sortedDigits[0] == 0)
         {
-            for (int i = 1;
-                 i < sortedDigits.length;
-                 i++)
+            for (int i = 1; i < sortedDigits.length; i++)
             {
                 if (sortedDigits[i] != 0)
                 {
-                    int temp =
-                            sortedDigits[0];
-
-                    sortedDigits[0] =
-                            sortedDigits[i];
-
-                    sortedDigits[i] =
-                            temp;
-
+                    int temp = sortedDigits[0];
+                    sortedDigits[0] = sortedDigits[i];
+                    sortedDigits[i] = temp;
                     break;
                 }
             }
         }
 
-        StringBuilder result =
-                new StringBuilder();
+        StringBuilder result = new StringBuilder();
 
         for (int digit : sortedDigits)
         {
@@ -278,15 +192,9 @@ public class ArrangeDigitsQuestionGenerator
 
     private static int[] generateDigits()
     {
-        int digitCount =
-                MIN_DIGITS
-                        + RANDOM.nextInt(
-                        MAX_DIGITS
-                                - MIN_DIGITS
-                                + 1);
+        int digitCount = MIN_DIGITS + RANDOM.nextInt(MAX_DIGITS - MIN_DIGITS + 1);
 
-        List<Integer> availableDigits =
-                new ArrayList<>();
+        List<Integer> availableDigits = new ArrayList<>();
 
         for (int digit = 0; digit <= 9; digit++)
         {
@@ -294,21 +202,17 @@ public class ArrangeDigitsQuestionGenerator
         }
 
         Collections.shuffle(availableDigits);
-
-        int[] digits =
-                new int[digitCount];
+        int[] digits = new int[digitCount];
 
         for (int i = 0; i < digitCount; i++)
         {
-            digits[i] =
-                    availableDigits.get(i);
+            digits[i] = availableDigits.get(i);
         }
 
         return digits;
     }
 
-    private static final Random RANDOM =
-            new Random();
+    private static final Random RANDOM = new Random();
 
     private static final int MIN_DIGITS = 4;
     private static final int MAX_DIGITS = 7;

@@ -1,5 +1,7 @@
 package com.myAgeEducation.cbseClass3.maths.greatestsmallest;
 
+import com.myAgeEducation.cbseClass3.OptionUtil;
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -25,30 +27,19 @@ public class GreatestSmallestQuestionGenerator
                 String.valueOf(
                         getCorrectAnswer(data));
 
-        String[] options =
-                generateOptions(data);
+        String[] options = generateOptions(data);
 
-        Question question =
-                new Question();
+        Question question = new Question();
 
-        question.setQuestion(
-                questionText);
+        question.setQuestion(questionText);
 
-        question.setOption1(
-                options[0]);
+        /*question.setOption1(options[0]);
+        question.setOption2(options[1]);
+        question.setOption3(options[2]);
+        question.setOption4(options[3]);*/
 
-        question.setOption2(
-                options[1]);
-
-        question.setOption3(
-                options[2]);
-
-        question.setOption4(
-                options[3]);
-
-        question.setAnswer(
-                correctAnswer);
-
+        OptionUtils.setQuestionOptions(question, options);
+        question.setAnswer(correctAnswer);
         return question;
     }
 

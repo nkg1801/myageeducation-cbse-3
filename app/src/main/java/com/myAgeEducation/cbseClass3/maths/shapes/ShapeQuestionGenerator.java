@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.shapes;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -50,10 +51,14 @@ public class ShapeQuestionGenerator
         ShapeQuestionData questionData = generate();
         Question question = new Question();
         question.setQuestion(questionData.questionText);
-        question.setOption1(questionData.options[0]);
+
+        /*question.setOption1(questionData.options[0]);
         question.setOption2(questionData.options[1]);
         question.setOption3(questionData.options[2]);
-        question.setOption4(questionData.options[3]);
+        question.setOption4(questionData.options[3]);*/
+
+        OptionUtils.setQuestionOptions(question, questionData.options);
+
         question.setAnswer(questionData.correctAnswer);
 
         if (questionData.imageCode != null)

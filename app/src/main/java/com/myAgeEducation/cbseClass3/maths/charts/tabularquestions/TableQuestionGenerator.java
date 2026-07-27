@@ -1,4 +1,5 @@
 package com.myAgeEducation.cbseClass3.maths.charts.tabularquestions;
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.CountriesNameUtil;
 import com.myAgeEducation.cbsecommon.Question;
 import java.util.ArrayList;
@@ -16,10 +17,17 @@ public class TableQuestionGenerator {
         TableQuestionData data = generate();
         Question question = new Question();
         question.setQuestion(data.questionText);
-        question.setOption1(data.options[0]);
+
+        /*question.setOption1(data.options[0]);
         question.setOption2(data.options[1]);
-        question.setOption3(data.options[2]);
-        question.setOption4(data.options[3]);
+        if(data.options.length > 2) {
+            question.setOption3(data.options[2]);
+        }
+        if(data.options.length > 3) {
+            question.setOption4(data.options[3]);
+        }*/
+
+        OptionUtils.setQuestionOptions(question, data.options);
         question.setAnswer(data.correctAnswer);
         question.setImage(createImageCode(data.tableData));
         return question;

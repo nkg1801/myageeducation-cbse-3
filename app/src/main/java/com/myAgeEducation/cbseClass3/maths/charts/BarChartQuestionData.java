@@ -3,21 +3,12 @@ package com.myAgeEducation.cbseClass3.maths.charts;
 public class BarChartQuestionData
 {
     public final BarChartData barChartData;
-
     public final BarChartQuestionType questionType;
-
     public final String questionText;
-
     public final String correctAnswer;
-
     public String[] options;
 
-
-    public BarChartQuestionData(
-            BarChartData barChartData,
-            BarChartQuestionType questionType,
-            String questionText,
-            String correctAnswer)
+    public BarChartQuestionData(BarChartData barChartData, BarChartQuestionType questionType, String questionText, String correctAnswer)
     {
         this.barChartData = barChartData;
         this.questionType = questionType;

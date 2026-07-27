@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.fractions;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -35,24 +36,25 @@ public class FractionAgeQuestionGenerator
 
         // Generate 4 options
         List<String> options = generateOptions(data.denominator);
-
         Question question = new Question();
-
         question.setQuestion(questionText);
 
-        question.setOption1(options.get(0));
+        /*question.setOption1(options.get(0));
         question.setOption2(options.get(1));
-        question.setOption3(options.get(2));
-        question.setOption4(options.get(3));
+        if(options.size() > 2) {
+            question.setOption3(options.get(2));
+        }
 
+        if(options.size() > 3) {
+            question.setOption4(options.get(3));
+        }*/
+
+        OptionUtils.setQuestionOptions(question, options);
         question.setAnswer(answer);
-
         return question;
     }
 
-
-    private static String getRelationshipText(
-            FractionAgeData.AgeRelationship relationship)
+    private static String getRelationshipText(FractionAgeData.AgeRelationship relationship)
     {
         switch (relationship)
         {
@@ -69,8 +71,7 @@ public class FractionAgeQuestionGenerator
                 return "sister";
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown relationship: " + relationship);
+                throw new IllegalArgumentException("Unknown relationship: " + relationship);
         }
     }
 

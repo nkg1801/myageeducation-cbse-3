@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.missingvalue;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.QuestionTextUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
@@ -33,10 +34,12 @@ public class MissingPlaceValueQuestionGenerator
 
         question.setQuestion(questionText);
 
-        question.setOption1(options[0]);
+        /*question.setOption1(options[0]);
         question.setOption2(options[1]);
         question.setOption3(options[2]);
-        question.setOption4(options[3]);
+        question.setOption4(options[3]);*/
+
+        OptionUtils.setQuestionOptions(question, options);
 
         question.setAnswer(data.correctAnswer);
 

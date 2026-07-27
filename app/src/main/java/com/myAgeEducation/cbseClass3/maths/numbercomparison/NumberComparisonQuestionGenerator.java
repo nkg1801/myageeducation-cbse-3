@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.numbercomparison;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 public class NumberComparisonQuestionGenerator
@@ -25,16 +26,13 @@ public class NumberComparisonQuestionGenerator
 
     public static Question generateQuestion()
     {
-        NumberComparisonQuestionData data =
-                NumberComparisonDataGenerator.generate();
+        NumberComparisonQuestionData data = NumberComparisonDataGenerator.generate();
 
-        Question question =
-                new Question();
+        Question question = new Question();
 
-        question.setQuestion(
-                buildQuestionText(data));
+        question.setQuestion(buildQuestionText(data));
 
-        question.setOption1(
+        /*question.setOption1(
                 data.statements[0]);
 
         question.setOption2(
@@ -44,10 +42,11 @@ public class NumberComparisonQuestionGenerator
                 data.statements[2]);
 
         question.setOption4(
-                data.statements[3]);
+                data.statements[3]);*/
 
-        question.setAnswer(
-                data.correctAnswer);
+        OptionUtils.setQuestionOptions(question, data.statements);
+
+        question.setAnswer(data.correctAnswer);
 
         return question;
     }

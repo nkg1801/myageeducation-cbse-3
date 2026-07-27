@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.pattern;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -37,7 +38,7 @@ public class NumberOrderingQuestionGenerator
         question.setQuestion(
                 questionText);
 
-        question.setOption1(
+        /*question.setOption1(
                 options[0]);
 
         question.setOption2(
@@ -47,43 +48,34 @@ public class NumberOrderingQuestionGenerator
                 options[2]);
 
         question.setOption4(
-                options[3]);
+                options[3]);*/
 
-        question.setAnswer(
-                correctAnswer);
+        OptionUtils.setQuestionOptions(question, options);
 
+        question.setAnswer(correctAnswer);
         return question;
     }
 
-    private static int getCorrectAnswer(
-            NumberOrderingQuestionData data)
+    private static int getCorrectAnswer(NumberOrderingQuestionData data)
     {
-        int[] sortedNumbers =
-                data.numbers.clone();
+        int[] sortedNumbers = data.numbers.clone();
 
         Arrays.sort(sortedNumbers);
 
-        if (data.type ==
-                NumberOrderingQuestionType.SMALLEST_TO_LARGEST)
+        if (data.type == NumberOrderingQuestionType.SMALLEST_TO_LARGEST)
         {
-            return sortedNumbers[
-                    data.position - 1];
+            return sortedNumbers[data.position - 1];
         }
         else
         {
-            return sortedNumbers[
-                    sortedNumbers.length
-                            - data.position];
+            return sortedNumbers[sortedNumbers.length - data.position];
         }
     }
 
-    private static String buildQuestionText(
-            NumberOrderingQuestionData data)
+    private static String buildQuestionText(NumberOrderingQuestionData data)
     {
         String orderText;
-
-        if (data.type ==
-                NumberOrderingQuestionType.LARGEST_TO_SMALLEST)
+        if (data.type == NumberOrderingQuestionType.LARGEST_TO_SMALLEST)
         {
             orderText = "largest to smallest";
         }
@@ -100,8 +92,7 @@ public class NumberOrderingQuestionGenerator
                 + formatNumbers(data.numbers);
     }
 
-    private static String getPositionText(
-            int position)
+    private static String getPositionText(int position)
     {
         switch (position)
         {
@@ -115,21 +106,15 @@ public class NumberOrderingQuestionGenerator
                 return "fourth";
 
             default:
-                throw new IllegalArgumentException(
-                        "Invalid position: "
-                                + position);
+                throw new IllegalArgumentException("Invalid position: " + position);
         }
     }
 
-    private static String formatNumbers(
-            int[] numbers)
+    private static String formatNumbers(int[] numbers)
     {
-        StringBuilder builder =
-                new StringBuilder();
+        StringBuilder builder = new StringBuilder();
 
-        for (int i = 0;
-             i < numbers.length;
-             i++)
+        for (int i = 0; i < numbers.length; i++)
         {
             if (i > 0)
             {
@@ -138,25 +123,17 @@ public class NumberOrderingQuestionGenerator
 
             builder.append(numbers[i]);
         }
-
         return builder.toString();
     }
-    private static String[] generateOptions(
-            NumberOrderingQuestionData data)
+    private static String[] generateOptions(NumberOrderingQuestionData data)
     {
-        List<String> options =
-                new ArrayList<>();
-
+        List<String> options = new ArrayList<>();
         for (int number : data.numbers)
         {
-            options.add(
-                    String.valueOf(number));
+            options.add(String.valueOf(number));
         }
-
         Collections.shuffle(options);
-
-        return options.toArray(
-                new String[0]);
+        return options.toArray(new String[0]);
     }
 
 }

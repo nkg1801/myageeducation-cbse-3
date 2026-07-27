@@ -1,5 +1,7 @@
 package com.myAgeEducation.cbseClass3.maths.money;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.maths.utils.OptionUtil;
 import com.myAgeEducation.cbseClass3.maths.utils.PersonNameUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
@@ -22,34 +24,30 @@ public class MoneyQuestionGenerator
                 generateQuestionData();
 
         // Generate four options
-        String[] options =
-                generateOptions(questionData);
+        String[] options = generateOptions(questionData);
 
         // Store options if needed elsewhere
-        questionData.options =
-                options;
+        questionData.options = options;
 
         // Create Question
-        Question question =
-                new Question();
+        Question question = new Question();
 
-        question.setQuestion(
-                questionData.questionText);
+        question.setQuestion(questionData.questionText);
 
-        question.setOption1(
-                options[0]);
+        /*question.setOption1(options[0]);
 
-        question.setOption2(
-                options[1]);
+        question.setOption2(options[1]);
 
-        question.setOption3(
-                options[2]);
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }*/
 
-        question.setOption4(
-                options[3]);
+        OptionUtils.setQuestionOptions(question, questionData.options);
 
-        question.setAnswer(
-                questionData.correctAnswer);
+        question.setAnswer(questionData.correctAnswer);
 
         return question;
     }
@@ -62,11 +60,9 @@ public class MoneyQuestionGenerator
 
     private static MoneyQuestionData generateQuestionData()
     {
-        MoneyQuestionType[] types =
-                MoneyQuestionType.values();
+        MoneyQuestionType[] types = MoneyQuestionType.values();
 
-        MoneyQuestionType type =
-                types[RANDOM.nextInt(types.length)];
+        MoneyQuestionType type = types[RANDOM.nextInt(types.length)];
 
         switch (type)
         {
@@ -92,9 +88,7 @@ public class MoneyQuestionGenerator
                 return generateItemCostQuestion();
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown money question type: "
-                                + type);
+                throw new IllegalArgumentException("Unknown money question type: " + type);
         }
     }
 

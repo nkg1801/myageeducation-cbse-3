@@ -1,4 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.measurement;
+import com.myAgeEducation.cbseClass3.OptionUtil;
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.PersonNameUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
@@ -28,13 +30,11 @@ public class MeasurementQuestionGenerator
                             + questionData.questionType);
         }
 
-        Question question =
-                new Question();
+        Question question = new Question();
 
-        question.setQuestion(
-                questionData.questionText);
+        question.setQuestion(questionData.questionText);
 
-        question.setOption1(
+        /*question.setOption1(
                 questionData.options[0]);
 
         question.setOption2(
@@ -44,71 +44,48 @@ public class MeasurementQuestionGenerator
                 questionData.options[2]);
 
         question.setOption4(
-                questionData.options[3]);
+                questionData.options[3]);*/
 
-        question.setAnswer(
-                questionData.correctAnswer);
-
+        OptionUtils.setQuestionOptions(question, questionData.options);
+        question.setAnswer(questionData.correctAnswer);
         return question;
     }
 
     public static MeasurementQuestionData generate()
     {
-        MeasurementQuestionType[] types =
-                MeasurementQuestionType.values();
-
-        MeasurementQuestionType type =
-                types[RANDOM.nextInt(types.length)];
-
-        MeasurementQuestionData questionData =
-                generateQuestionData(type);
-
-        questionData.options =
-                generateOptions(questionData);
-
+        MeasurementQuestionType[] types = MeasurementQuestionType.values();
+        MeasurementQuestionType type = types[RANDOM.nextInt(types.length)];
+        MeasurementQuestionData questionData = generateQuestionData(type);
+        questionData.options = generateOptions(questionData);
         return questionData;
     }
 
-    private static String[] generateOptions(
-            MeasurementQuestionData questionData)
+    private static String[] generateOptions(MeasurementQuestionData questionData)
     {
         switch (questionData.questionType)
         {
             // Unit-based questions
             case CHOOSE_LENGTH_UNIT:
-                return generateUnitOptions(
-                        questionData.correctAnswer,
-                        new String[]{"cm", "m", "km", "mm"});
+                return generateUnitOptions(questionData.correctAnswer, new String[]{"cm", "m", "km", "mm"});
 
             case CHOOSE_WEIGHT_UNIT:
-                return generateUnitOptions(
-                        questionData.correctAnswer,
-                        new String[]{"g", "kg", "mg", "tonne"});
+                return generateUnitOptions(questionData.correctAnswer, new String[]{"g", "kg", "mg", "tonne"});
 
             case CHOOSE_CAPACITY_UNIT:
-                return generateUnitOptions(
-                        questionData.correctAnswer,
-                        new String[]{"ml", "l", "g", "kg"});
-
+                return generateUnitOptions(questionData.correctAnswer, new String[]{"ml", "l", "g", "kg"});
 
             // Numerical questions
             case KG_G_TO_G:
-                return generateMixedUnitConversionOptions(
-                        Integer.parseInt(questionData.correctAnswer),
-                        1000);
+                return generateMixedUnitConversionOptions(Integer.parseInt(questionData.correctAnswer),                        1000);
 
             case M_CM_TO_CM:
-                return generateMixedUnitConversionOptions(
-                        Integer.parseInt(questionData.correctAnswer),
-                        100);
+                return generateMixedUnitConversionOptions(Integer.parseInt(questionData.correctAnswer),100);
 
             case BASIC_UNIT_CONVERSION:
-                return generateBasicConversionOptions(
-                        Integer.parseInt(questionData.correctAnswer));
+                return generateBasicConversionOptions(Integer.parseInt(questionData.correctAnswer));
 
             case COMPARE_DISTANCE:
-                return generateUnitOptions(
-                        questionData.correctAnswer,
+                return generateUnitOptions(questionData.correctAnswer,
                         new String[]{
                                 questionData.names[0],
                                 questionData.names[1],
@@ -117,19 +94,13 @@ public class MeasurementQuestionGenerator
                         });
 
             case FRACTION_OF_CAPACITY:
-                return generateNumberOptions(
-                        Integer.parseInt(
-                                questionData.correctAnswer));
+                return generateNumberOptions(Integer.parseInt(questionData.correctAnswer));
 
             case MULTIPLE_UNIT_CONVERSION:
-                return generateMultipleConversionOptions(
-                        Integer.parseInt(
-                                questionData.correctAnswer));
+                return generateMultipleConversionOptions(Integer.parseInt(questionData.correctAnswer));
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown measurement question type: "
-                                + questionData.questionType);
+                throw new IllegalArgumentException("Unknown measurement question type: " + questionData.questionType);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.pattern;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -21,67 +22,41 @@ public class WeekdayPatternQuestionGenerator
 
     public static Question generateQuestion()
     {
-        WeekdayPatternQuestionData questionData =
-                generate();
+        WeekdayPatternQuestionData questionData = generate();
+        Question question = new Question();
+        question.setQuestion(questionData.questionText);
 
-        Question question =
-                new Question();
+        /*question.setOption1(questionData.options[0]);
+        question.setOption2(questionData.options[1]);
 
-        question.setQuestion(
-                questionData.questionText);
+        if(questionData.options.length > 2) {
+            question.setOption3(questionData.options[2]);
+        }
+        if(questionData.options.length > 3) {
+            question.setOption4(questionData.options[3]);
+        }*/
 
-        question.setOption1(
-                questionData.options[0]);
+        OptionUtils.setQuestionOptions(question, questionData.options);
 
-        question.setOption2(
-                questionData.options[1]);
-
-        question.setOption3(
-                questionData.options[2]);
-
-        question.setOption4(
-                questionData.options[3]);
-
-        question.setAnswer(
-                questionData.correctAnswer);
-
+        question.setAnswer(questionData.correctAnswer);
         return question;
     }
 
     public static WeekdayPatternQuestionData generate()
     {
-        WeekdayPatternData data =
-                WeekdayPatternGenerator.generate();
-
-        String questionText =
-                "Fill in the blank: "
-                        + data.getSequenceText();
-
-        String correctAnswer =
-                data.getMissingValue();
-
-        WeekdayPatternQuestionData questionData =
-                new WeekdayPatternQuestionData(
-                        data,
-                        questionText,
-                        correctAnswer);
-
-        questionData.options =
-                generateOptions(correctAnswer);
-
+        WeekdayPatternData data = WeekdayPatternGenerator.generate();
+        String questionText = "Fill in the blank: " + data.getSequenceText();
+        String correctAnswer = data.getMissingValue();
+        WeekdayPatternQuestionData questionData = new WeekdayPatternQuestionData(data, questionText, correctAnswer);
+        questionData.options = generateOptions(correctAnswer);
         return questionData;
     }
 
-    private static String[] generateOptions(
-            String correctAnswer)
+    private static String[] generateOptions(String correctAnswer)
     {
-        List<String> options =
-                new ArrayList<>();
-
+        List<String> options = new ArrayList<>();
         options.add(correctAnswer);
-
-        int correctIndex =
-                getWeekdayIndex(correctAnswer);
+        int correctIndex = getWeekdayIndex(correctAnswer);
 
         // Nearby weekdays as distractors
         int[] offsets =
@@ -97,14 +72,8 @@ public class WeekdayPatternQuestionGenerator
         for (int offset : offsets)
         {
             // Wrap around the week
-            int index =
-                    (correctIndex
-                            + offset
-                            + WEEKDAYS.length)
-                            % WEEKDAYS.length;
-
-            String weekday =
-                    WEEKDAYS[index];
+            int index = (correctIndex + offset + WEEKDAYS.length) % WEEKDAYS.length;
+            String weekday = WEEKDAYS[index];
 
             if (!options.contains(weekday))
             {
@@ -118,13 +87,10 @@ public class WeekdayPatternQuestionGenerator
         }
 
         Collections.shuffle(options);
-
-        return options.toArray(
-                new String[0]);
+        return options.toArray(new String[0]);
     }
 
-    private static int getWeekdayIndex(
-            String weekday)
+    private static int getWeekdayIndex(String weekday)
     {
         for (int i = 0; i < WEEKDAYS.length; i++)
         {
@@ -133,8 +99,6 @@ public class WeekdayPatternQuestionGenerator
                 return i;
             }
         }
-
-        throw new IllegalArgumentException(
-                "Unknown weekday: " + weekday);
+        throw new IllegalArgumentException("Unknown weekday: " + weekday);
     }
 }

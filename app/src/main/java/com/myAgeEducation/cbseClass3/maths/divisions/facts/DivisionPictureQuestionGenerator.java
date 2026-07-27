@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.divisions.facts;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeBuilder;
 import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeType;
 import com.myAgeEducation.cbseClass3.maths.utils.OptionUtil;
@@ -18,10 +19,18 @@ public class DivisionPictureQuestionGenerator
         question.setQuestion(data.template.questionTemplate);
         question.setImage(createImageCode(data));
         String[] options = generateOptions(data);
-        question.setOption1(options[0]);
+
+        /*question.setOption1(options[0]);
         question.setOption2(options[1]);
-        question.setOption3(options[2]);
-        question.setOption4(options[3]);
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }*/
+
+        OptionUtils.setQuestionOptions(question, options);
+
         question.setAnswer(String.valueOf(data.answer));
         return question;
     }

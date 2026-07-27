@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.numbercomparison;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.QuestionTextUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
@@ -17,25 +18,22 @@ public class ComparisonSymbolQuestionGenerator
 
     public static Question generateQuestion()
     {
-        ComparisonSymbolQuestionData data =
-                ComparisonSymbolDataGenerator.generate();
+        ComparisonSymbolQuestionData data = ComparisonSymbolDataGenerator.generate();
 
-        String[] options =
-                generateOptions();
+        String[] options = generateOptions();
 
-        Question question =
-                new Question();
+        Question question = new Question();
 
-        question.setQuestion(
-                buildQuestionText(data));
+        question.setQuestion(buildQuestionText(data));
 
-        question.setOption1(options[0]);
+        /*question.setOption1(options[0]);
         question.setOption2(options[1]);
         question.setOption3(options[2]);
-        question.setOption4(options[3]);
+        question.setOption4(options[3]);*/
 
-        question.setAnswer(
-                data.correctAnswer);
+        OptionUtils.setQuestionOptions(question, options);
+
+        question.setAnswer(data.correctAnswer);
 
         return question;
     }
@@ -56,8 +54,7 @@ public class ComparisonSymbolQuestionGenerator
 
     private static String[] generateOptions()
     {
-        List<String> options =
-                new ArrayList<>();
+        List<String> options = new ArrayList<>();
 
         options.add("<");
         options.add(">");
@@ -66,7 +63,6 @@ public class ComparisonSymbolQuestionGenerator
 
         Collections.shuffle(options);
 
-        return options.toArray(
-                new String[0]);
+        return options.toArray(new String[0]);
     }
 }

@@ -1,6 +1,7 @@
 package com.myAgeEducation.cbseClass3.maths.arrangenumbers;
 
 import com.myAgeEducation.cbseClass3.OptionUtil;
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.QuestionTextUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
@@ -19,35 +20,32 @@ public class ArrangeNumbersQuestionGenerator
 
     public static Question generateQuestion()
     {
-        ArrangeNumbersQuestionData data =
-                ArrangeNumbersDataGenerator.generate();
+        ArrangeNumbersQuestionData data = ArrangeNumbersDataGenerator.generate();
+        String questionText = buildQuestionText(data);
+        String correctAnswer = toOptionString(data.arrangedNumbers);
 
-        String questionText =
-                buildQuestionText(data);
+        String[] options = generateOptions(data);
 
-        String correctAnswer =
-                toOptionString(data.arrangedNumbers);
-
-        String[] options =
-                generateOptions(data);
-
-        Question question =
-                new Question();
+        Question question = new Question();
 
         question.setQuestion(questionText);
 
-        question.setOption1(options[0]);
+        /*question.setOption1(options[0]);
         question.setOption2(options[1]);
-        question.setOption3(options[2]);
-        question.setOption4(options[3]);
 
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }*/
+
+        OptionUtils.setQuestionOptions(question, options);
         question.setAnswer(correctAnswer);
-
         return question;
     }
 
-    private static String buildQuestionText(
-            ArrangeNumbersQuestionData data)
+    private static String buildQuestionText(ArrangeNumbersQuestionData data)
     {
         String instruction;
 

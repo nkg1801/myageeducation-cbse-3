@@ -2,6 +2,7 @@ package com.myAgeEducation.cbseClass3.maths.divisions.story;
 
 import android.util.Log;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -22,15 +23,22 @@ public class DivisionStoryQuestionGenerator
     public static Question generateQuestion()
     {
         DivisionStoryQuestionData data = DivisionStoryDataGenerator.generate();
-
         String[] options = generateOptions(data);
 
         Question question = new Question();
         question.setQuestion(data.question);
-        question.setOption1(options[0]);
+
+        /*question.setOption1(options[0]);
         question.setOption2(options[1]);
-        question.setOption3(options[2]);
-        question.setOption4(options[3]);
+        if(options.length > 2) {
+            question.setOption3(options[2]);
+        }
+        if(options.length > 3) {
+            question.setOption4(options[3]);
+        }*/
+
+        OptionUtils.setQuestionOptions(question, options);
+
         question.setAnswer(String.valueOf(data.answer));
 
         return question;
@@ -72,12 +80,6 @@ public class DivisionStoryQuestionGenerator
         {
             addOption(options,data.dividend / (divisor - 1));
         }
-
-        Log.d("NKG", "--------------------------------");
-        Log.d("NKG", data.question);
-        Log.d("NKG", "Dividend = " + data.dividend);
-        Log.d("NKG", "Divisor  = " + data.divisor);
-        Log.d("NKG", "Answer   = " + data.answer);
 
         return finalizeOptions(options, String.valueOf(answer));
     }

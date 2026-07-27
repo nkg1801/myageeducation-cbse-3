@@ -2,6 +2,7 @@ package com.myAgeEducation.cbseClass3.maths.standardform;
 
 import android.util.Log;
 
+import com.myAgeEducation.cbseClass3.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;
@@ -23,25 +24,14 @@ public class StandardFormQuestionGenerator
 
     public static Question generateQuestion()
     {
-        StandardFormQuestionData data =
-                StandardFormDataGenerator.generate();
+        StandardFormQuestionData data = StandardFormDataGenerator.generate();
+        String questionText = buildQuestionText(data);
+        String correctAnswer = getCorrectAnswer(data);
+        String[] options = generateOptions(data);
+        Question question = new Question();
+        question.setQuestion(questionText);
 
-        String questionText =
-                buildQuestionText(data);
-
-        String correctAnswer =
-                getCorrectAnswer(data);
-
-        String[] options =
-                generateOptions(data);
-
-        Question question =
-                new Question();
-
-        question.setQuestion(
-                questionText);
-
-        question.setOption1(
+        /*question.setOption1(
                 options[0]);
 
         question.setOption2(
@@ -51,59 +41,46 @@ public class StandardFormQuestionGenerator
                 options[2]);
 
         question.setOption4(
-                options[3]);
+                options[3]);*/
 
-        question.setAnswer(
-                correctAnswer);
-
+        OptionUtils.setQuestionOptions(question, options);
+        question.setAnswer(correctAnswer);
         return question;
     }
 
-    private static String buildQuestionText(
-            StandardFormQuestionData data)
+    private static String buildQuestionText(StandardFormQuestionData data)
     {
         switch (data.type)
         {
             case EXPANDED_TO_STANDARD:
-                return "What is the number in standard form: "
-                        + data.expandedForm;
+                return "What is the number in standard form: " + data.expandedForm;
 
             case STANDARD_TO_EXPANDED:
-                return "Write the numeral in expanded form: "
-                        + data.number;
+                return "Write the numeral in expanded form: " + data.number;
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown question type: "
-                                + data.type);
+                throw new IllegalArgumentException("Unknown question type: " + data.type);
         }
     }
 
-    private static String[] generateOptions(
-            StandardFormQuestionData data)
+    private static String[] generateOptions(StandardFormQuestionData data)
     {
         switch (data.type)
         {
             case EXPANDED_TO_STANDARD:
-                return generateStandardFormOptions(
-                        data);
+                return generateStandardFormOptions(data);
 
             case STANDARD_TO_EXPANDED:
-                return generateExpandedFormOptions(
-                        data);
+                return generateExpandedFormOptions(data);
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown question type: "
-                                + data.type);
+                throw new IllegalArgumentException("Unknown question type: " + data.type);
         }
     }
 
-    private static String[] generateExpandedFormOptions(
-            StandardFormQuestionData data)
+    private static String[] generateExpandedFormOptions(StandardFormQuestionData data)
     {
-        Set<String> options =
-                new LinkedHashSet<>();
+        Set<String> options = new LinkedHashSet<>();
 
         options.add(data.expandedForm);
 
@@ -115,8 +92,7 @@ public class StandardFormQuestionGenerator
                         -1, 1
                 };
 
-        List<Integer> changes =
-                new ArrayList<>();
+        List<Integer> changes = new ArrayList<>();
 
         for (int change : placeChanges)
         {
@@ -127,17 +103,11 @@ public class StandardFormQuestionGenerator
 
         for (int change : changes)
         {
-            int wrongNumber =
-                    data.number + change;
+            int wrongNumber = data.number + change;
 
-            if (wrongNumber >= 1000
-                    && wrongNumber <= 9999
-                    && wrongNumber != data.number)
+            if (wrongNumber >= 1000 && wrongNumber <= 9999 && wrongNumber != data.number)
             {
-                String wrongExpandedForm =
-                        StandardFormDataGenerator
-                                .getExpandedForm(wrongNumber);
-
+                String wrongExpandedForm = StandardFormDataGenerator.getExpandedForm(wrongNumber);
                 options.add(wrongExpandedForm);
             }
 
@@ -150,24 +120,17 @@ public class StandardFormQuestionGenerator
         // Safety fallback
         while (options.size() < 4)
         {
-            int wrongNumber =
-                    1000 + RANDOM.nextInt(9000);
+            int wrongNumber = 1000 + RANDOM.nextInt(9000);
 
             if (wrongNumber != data.number)
             {
-                options.add(
-                        StandardFormDataGenerator
-                                .getExpandedForm(wrongNumber));
+                options.add(StandardFormDataGenerator.getExpandedForm(wrongNumber));
             }
         }
 
-        List<String> optionList =
-                new ArrayList<>(options);
-
+        List<String> optionList = new ArrayList<>(options);
         Collections.shuffle(optionList);
-
-        return optionList.toArray(
-                new String[0]);
+        return optionList.toArray(new String[0]);
     }
 
     private static String[] generateStandardFormOptions(StandardFormQuestionData data)
@@ -196,16 +159,8 @@ public class StandardFormQuestionGenerator
         // Safety fallback
         while (values.size() < 4)
         {
-            int placeValue =
-                    (int) Math.pow(
-                            10,
-                            RANDOM.nextInt(4));
-
-            int optionValue =
-                    RANDOM.nextBoolean()
-                            ? number + placeValue
-                            : number - placeValue;
-
+            int placeValue = (int) Math.pow(10, RANDOM.nextInt(4));
+            int optionValue = RANDOM.nextBoolean() ? number + placeValue : number - placeValue;
             addIfValid(values, optionValue, number);
         }
 
