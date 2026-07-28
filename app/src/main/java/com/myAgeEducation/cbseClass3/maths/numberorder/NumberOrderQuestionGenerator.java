@@ -12,25 +12,12 @@ public class NumberOrderQuestionGenerator
 {
     public static Question generateQuestion()
     {
-        NumberOrderData data =
-                NumberOrderDataGenerator.generate();
-
-        String questionText =
-                buildQuestionText(data);
-
-/*        String correctAnswer =
-                data.type == NumberOrderQuestionType.INCREASING
-                        ? "increasing order"
-                        : "decreasing order";*/
-
+        NumberOrderData data = NumberOrderDataGenerator.generate();
+        String questionText = buildQuestionText(data);
         String[] options = generateOptions();
         String correctAnswer = getCorrectAnswer(data.type, options);
         Question question = new Question();
         question.setQuestion(questionText);
-
-        /*question.setOption1(options[0]);
-        question.setOption2(options[1]);*/
-
         OptionUtils.setQuestionOptions(question, options);
         question.setAnswer(correctAnswer);
         return question;

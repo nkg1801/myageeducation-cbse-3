@@ -19,22 +19,11 @@ public class ComparisonSymbolQuestionGenerator
     public static Question generateQuestion()
     {
         ComparisonSymbolQuestionData data = ComparisonSymbolDataGenerator.generate();
-
         String[] options = generateOptions();
-
         Question question = new Question();
-
         question.setQuestion(buildQuestionText(data));
-
-        /*question.setOption1(options[0]);
-        question.setOption2(options[1]);
-        question.setOption3(options[2]);
-        question.setOption4(options[3]);*/
-
         OptionUtils.setQuestionOptions(question, options);
-
         question.setAnswer(data.correctAnswer);
-
         return question;
     }
 

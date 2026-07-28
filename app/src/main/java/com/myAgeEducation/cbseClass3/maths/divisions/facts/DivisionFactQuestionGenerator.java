@@ -23,18 +23,7 @@ public class DivisionFactQuestionGenerator {
         String[] options = generateOptions(data);
         Question question = new Question();
         question.setQuestion(data.question);
-
-        /*question.setOption1(options[0]);
-        question.setOption2(options[1]);
-        if(options.length > 2) {
-            question.setOption3(options[2]);
-        }
-        if(options.length > 3) {
-            question.setOption4(options[3]);
-        }*/
-
         OptionUtils.setQuestionOptions(question, options);
-
         question.setAnswer(String.valueOf(data.answer));
         return question;
     }

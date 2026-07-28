@@ -20,18 +20,8 @@ public class PictographQuestionGenerator
     public static Question generateQuestion()
     {
         PictographQuestionData data = generate();
-
         Question question = new Question();
         question.setQuestion(data.questionText);
-        /*question.setOption1(data.options[0]);
-        question.setOption2(data.options[1]);
-        if(data.options.length > 2) {
-            question.setOption3(data.options[2]);
-        }
-        if(data.options.length > 3) {
-            question.setOption4(data.options[3]);
-        }*/
-
         OptionUtils.setQuestionOptions(question, data.options);
         question.setAnswer(data.correctAnswer);
         question.setImage(createImageCode(data.pictographData));

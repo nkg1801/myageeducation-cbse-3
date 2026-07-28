@@ -17,41 +17,14 @@ public class NumberOrderingQuestionGenerator
 
     public static Question generateQuestion()
     {
-        NumberOrderingQuestionData data =
-                NumberOrderingDataGenerator.generate();
-
-        String questionText =
-                buildQuestionText(data);
-
-        int correctValue =
-                getCorrectAnswer(data);
-
-        String correctAnswer =
-                String.valueOf(correctValue);
-
-        String[] options =
-                generateOptions(data);
-
-        Question question =
-                new Question();
-
-        question.setQuestion(
-                questionText);
-
-        /*question.setOption1(
-                options[0]);
-
-        question.setOption2(
-                options[1]);
-
-        question.setOption3(
-                options[2]);
-
-        question.setOption4(
-                options[3]);*/
-
+        NumberOrderingQuestionData data = NumberOrderingDataGenerator.generate();
+        String questionText = buildQuestionText(data);
+        int correctValue = getCorrectAnswer(data);
+        String correctAnswer = String.valueOf(correctValue);
+        String[] options = generateOptions(data);
+        Question question = new Question();
+        question.setQuestion(questionText);
         OptionUtils.setQuestionOptions(question, options);
-
         question.setAnswer(correctAnswer);
         return question;
     }

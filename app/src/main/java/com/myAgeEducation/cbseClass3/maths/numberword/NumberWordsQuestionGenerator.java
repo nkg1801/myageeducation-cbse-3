@@ -25,47 +25,22 @@ public class NumberWordsQuestionGenerator
 
     public static Question generateQuestion()
     {
-        NumberWordsQuestionData data =
-                generate();
-
-        Question question =
-                new Question();
-
-        question.setQuestion(
-                data.questionText);
-
-        /*question.setOption1(
-                data.options[0]);
-
-        question.setOption2(
-                data.options[1]);
-
-        question.setOption3(
-                data.options[2]);
-
-        question.setOption4(
-                data.options[3]);*/
-
+        NumberWordsQuestionData data = generate();
+        Question question = new Question();
+        question.setQuestion(data.questionText);
         OptionUtils.setQuestionOptions(question, data.options);
-
-        question.setAnswer(
-                data.correctAnswer);
-
+        question.setAnswer(data.correctAnswer);
         return question;
     }
 
     private static NumberWordsQuestionData generate()
     {
         NumberWordsQuestionData data = generateQuestionData();
-
-        data.options =
-                generateOptions(data);
-
+        data.options = generateOptions(data);
         return data;
     }
 
-    private static String[] generateOptions(
-            NumberWordsQuestionData questionData)
+    private static String[] generateOptions(NumberWordsQuestionData questionData)
     {
         switch (questionData.type)
         {
@@ -76,23 +51,15 @@ public class NumberWordsQuestionGenerator
                 return generateWordOptions(questionData);
 
             default:
-                throw new IllegalArgumentException(
-                        "Unknown question type: "
-                                + questionData.type);
+                throw new IllegalArgumentException("Unknown question type: " + questionData.type);
         }
     }
 
-    private static String[] generateNumeralOptions(
-            NumberWordsQuestionData questionData)
+    private static String[] generateNumeralOptions(NumberWordsQuestionData questionData)
     {
-        int number =
-                questionData.number;
-
-        Set<Integer> options =
-                new LinkedHashSet<>();
-
+        int number = questionData.number;
+        Set<Integer> options = new LinkedHashSet<>();
         options.add(number);
-
         int hundreds = number / 100;
         int tens = (number / 10) % 10;
         int ones = number % 10;
@@ -114,78 +81,53 @@ public class NumberWordsQuestionGenerator
 
         while (options.size() < 4)
         {
-            int difference =
-                    RANDOM.nextInt(90) + 1;
-
-            int wrongNumber =
-                    RANDOM.nextBoolean()
-                            ? number + difference
-                            : number - difference;
-
-            addIfValid(
-                    options,
-                    wrongNumber,
-                    number);
+            int difference = RANDOM.nextInt(90) + 1;
+            int wrongNumber = RANDOM.nextBoolean() ? number + difference : number - difference;
+            addIfValid(options, wrongNumber, number);
         }
 
-        List<String> optionList =
-                new ArrayList<>();
+        List<String> optionList = new ArrayList<>();
 
         for (int option : options)
         {
-            optionList.add(
-                    String.valueOf(option));
+            optionList.add(String.valueOf(option));
         }
 
         Collections.shuffle(optionList);
-
-        return optionList.toArray(
-                new String[0]);
+        return optionList.toArray(new String[0]);
     }
 
-    private static String[] generateWordOptions(
-            NumberWordsQuestionData questionData)
+    private static String[] generateWordOptions(NumberWordsQuestionData questionData)
     {
-        int correctNumber =
-                questionData.number;
+        int correctNumber = questionData.number;
 
-        Set<String> options =
-                new LinkedHashSet<>();
+        Set<String> options = new LinkedHashSet<>();
 
         // Correct answer
-        options.add(
-                numberToWords(correctNumber));
+        options.add(numberToWords(correctNumber));
 
         while (options.size() < 4)
         {
-            int difference =
-                    RANDOM.nextInt(90) + 1;
+            int difference =RANDOM.nextInt(90) + 1;
 
-            int wrongNumber =
-                    RANDOM.nextBoolean()
-                            ? correctNumber + difference
-                            : correctNumber - difference;
+            int wrongNumber = RANDOM.nextBoolean() ? correctNumber + difference : correctNumber - difference;
 
             if (wrongNumber >= MIN_NUMBER
                     && wrongNumber <= MAX_NUMBER
                     && wrongNumber != correctNumber)
             {
-                options.add(
-                        numberToWords(wrongNumber));
+                options.add(numberToWords(wrongNumber));
             }
         }
 
-        List<String> optionList =
-                new ArrayList<>(options);
+        List<String> optionList = new ArrayList<>(options);
 
         Collections.shuffle(optionList);
 
-        return optionList.toArray(
-                new String[0]);
+        return optionList.toArray(new String[0]);
     }
 
-    private static void addIfValid(
-            Set<Integer> options,
+    private static void addIfValid(Set<Integer> options,
             int value,
             int correctAnswer)
     {

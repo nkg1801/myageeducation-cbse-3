@@ -18,7 +18,7 @@ public class PersonNameUtil
                     "Dev", "Deb", "Dheeraj", "Dinesh",
                     "Ganesh", "Gaurav", "Gautam", "Giridhar", "Girish", "Gopal", "Gyanesh",
                     "Hari", "Harish", "Hitesh", "Hrithik",
-                    "James", "Johny", "Jitendra", "Jitender", "Jitin",
+                    "James", "Johny", "Jitender", "Jitin",
                     "Ishana", "Iswar",
                     "Kabir", "Kapil", "Karan", "Kartik", "Kiran", "Kishan", "Kripa", "Krishna",
                     "Madhav", "Manish", "Manjunath", "Manoj", "Mohan", "Mohit",
@@ -27,7 +27,7 @@ public class PersonNameUtil
                     "Pavan", "Pradeep", "Prabhu", "Prasanth", "Praveen", "Pronit",
                     "Raghupathi", "Rahul", "Rajat", "Rajeev", "Rajnish", "Ram", "Raman", "Ramesh",   "Ranjeet", "Ravi", "Rohan", "Rupam",
                     "Sachin", "Sai", "Sandeep", "Sanjay", "Sanjeev", "Satya", "Shashi", "Srihari", "Suresh", "Sohan", "Sridhar", "Srikanth", "Sunil",  "Sudeep", "Sumit",
-                    "Vasu", "Vijay", "Vikram", "Vinay", "Virat", "Vivaan"
+                    "Vasu", "Vijay", "Vikram", "Vinay", "Vinod", "Virat", "Vivaan"
             };
 
     private static final String[] FEMALE_NAMES =

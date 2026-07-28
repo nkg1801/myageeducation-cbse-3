@@ -19,36 +19,12 @@ public class MoneyQuestionGenerator
 
     public static Question generateQuestion()
     {
-        // Generate question data
-        MoneyQuestionData questionData =
-                generateQuestionData();
-
-        // Generate four options
-        String[] options = generateOptions(questionData);
-
-        // Store options if needed elsewhere
-        questionData.options = options;
-
-        // Create Question
+        MoneyQuestionData questionData = generateQuestionData();
+        questionData.options = generateOptions(questionData);
         Question question = new Question();
-
         question.setQuestion(questionData.questionText);
-
-        /*question.setOption1(options[0]);
-
-        question.setOption2(options[1]);
-
-        if(options.length > 2) {
-            question.setOption3(options[2]);
-        }
-        if(options.length > 3) {
-            question.setOption4(options[3]);
-        }*/
-
         OptionUtils.setQuestionOptions(question, questionData.options);
-
         question.setAnswer(questionData.correctAnswer);
-
         return question;
     }
 
@@ -56,7 +32,6 @@ public class MoneyQuestionGenerator
     {
         // Prevent object creation
     }
-
 
     private static MoneyQuestionData generateQuestionData()
     {

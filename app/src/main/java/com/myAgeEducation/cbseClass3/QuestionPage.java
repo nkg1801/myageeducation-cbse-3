@@ -2003,8 +2003,8 @@ public class QuestionPage extends Activity
           RadioButton b1 = findViewById(R.id.radio_option1);
           if(b1.isChecked())
           {
-radioSelectedButton = findViewById(R.id.radio_option1);
-WhenAnswerSelected();
+			radioSelectedButton = findViewById(R.id.radio_option1);
+			WhenAnswerSelected();
           }
       });
 	  
@@ -2025,7 +2025,7 @@ WhenAnswerSelected();
           if(b3.isChecked())
           {
               radioSelectedButton = findViewById(R.id.radio_option3);
-WhenAnswerSelected();
+			  WhenAnswerSelected();
           }
       });
 	  
@@ -2048,8 +2048,8 @@ WhenAnswerSelected();
   {
 	  HideButtonNext();
 
-	  //try
-	  //{
+	  try
+	  {
           if (_currentQuestionNumber <= questionCount)
 		  {
               if (_isRandomQuestions)
@@ -2069,20 +2069,10 @@ WhenAnswerSelected();
 				  _questionIndex = _currentQuestionNumber;
               }
 
-			  /*if(Util.Android_id.equalsIgnoreCase("6d692d322d2df2fb") || Util.Android_id.equalsIgnoreCase("e64b49e28d3e849c")) {
-				  displayQuestionSetAndQuestionNumber();
-			  }*/
-
 			  _question = QuestionList.get(_questionIndex);
               _currentQuestionNumber++;
 			  setControlTexts(_question);
-			  /*try {
 
-			  }
-			  catch(Exception e)
-			  {
-				  displayAlertBox("ERROR-192: " + e.getMessage());
-			  }*/
               EnableAnswers(true);
 
               RadioButton b = findViewById(R.id.radio_option1);
@@ -2098,11 +2088,11 @@ WhenAnswerSelected();
               b.setChecked(false);
               buttonNext.setEnabled(false);
 		  }
-      //}
-      /*catch (Exception e)
+      }
+      catch (Exception e)
       {
           displayAlertBox("ERROR-5320: " + e.getMessage());
-      }*/
+      }
   }
 
 	private void submitTest()
