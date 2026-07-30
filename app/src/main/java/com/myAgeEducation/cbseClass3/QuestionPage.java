@@ -1,10 +1,5 @@
 package com.myAgeEducation.cbseClass3;
 
-import static com.myAgeEducation.cbseClass3.maths.datetimecalendar.QuestionTemplate.DAYS_IN_MONTH_TEMPLATE;
-import static com.myAgeEducation.cbseClass3.maths.datetimecalendar.QuestionTemplate.MONTH_TYPE_TEMPLATES;
-import static com.myAgeEducation.cbseClass3.maths.datetimecalendar.QuestionTemplate.TEMPLATES;
-import static com.myAgeEducation.cbseClass3.maths.datetimecalendar.QuestionTemplate.YEAR_TEMPLATE;
-
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -48,8 +43,10 @@ import com.myAgeEducation.cbseClass3.maths.charts.BarChartImageGenerator;
 import com.myAgeEducation.cbseClass3.maths.charts.BarChartQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.charts.tabularquestions.TableImageGenerator;
 import com.myAgeEducation.cbseClass3.maths.charts.tabularquestions.TableQuestionGenerator;
-import com.myAgeEducation.cbseClass3.maths.datetimecalendar.CalendarGenerator;
-import com.myAgeEducation.cbseClass3.maths.datetimecalendar.ClockGenerator;
+import com.myAgeEducation.cbseClass3.maths.datetimecalendar.CalendarImageGenerator;
+import com.myAgeEducation.cbseClass3.maths.datetimecalendar.CalendarQuestionGenerator;
+import com.myAgeEducation.cbseClass3.maths.datetimecalendar.ClockImageGenerator;
+import com.myAgeEducation.cbseClass3.maths.datetimecalendar.ClockQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.datetimecalendar.ClockTime;
 import com.myAgeEducation.cbseClass3.maths.datetimecalendar.QuestionTemplate;
 import com.myAgeEducation.cbseClass3.maths.datetimecalendar.TimeGenerator;
@@ -145,7 +142,7 @@ public class QuestionPage extends Activity
   	public int minutes = 0;
   	public int hours = 0;
   	private String isRevision;
-  	private ArrayList<Integer> _usedNumbers = new ArrayList<Integer>();
+  	private final ArrayList<Integer> _usedNumbers = new ArrayList<Integer>();
 	public ArrayList _questionNumbers = new ArrayList();
   	private SharedPreferences sharedPrefs;
   	private String reward = "";
@@ -156,8 +153,7 @@ public class QuestionPage extends Activity
 	private boolean _isRecoverMode;
 	private String isExit;
 	private Bundle _bundle;
-	private String _questionSet;
-	private int _questionIndex;
+    private int _questionIndex;
 	private String _linkText;
 	private TextView textViewCounter;
 	private int counter;
@@ -303,7 +299,7 @@ public class QuestionPage extends Activity
     
     	if(questionCount == 1)
     	{
-            buttonNext.setText("Submit");
+            buttonNext.setText(R.string.submit);
     	}
 
 		addTimer();
@@ -419,11 +415,14 @@ public class QuestionPage extends Activity
 		if(_isRecoverMode)
 		{
 			int lastScore = _bundle.getInt("last_score");
-			tvScore.setText("Score: " + String.valueOf(lastScore) + "/" + String.valueOf(questionCount));
+			//tvScore.setText("Score: " + String.valueOf(lastScore) + "/" + String.valueOf(questionCount));
+			tvScore.setText(getString(R.string.score_format, lastScore, questionCount));
 		}
 		else
 		{
-			tvScore.setText("Score: 0/" + questionCount);
+			//tvScore.setText("Score: 0/" + questionCount);
+			tvScore.setText(getString(R.string.score_format, 0, questionCount));
+
 		}
 	}
 
@@ -437,14 +436,8 @@ public class QuestionPage extends Activity
 		reward = bundle.getString("reward");
 		rewardPoints = bundle.getString("points");
 		_isRecoverMode = bundle.getBoolean("recover_mode");
-		_questionSet = bundle.getString("question_set");
+        //String _questionSet = bundle.getString("question_set");
 	}
-
-    private void HideTimerText()
-    {
-        TextView textViewTimer = findViewById(R.id.textViewTimer);
-        textViewTimer.setVisibility(View.GONE);
-    }
 
 	private void addBannerAd()
 	{
@@ -547,41 +540,37 @@ public class QuestionPage extends Activity
 	  timer.schedule(new TimerTask() {
 		  @Override
 		  public void run() {
-			  runOnUiThread(new Runnable() {
+			  runOnUiThread(() -> {
+                  DisplayTime(seconds);
 
-				  @Override
-				  public void run() {
-					  DisplayTime(seconds);
+                  if(!Util.isFullPageAdDisplayed) {
+                      seconds += 1;
+                  }
 
-					  if(!Util.isFullPageAdDisplayed) {
-						  seconds += 1;
-					  }
+                  if(Util.IsContestTest)
+                  {
+                      if(Util.TestTimeOut * 60 - seconds <= 60)
+                      {
+                          if(counter > 0) {
+                              counter = counter - 1;
+                          }
+                          textViewCounter.setVisibility(View.VISIBLE);
+                          textViewCounter.setText(String.valueOf(counter));
+                      }
+                      //time is up, display timeout message and auto submit
+                      if(seconds >= Util.TestTimeOut * 60) {
+                          //time out has happened for the test
+                          timer.cancel();
+                          EnableAnswers(false);
+                          textViewCounter.setVisibility(View.GONE);
 
-					  if(Util.IsContestTest)
-					  {
-						  if(Util.TestTimeOut * 60 - seconds <= 60)
-						  {
-							  if(counter > 0) {
-								  counter = counter - 1;
-							  }
-							  textViewCounter.setVisibility(View.VISIBLE);
-							  textViewCounter.setText(String.valueOf(counter));
-						  }
-						  //time is up, display timeout message and auto submit
-						  if(seconds >= Util.TestTimeOut * 60) {
-						      //time out has happened for the test
-							  timer.cancel();
-							  EnableAnswers(false);
-							  textViewCounter.setVisibility(View.GONE);
-
-							  showTimeOutMessage();
-							  findViewById(R.id.imageView1).setVisibility(View.INVISIBLE);
-							  ShowSubmitButton();
-							  submitTest(); //auto submit test
-						  }
-					  }
-				  }
-			  });
+                          showTimeOutMessage();
+                          findViewById(R.id.imageView1).setVisibility(View.INVISIBLE);
+                          ShowSubmitButton();
+                          submitTest(); //auto submit test
+                      }
+                  }
+              });
 		  }
 	  }, 0, 1000);
   }
@@ -639,15 +628,12 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = DivisionPictureImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 			setImageViewWidth(img,bitmap.getWidth());
         }
 
 		else if(imageData.contains("SHP_"))
 		{
 			Bitmap bitmap = ShapePictureImageGenerator.generate(imageData);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
-			//setSquareImageView(img, bitmap.getWidth());
 			setImageViewWidth(img, bitmap.getWidth());
 			img.setImageBitmap(bitmap);
 
@@ -669,7 +655,6 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = BarChartImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 		else if(imageData.contains("TABLE_"))
@@ -677,7 +662,6 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = TableImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 		else if(imageData.contains("PICTOGRAPH_"))
@@ -685,7 +669,6 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = PictographImageGenerator.generate(this, imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 
@@ -694,7 +677,6 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = ShapeImageGenerator.generate(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 
@@ -712,7 +694,6 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = FractionGenerator.generateFraction(600,600, fraction);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, 600, 600, 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 		else if(imageData.contains("NUMERICFRACTION_"))
@@ -721,7 +702,6 @@ public class QuestionPage extends Activity
 			img.setImageDrawable(null);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, 600, 600, 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 
@@ -732,9 +712,8 @@ public class QuestionPage extends Activity
 			int hours = Integer.parseInt(parts[1].split("_")[0]);
 			int minute = Integer.parseInt(parts[1].split("_")[1]);
 			img.setImageDrawable(null);
-			img.setImageBitmap(ClockGenerator.generateClock(hours, minute, IMAGE_WIDTH, Util.BackgroundTheme.RANDOM));
+			img.setImageBitmap(ClockImageGenerator.generateClock(hours, minute, IMAGE_WIDTH, Util.BackgroundTheme.RANDOM));
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, IMAGE_WIDTH, IMAGE_WIDTH, 0);
 			setImageViewWidth(img,IMAGE_WIDTH);
 		}
 
@@ -745,10 +724,9 @@ public class QuestionPage extends Activity
 			int year = Integer.parseInt(parts[1].split("_")[1]);
 			img.setImageDrawable(null);
 
-			Bitmap bitmap = CalendarGenerator.generateCalendar(year,month - 1, 900);
+			Bitmap bitmap = CalendarImageGenerator.generateCalendar(year,month - 1, 900);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-			//setImageViewWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 			setImageViewWidth(img,bitmap.getWidth());
 		}
 
@@ -777,8 +755,6 @@ public class QuestionPage extends Activity
 			{
 				try {
 					int width = Integer.parseInt(imageParameters[1]);
-					int height = Integer.parseInt(imageParameters[2]);
-					//setImageViewWidthHeight(img, width, height,0);
 					setImageViewWidth(img,width);
 				}
 				catch(NumberFormatException ignored)
@@ -805,14 +781,11 @@ public class QuestionPage extends Activity
 				size = getDrawableSize(this, resourceName);
 				img.setImageResource(resourceIdentifier);
    		        img.setVisibility(View.VISIBLE);
-				/*int factor = 800/size.getWidth();
-				setImageWidthHeight(img, size.getWidth() * factor, size.getHeight() * factor, 20);*/
 
 				float factor = (float) IMAGE_WIDTH / size.getWidth();
 				int width = (int) (size.getWidth() * factor);
 				int height = (int)(size.getHeight() * factor);
 				setImageViewWidthHeight(img, width/2, height/2, 20);
-				//setImageViewWidth(img, width);
 			}
 		}
 		else {
@@ -820,14 +793,7 @@ public class QuestionPage extends Activity
 			Bitmap bitmap = loadBitmapFromBase64Encoding(imageData);
 			img.setImageBitmap(bitmap);
 			img.setVisibility(View.VISIBLE);
-
-            float factor = (float) 800 / bitmap.getWidth();
-			int width = (int) (bitmap.getWidth() * factor);
-			int height = (int)(bitmap.getHeight() * factor);
-			//setImageViewWidthHeight(img, width, height, 0);
 			setImageViewWidth(img,bitmap.getWidth());
-
-			//setImageWidthHeight(img, bitmap.getWidth(), bitmap.getHeight(), 0);
 		}
 	}
 
@@ -838,16 +804,6 @@ public class QuestionPage extends Activity
 		params.height = height;
 		img.setLayoutParams(params);
 		img.setTop(top);
-	}
-
-	private void setSquareImageView(ImageView img, int bitmapSize)
-	{
-		int availableWidth = getResources().getDisplayMetrics().widthPixels;
-		int size = Math.min(bitmapSize, availableWidth);
-		ViewGroup.LayoutParams params = img.getLayoutParams();
-		params.width = size;
-		params.height = size;
-		img.setLayoutParams(params);
 	}
 
 	private void setImageViewWidth(ImageView img, int bitmapWidth)
@@ -871,449 +827,6 @@ public class QuestionPage extends Activity
 	}
 
 	private static final Random RANDOM = new Random();
-	private static final int MIN_YEAR = 2020;
-	private static final int MAX_YEAR = 2030;
-
-	private Question generateCalendarBasedQuestions()
-	{
-		int year = MIN_YEAR + RANDOM.nextInt(MAX_YEAR - MIN_YEAR + 1);
-		Month month = Month.of(RANDOM.nextInt(12) + 1);
-		Question question = new Question();
-		QuestionTemplate.CalendarQuestionType type =
-				QuestionTemplate.CalendarQuestionType.values()[RANDOM.nextInt(QuestionTemplate.CalendarQuestionType.values().length)];
-
-		switch (type) {
-			case WEEKDAY_COUNT:
-				return generateWeekdayCountQuestion(year, month);
-
-			case MONTH_NAME:
-				return generateMonthQuestion(year, month);
-
-			case YEAR:
-				return generateYearQuestion(year, month);
-
-			case DAYS_IN_MONTH:
-				return generateDaysInMonthQuestion(year, month);
-
-			case FIRST_DAY:
-				return generateFirstDayOfMonthQuestion(year, month);
-
-			case LAST_DAY:
-				return generateLastDayOfMonthQuestion(year, month);
-
-			case DAY_OF_DATE:
-				return generateRelativeDayQuestion(year, month, RelativeDayType.CURRENT);
-
-			case NEXT_DAY:
-				return generateRelativeDayQuestion(year, month, RelativeDayType.NEXT);
-
-			case PREVIOUS_DAY:
-				return generateRelativeDayQuestion(year, month, RelativeDayType.PREVIOUS);
-		}
-		return question;
-	}
-
-	private Question generateWeekdayCountQuestion(int year, Month month)
-	{
-		DayOfWeek weekday = DayOfWeek.of(RANDOM.nextInt(7) + 1);
-		YearMonth ym = YearMonth.of(year, month);
-		int count = getWeekdayCount(ym, weekday);
-		List<String> options = new ArrayList<>();
-		options.add(String.valueOf(count));
-
-		if (count == 4) {
-			options.add("5");
-		}
-		else {
-			options.add("4");
-		}
-
-		options.add("3");
-		options.add("6");
-
-		Collections.shuffle(options, RANDOM);
-
-		Question questionObj = new Question();
-
-		QuestionTemplate template = TEMPLATES.get(RANDOM.nextInt(TEMPLATES.size()));
-		questionObj.setQuestion(template.format(weekday, month, year));
-
-		questionObj.setAnswer(String.valueOf(count));
-		questionObj.setOption1(options.get(0));
-		questionObj.setOption2(options.get(1));
-		questionObj.setOption3(options.get(2));
-		questionObj.setOption4(options.get(3));
-		questionObj.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-		return questionObj;
-	}
-
-	private Question generateMonthQuestion(int year, Month month) {
-
-		List<String> options = new ArrayList<>();
-
-		options.add(month.getDisplayName(TextStyle.FULL, Locale.ENGLISH));
-
-		while (options.size() < 4) {
-			Month m = Month.of(RANDOM.nextInt(12) + 1);
-			String name = m.getDisplayName(TextStyle.FULL, Locale.ENGLISH);
-
-			if (!options.contains(name))
-				options.add(name);
-		}
-
-		Collections.shuffle(options, RANDOM);
-		Question q = new Question();
-
-		QuestionTemplate template = MONTH_TYPE_TEMPLATES.get(RANDOM.nextInt(MONTH_TYPE_TEMPLATES.size()));
-		DayOfWeek weekday = DayOfWeek.of(RANDOM.nextInt(7) + 1);
-		q.setQuestion(template.format(weekday, month, year));
-
-		q.setAnswer(month.getDisplayName(TextStyle.FULL, Locale.ENGLISH));
-
-		q.setOption1(options.get(0));
-		q.setOption2(options.get(1));
-		q.setOption3(options.get(2));
-		q.setOption4(options.get(3));
-
-		q.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-
-		return q;
-	}
-
-	private Question generateYearQuestion(int year, Month month) {
-
-		List<String> options = new ArrayList<>();
-
-		options.add(String.valueOf(year));
-
-		while (options.size() < 4) {
-			int y = 2020 + RANDOM.nextInt(11);
-			String value = String.valueOf(y);
-			if (!options.contains(value))
-				options.add(value);
-		}
-
-		Collections.shuffle(options, RANDOM);
-		String selectedQuestion;
-		int variant = RANDOM.nextInt(YEAR_TEMPLATE.length);
-		selectedQuestion = YEAR_TEMPLATE[variant];
-		Question q = new Question();
-
-		q.setQuestion("Which year's calendar is shown below?");
-		q.setQuestion(selectedQuestion);
-
-		q.setAnswer(String.valueOf(year));
-
-		q.setOption1(options.get(0));
-		q.setOption2(options.get(1));
-		q.setOption3(options.get(2));
-		q.setOption4(options.get(3));
-
-		q.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-		return q;
-	}
-
-	private Question generateDaysInMonthQuestion(int year, Month month) {
-		YearMonth yearMonth = YearMonth.of(year, month);
-
-		int days = yearMonth.lengthOfMonth();
-
-		String question = "How many days are there in "
-				+ month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
-				+ " "
-				+ year
-				+ "?";
-
-		String selectedQuestion;
-
-		int variant = RANDOM.nextInt(DAYS_IN_MONTH_TEMPLATE.length);
-
-		if (variant == 0) {
-			selectedQuestion = String.format(
-					DAYS_IN_MONTH_TEMPLATE[variant],
-					month.getDisplayName(TextStyle.FULL, Locale.ENGLISH),
-					year);
-		} else {
-			selectedQuestion = DAYS_IN_MONTH_TEMPLATE[variant];
-		}
-
-		List<String> options = new ArrayList<>();
-		options.add(String.valueOf(days));
-
-		// Generate plausible distractors
-		if (days == 28) {
-			options.add("29");
-			options.add("30");
-			options.add("31");
-		}
-		else if (days == 29) {
-			options.add("28");
-			options.add("30");
-			options.add("31");
-		}
-		else if (days == 30) {
-			options.add("28");
-			options.add("29");
-			options.add("31");
-		}
-		else { //31
-			options.add("28");
-			options.add("29");
-			options.add("30");
-		}
-
-		Collections.shuffle(options, RANDOM);
-
-		Question q = new Question();
-
-		q.setQuestion(selectedQuestion);
-
-		q.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-
-		q.setAnswer(String.valueOf(days));
-
-		q.setOption1(options.get(0));
-		q.setOption2(options.get(1));
-		q.setOption3(options.get(2));
-		q.setOption4(options.get(3));
-
-		return q;
-	}
-
-	private Question generateFirstDayOfMonthQuestion(int year, Month month)
-	{
-		YearMonth ym = YearMonth.of(year, month);
-		DayOfWeek answer = ym.atDay(1).getDayOfWeek();
-
-		String[] FIRST_DAY_QUESTIONS = {
-				"Which day does %s %d start on?",
-				"Which day is the first day of the given month?",
-				"Look at the calendar below. Which day comes first in the month?",
-				"The first day of %s %d is:",
-				"Observe the calendar. Which weekday is the 1st of the month?"
-		};
-
-
-		String questionText;
-
-		int variant = RANDOM.nextInt(FIRST_DAY_QUESTIONS.length);
-
-		switch (variant) {
-
-			case 0:
-			case 3:
-				questionText = String.format(
-						FIRST_DAY_QUESTIONS[variant],
-						month.getDisplayName(TextStyle.FULL, Locale.ENGLISH),
-						year);
-				break;
-
-			default:
-				questionText = FIRST_DAY_QUESTIONS[variant];
-		}
-
-		Question question = new Question();
-		question.setQuestion(questionText);
-
-		List<String> options = generateDayOptions(answer);
-		question.setOption1(options.get(0));
-		question.setOption2(options.get(1));
-		question.setOption3(options.get(2));
-		question.setOption4(options.get(3));
-		question.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-
-		String answerText = answer.getDisplayName(TextStyle.FULL, Locale.ENGLISH);
-		question.setAnswer(answerText);
-		return question;
-	}
-
-	private Question generateLastDayOfMonthQuestion(int year, Month month)
-	{
-		YearMonth ym = YearMonth.of(year, month);
-		DayOfWeek answer = ym.atEndOfMonth().getDayOfWeek();
-
-		String[] questionVariants = {
-				"Which day does %s %d end on?",
-				"Which day is the last day of the given month?",
-				"Look at the calendar below. Which day comes last in the month?",
-				"The last day of %s %d is:",
-				"Observe the calendar. Which weekday is the last day of the month?"
-		};
-
-		int variant = RANDOM.nextInt(questionVariants.length);
-
-		String questionText;
-
-		switch (variant)
-		{
-			case 0:
-			case 3:
-				questionText = String.format(
-						questionVariants[variant],
-						month.getDisplayName(TextStyle.FULL, Locale.ENGLISH),
-						year);
-				break;
-
-			default:
-				questionText = questionVariants[variant];
-		}
-
-		List<String> options = generateDayOptions(answer);
-		String answerText = answer.getDisplayName(TextStyle.FULL, Locale.ENGLISH);
-
-		Question question = new Question();
-		question.setQuestion(questionText);
-		question.setOption1(options.get(0));
-		question.setOption2(options.get(1));
-		question.setOption3(options.get(2));
-		question.setOption4(options.get(3));
-		question.setAnswer(answerText);
-		question.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-		return question;
-	}
-
-	public enum RelativeDayType {
-		CURRENT,
-		NEXT,
-		PREVIOUS
-	}
-
-	private Question generateRelativeDayQuestion(int year, Month month,	RelativeDayType type)
-	{
-		YearMonth ym = YearMonth.of(year, month);
-
-		// Pick a random valid date
-		int date = RANDOM.nextInt(ym.lengthOfMonth()) + 1;
-
-		LocalDate localDate = ym.atDay(date);
-
-		DayOfWeek answer;
-
-		String[] questionVariants;
-
-		switch (type)
-		{
-			case NEXT:
-				answer = localDate.getDayOfWeek().plus(1);
-				questionVariants = new String[] {
-						"Which day comes after %d %s %d?",
-						"The next day after %d %s %d is:",
-						"What day comes after %d %s %d?",
-						"Look at the calendar below. Which day comes after %d?",
-						"Observe the calendar. What day comes after the %dth?"
-				};
-				break;
-
-			case PREVIOUS:
-				answer = localDate.getDayOfWeek().minus(1);
-				questionVariants = new String[] {
-						"Which day comes before %d %s %d?",
-						"The previous day before %d %s %d is:",
-						"What day comes before %d %s %d?",
-						"Look at the calendar below. Which day comes before %d?",
-						"Observe the calendar. What day comes before the %dth?"
-				};
-				break;
-
-			default:
-				answer = localDate.getDayOfWeek();
-				questionVariants = new String[] {
-						"On which day does %d %s %d fall?",
-						"What day is %d %s %d?",
-						"Which day of the week is %d %s %d?",
-						"Look at the calendar below. Which day is %d?",
-						"Observe the calendar. %d falls on which day?"
-				};
-		}
-
-		int variant = RANDOM.nextInt(questionVariants.length);
-		String questionText;
-
-		switch (variant)
-		{
-			case 0:
-			case 1:
-			case 2:
-				questionText = String.format(
-						questionVariants[variant],
-						date,
-						month.getDisplayName(TextStyle.FULL, Locale.ENGLISH),
-						year);
-				break;
-
-			default:
-				questionText = String.format(
-						questionVariants[variant],
-						date);
-		}
-
-		List<String> options = generateDayOptions(answer);
-
-		String answerText =
-				answer.getDisplayName(
-						TextStyle.FULL,
-						Locale.ENGLISH);
-
-		Question question = new Question();
-		question.setQuestion(questionText);
-		question.setOption1(options.get(0));
-		question.setOption2(options.get(1));
-		question.setOption3(options.get(2));
-		question.setOption4(options.get(3));
-		question.setAnswer(answerText);
-		question.setImage("use_calendar_generator_code;" + month.getValue() + "_" + year);
-		return question;
-	}
-
-	private int getWeekdayCount(YearMonth yearMonth,DayOfWeek weekday) {
-
-		int count = 0;
-
-		for (int d = 1; d <= yearMonth.lengthOfMonth(); d++) {
-
-			if (yearMonth.atDay(d).getDayOfWeek() == weekday) {
-				count++;
-			}
-		}
-
-		return count;
-	}
-
-	private List<String> generateDayOptions(DayOfWeek answer) {
-
-		List<String> days = Arrays.asList(
-				"Monday",
-				"Tuesday",
-				"Wednesday",
-				"Thursday",
-				"Friday",
-				"Saturday",
-				"Sunday");
-
-		Collections.shuffle(days, RANDOM);
-
-		List<String> options =
-				new ArrayList<>();
-
-		options.add(answer.getDisplayName(
-				TextStyle.FULL,
-				Locale.ENGLISH));
-
-		for (String day : days) {
-
-			if (!day.equals(options.get(0))) {
-
-				options.add(day);
-
-				if (options.size() == 4)
-					break;
-			}
-		}
-
-		Collections.shuffle(options, RANDOM);
-
-		return options;
-	}
 
 	private void setSupportiveText(String supportiveText)
 	{
@@ -1678,7 +1191,7 @@ public class QuestionPage extends Activity
 
 	  else if(question.getQuestion().contains("clock_type"))
 	  {
-		  question = replaceTimeQuestionWithGeneratedQuestion(question);
+		  question = ClockQuestionGenerator.generateQuestion();
 	  }
 
 	  else if(question.getQuestion().contains("missing_place_value_type"))
@@ -1773,14 +1286,16 @@ public class QuestionPage extends Activity
 
 	  else if(question.getQuestion().contains("calendar_type"))
 	  {
-		  question = generateCalendarBasedQuestions();
+		  question = CalendarQuestionGenerator.generateQuestion();
 	  }
 
 	  else if(question.getImage() != null) {
 		  if (question.getImage().contains("use_clock_generator_code")) {
-			  question = replaceTimeQuestionWithGeneratedQuestion(question);
+			  question = ClockQuestionGenerator.generateQuestion();
 		  }
 	  }
+
+	  _question = question;
 
 	  String questionImage = question.getImage();
 	  String supportiveText = question.getSupportiveText();
@@ -1814,83 +1329,6 @@ public class QuestionPage extends Activity
 	    
 	    answer = question.getAnswer();
   }
-
-      TimeGenerator timeGenerator = new TimeGenerator();
-	  private Question replaceTimeQuestionWithGeneratedQuestion(Question question)
-	  {
-		  Question temp = new Question();
-		  temp.setQuestion("What is the time on the clock?");
-		  ClockTime clockTime = timeGenerator.nextTime();
-		  temp.setImage("use_clock_generator_code;" + clockTime.hour + "_" + clockTime.minute);
-
-		  String answer = clockTime.toString();
-
-		  List<String> options = generateOptions(clockTime);
-		  temp.setOption1(options.get(0));
-		  temp.setOption2(options.get(1));
-		  temp.setOption3(options.get(2));
-		  temp.setOption4(options.get(3));
-		  temp.setAnswer(answer);
-		  temp.setSupportiveText(question.getSupportiveText());
-		  return temp;
-	  }
-
-	private List<String> generateOptions(ClockTime correctTime) {
-
-		Set<String> options = new HashSet<>();
-		String correct = formatTime(correctTime);
-		options.add(correct);
-		Random random = new Random();
-
-		while (options.size() < 4) {
-			int type = random.nextInt(4);
-			int hour = correctTime.getHour();
-			int minute = correctTime.getMinute();
-
-			switch (type) {
-
-				// Wrong hour
-				case 0:
-					hour = (hour % 12) + 1;
-					break;
-
-				// Previous hour
-				case 1:
-					hour = hour == 1 ? 12 : hour - 1;
-					break;
-
-				// +5 minutes
-				case 2:
-					minute += 5;
-					if (minute >= 60) {
-						minute = 0;
-						hour = (hour % 12) + 1;
-					}
-					break;
-
-				// -5 minutes
-				case 3:
-					minute -= 5;
-					if (minute < 0) {
-						minute = 55;
-						hour = hour == 1 ? 12 : hour - 1;
-					}
-					break;
-			}
-
-			options.add(formatTime(new ClockTime(hour, minute)));
-		}
-
-		List<String> list = new ArrayList<>(options);
-
-		Collections.shuffle(list);
-
-		return list;
-	}
-
-	private String formatTime(ClockTime time) {
-		return String.format("%d:%02d", time.getHour(), time.getMinute());
-	}
 
 	private void displayAdImage()
 	{
@@ -1937,7 +1375,7 @@ public class QuestionPage extends Activity
 	  }
 
       TextView tv = findViewById(R.id.textViewScore);
-	  tv.setText("Score: " + correctAnswerCount + "/" + questionCount);
+	  tv.setText(getString(R.string.score_format, correctAnswerCount, questionCount));
   }
   
   public void EnableAnswers(boolean val)
@@ -1962,7 +1400,7 @@ public class QuestionPage extends Activity
     {
 		tableLayout1.setVisibility(View.VISIBLE);
 		Button buttonSubmit = findViewById(R.id.buttonNext);
-		buttonSubmit.setText("Submit");
+		buttonSubmit.setText(R.string.submit);
 
 		Button exitButton = findViewById(R.id.buttonExitTest);
 		exitButton.setEnabled(false);
@@ -1997,7 +1435,7 @@ public class QuestionPage extends Activity
       }
   }
 
-  public void addRadioButtonListener(){
+  /*public void addRadioButtonListener(){
 	  RadioButton b = findViewById(R.id.radio_option1);
 	  b.setOnClickListener(v -> {
           RadioButton b1 = findViewById(R.id.radio_option1);
@@ -2037,7 +1475,23 @@ public class QuestionPage extends Activity
               WhenAnswerSelected();
           }
       });
-  }
+  }*/
+
+	public void addRadioButtonListener() {
+		View.OnClickListener listener = v -> {
+			RadioButton button = (RadioButton) v;
+
+			if (button.isChecked()) {
+				radioSelectedButton = button;
+				WhenAnswerSelected();
+			}
+		};
+
+		findViewById(R.id.radio_option1).setOnClickListener(listener);
+		findViewById(R.id.radio_option2).setOnClickListener(listener);
+		findViewById(R.id.radio_option3).setOnClickListener(listener);
+		findViewById(R.id.radio_option4).setOnClickListener(listener);
+	}
 
     private void HideButtonNext()
 	{
@@ -2119,15 +1573,6 @@ public class QuestionPage extends Activity
 		childRef.setValue(nodeValue);
 	}
 
-	private void writeLastAttemptScoreToCloud()
-	{
-		/*FirebaseAuth mAuth = FirebaseAuth.getInstance();
-		FirebaseUser user = mAuth.getCurrentUser();
-		String userUuid = user.getUid();*/
-		String nodePath = Util.ContestClassRoot + "/Jan-2018/" + Util.UserUid + "/" + Util.Subject;
-		writeSingleIntegerValueToCloud(nodePath,"lastAttemptScore", correctAnswerCount);
-	}
-
 	private void intermediateSave()
 	{
 		Firebase.goOnline();
@@ -2135,10 +1580,8 @@ public class QuestionPage extends Activity
 		if(_serverTimeRetrieved)
 		{
 			String nodePath = Util.ContestClassRoot + "/" + _monthYear + "/contest_details_users/" + Util.UserUid + "/" + Util.Subject;
-			//String nodePath = Util.ContestUserRoot + "/" + monthYear.format(resultdate) + "/" + Util.UserUid + "/" + Util.Subject;
 			writeSingleIntegerValueToCloud(nodePath, "lastAttemptScore", correctAnswerCount);
 			writeSingleStringValueToCloud(nodePath, "lastAttemptTime", _lastAttemptTime);
-			//int attemptNumber = Util.testAttemptDetails.getAttempts() + 1;
 			int attemptNumber = ((PojoTestAttemptDetails) Util.SubjectTestAttemptDetailsMaps.get(Util.Subject)).getAttempts() + 1;
 			writeSingleIntegerValueToCloud(nodePath, "attempts", attemptNumber);
 			String attemptCountScore = "attempt" + String.valueOf(attemptNumber) + "Score";
@@ -2158,19 +1601,17 @@ public class QuestionPage extends Activity
 
 					SimpleDateFormat sdf = new SimpleDateFormat("dd-MMM-yyyy HH:mm");
 					SimpleDateFormat monthYear = new SimpleDateFormat("MMM-yyyy");
-					long temp = (new Double(Util.ServerTime)).longValue();
+					long temp = (Util.ServerTime).longValue();
 					Date resultdate = new Date(temp);
 					Log.d("Server_Time", sdf.format(resultdate));
 					_lastAttemptTime = sdf.format(resultdate);
 					_monthYear = monthYear.format(resultdate);
 					String nodePath = Util.ContestClassRoot + "/" + _monthYear + "/contest_details_users/" + Util.UserUid + "/" + Util.Subject;
-					//String nodePath = Util.ContestUserRoot + "/" + monthYear.format(resultdate) + "/" + Util.UserUid + "/" + Util.Subject;
 					writeSingleIntegerValueToCloud(nodePath, "lastAttemptScore", correctAnswerCount);
 					writeSingleStringValueToCloud(nodePath, "lastAttemptTime", _lastAttemptTime);
-					//int attemptNumber = Util.testAttemptDetails.getAttempts() + 1;
 					int attemptNumber = ((PojoTestAttemptDetails) Util.SubjectTestAttemptDetailsMaps.get(Util.Subject)).getAttempts() + 1;
 					writeSingleIntegerValueToCloud(nodePath, "attempts", attemptNumber);
-					String attemptCountScore = "attempt" + String.valueOf(attemptNumber) + "Score";
+					String attemptCountScore = "attempt" + attemptNumber + "Score";
 					writeSingleIntegerValueToCloud(nodePath, attemptCountScore, correctAnswerCount);
 
 					PojoTestAttemptDetails pojoTestAttemptDetails = (PojoTestAttemptDetails) Util.SubjectTestAttemptDetailsMaps.get(Util.Subject);
@@ -2183,7 +1624,6 @@ public class QuestionPage extends Activity
 				@Override
 				public void onCancelled(@NonNull DatabaseError error) {
 					Firebase.goOffline();
-					//System.err.println("Listener was cancelled");
 				}
 			});
 		}
@@ -2227,7 +1667,7 @@ public class QuestionPage extends Activity
 				//int attemptNumber = Util.testAttemptDetails.getAttempts() + 1;
 				int attemptNumber = ((PojoTestAttemptDetails)Util.SubjectTestAttemptDetailsMaps.get(Util.Subject)).getAttempts() + 1;
 				writeSingleIntegerValueToCloud(nodePath,"attempts", attemptNumber);
-				String attemptCountScore = "attempt" + String.valueOf(attemptNumber) + "Score";
+				String attemptCountScore = "attempt" + attemptNumber + "Score";
 				writeSingleIntegerValueToCloud(nodePath, attemptCountScore, correctAnswerCount);
 
 				PojoTestAttemptDetails pojoTestAttemptDetails = (PojoTestAttemptDetails)Util.SubjectTestAttemptDetailsMaps.get(Util.Subject);
@@ -2301,12 +1741,9 @@ public class QuestionPage extends Activity
 	  try
 	  {
 		  FileOutputStream fileOutputStream = getApplicationContext().openFileOutput(fileName, Context.MODE_PRIVATE);
-			
 		  OutputStreamWriter outputStreamWriter = new OutputStreamWriter(fileOutputStream);
 		  BufferedWriter bufferedWriter = new BufferedWriter(outputStreamWriter);
-
           bufferedWriter.write("");
-
           bufferedWriter.close();
 		  outputStreamWriter.close();
 		  fileOutputStream.close();

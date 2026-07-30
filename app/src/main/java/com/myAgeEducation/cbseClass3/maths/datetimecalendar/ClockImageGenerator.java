@@ -4,7 +4,7 @@ import android.graphics.*;
 import com.myAgeEducation.cbseClass3.Util;
 import java.util.Random;
 
-public class ClockGenerator {
+public class ClockImageGenerator {
 
     public static Bitmap generateClock(int hour, int minute, int size, Util.BackgroundTheme theme) {
 

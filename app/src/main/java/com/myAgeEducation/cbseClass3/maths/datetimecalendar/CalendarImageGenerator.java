@@ -9,7 +9,7 @@ import android.graphics.Typeface;
 import java.text.DateFormatSymbols;
 import java.util.Calendar;
 
-public class CalendarGenerator {
+public class CalendarImageGenerator {
 
     private static final int PADDING = 30;
     private static final float MONTH_TEXT_SIZE = 90f;
