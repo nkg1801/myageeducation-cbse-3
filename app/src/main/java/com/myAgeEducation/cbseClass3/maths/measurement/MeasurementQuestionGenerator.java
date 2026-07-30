@@ -1,6 +1,5 @@
 package com.myAgeEducation.cbseClass3.maths.measurement;
-import com.myAgeEducation.cbseClass3.OptionUtil;
-import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.PersonNameUtil;
 import com.myAgeEducation.cbsecommon.Question;
 

@@ -1,7 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.greatestsmallest;
 
-import com.myAgeEducation.cbseClass3.OptionUtil;
-import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;

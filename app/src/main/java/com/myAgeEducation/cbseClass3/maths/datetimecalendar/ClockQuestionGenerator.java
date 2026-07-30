@@ -1,5 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.datetimecalendar;
 
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,12 +44,7 @@ public class ClockQuestionGenerator {
         int twelveHourFormat = clockTime.hour	> 12 ? clockTime.hour - 12 : clockTime.hour;
         String minute = clockTime.minute < 10 ? "0" + clockTime.minute : String.valueOf(clockTime.minute);
         String answer = twelveHourFormat + ":" + minute;
-
-        List<String> options = generateOptions(clockTime);
-        question.setOption1(options.get(0));
-        question.setOption2(options.get(1));
-        question.setOption3(options.get(2));
-        question.setOption4(options.get(3));
+        OptionUtils.setQuestionOptions(question, generateOptions(clockTime));
         question.setAnswer(answer);
         return question;
     }

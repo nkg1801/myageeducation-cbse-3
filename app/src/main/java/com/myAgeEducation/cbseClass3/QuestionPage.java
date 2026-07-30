@@ -94,6 +94,7 @@ import com.myAgeEducation.cbseClass3.maths.subtractions.SubtractionFactQuestionG
 import com.myAgeEducation.cbseClass3.maths.subtractions.SubtractionStoryQuestionGenerator;
 import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeParser;
 import com.myAgeEducation.cbseClass3.maths.utils.ImageCodeType;
+import com.myAgeEducation.cbseClass3.maths.utils.ImageResourceUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.io.BufferedWriter;
@@ -138,9 +139,6 @@ public class QuestionPage extends Activity
   	private int correctAnswerCount;
   	private int questionCount;
   	public int seconds = 0;
-  	public int totalSeconds = 0;
-  	public int minutes = 0;
-  	public int hours = 0;
   	private String isRevision;
   	private final ArrayList<Integer> _usedNumbers = new ArrayList<Integer>();
 	public ArrayList _questionNumbers = new ArrayList();
@@ -161,66 +159,7 @@ public class QuestionPage extends Activity
 	String _lastAttemptTime;
 	String _monthYear;
 	int _scoreSavedIntermediately = 0;
-	private final FractionQuestionGenerator fractionQuestionGenerator = new FractionQuestionGenerator();
-
-	private static final String[] IMAGES = {
-			"thinking_owl",
-			"blue_bird",
-			"kitten",
-			"panda",
-			"tortoise",
-			"puppy",
-			"ant_thinking",
-			"book_thinking",
-			"boy_thinking",
-			"bulb_thinking",
-			"earthworm_thinking",
-			"earth_thinking",
-			"girl_thinking",
-			"grass_hooper_thinking",
-			"honey_bee_thinking",
-			"monkey_thinking",
-			"notepad_thinking",
-			"pencil_thinking",
-			"pencil_thinking_2",
-			"pie_thinking",
-			"plus_thinking",
-			"school_bag_thinking",
-			"slate_thinking",
-			"snail_thinking"
-	};
-
-	private static final String[] MATH_IMAGES = {
-			"thinking_owl",
-			"blue_bird",
-			"kitten",
-			"panda",
-			"tortoise",
-			"puppy",
-			"ant_thinking",
-			"book_thinking",
-			"boy_thinking",
-			"bulb_thinking",
-			"calculator_thinking",
-			"calculator_thinking_2",
-			"divide_thinking",
-			"earthworm_thinking",
-			"girl_thinking",
-			"grass_hooper_thinking",
-			"honey_bee_thinking",
-			"minus_thinking",
-			"monkey_thinking",
-			"multiplication_thinking",
-			"notepad_thinking",
-			"pencil_thinking",
-			"pencil_thinking_2",
-			"pie_thinking",
-			"plus_thinking",
-			"protector_thinking",
-			"school_bag_thinking",
-			"slate_thinking",
-			"snail_thinking"
-	};
+	private static final Random RANDOM = new Random();
 
 	@Override
   	public void onCreate(Bundle savedInstanceState)
@@ -765,13 +704,11 @@ public class QuestionPage extends Activity
 			else {
 				if(Util.Subject.equalsIgnoreCase("maths"))
 				{
-					resourceName = MATH_IMAGES[RANDOM.nextInt(IMAGES.length)];
-					//setImageViewWidth(img, 100);
+					resourceName = ImageResourceUtil.getRandomMathImage();
 				}
 				else
 				{
-					resourceName = IMAGES[RANDOM.nextInt(IMAGES.length)];
-					//setImageViewWidth(img, 300);
+					resourceName = ImageResourceUtil.getRandomImage();
 				}
 			}
 			int resourceIdentifier = getResources().getIdentifier(resourceName, "drawable", getPackageName());
@@ -808,7 +745,6 @@ public class QuestionPage extends Activity
 
 	private void setImageViewWidth(ImageView img, int bitmapWidth)
 	{
-		//int availableWidth = getResources().getDisplayMetrics().widthPixels - 30;
 		int availableWidth =
 				getResources().getDisplayMetrics().widthPixels
 						- (int)(16 * getResources().getDisplayMetrics().density);
@@ -826,7 +762,6 @@ public class QuestionPage extends Activity
 		return new Size(options.outWidth, options.outHeight);
 	}
 
-	private static final Random RANDOM = new Random();
 
 	private void setSupportiveText(String supportiveText)
 	{
@@ -852,7 +787,6 @@ public class QuestionPage extends Activity
 		{
 			((RadioButton)findViewById(R.id.radio_option1)).setText(option1);
 			((RadioButton)findViewById(R.id.radio_option2)).setText(option2);
-
 			findViewById(R.id.radio_option3).setVisibility(View.GONE);
 			findViewById(R.id.radio_option4).setVisibility(View.GONE);
 		}
@@ -1434,48 +1368,6 @@ public class QuestionPage extends Activity
           displayAlertBox("ERROR-5319: " + e.getMessage());
       }
   }
-
-  /*public void addRadioButtonListener(){
-	  RadioButton b = findViewById(R.id.radio_option1);
-	  b.setOnClickListener(v -> {
-          RadioButton b1 = findViewById(R.id.radio_option1);
-          if(b1.isChecked())
-          {
-			radioSelectedButton = findViewById(R.id.radio_option1);
-			WhenAnswerSelected();
-          }
-      });
-	  
-	  b = findViewById(R.id.radio_option2);
-	  b.setOnClickListener(v -> {
-
-          RadioButton b2 = findViewById(R.id.radio_option2);
-          if(b2.isChecked())
-          {
-              radioSelectedButton = findViewById(R.id.radio_option2);
-              WhenAnswerSelected();
-          }
-      });
-	  
-	  b = findViewById(R.id.radio_option3);
-	  b.setOnClickListener(v -> {
-          RadioButton b3 = findViewById(R.id.radio_option3);
-          if(b3.isChecked())
-          {
-              radioSelectedButton = findViewById(R.id.radio_option3);
-			  WhenAnswerSelected();
-          }
-      });
-	  
-	  b = findViewById(R.id.radio_option4);
-	  b.setOnClickListener(v -> {
-          RadioButton b4 = findViewById(R.id.radio_option4);
-          if (b4.isChecked()) {
-              radioSelectedButton = findViewById(R.id.radio_option4);
-              WhenAnswerSelected();
-          }
-      });
-  }*/
 
 	public void addRadioButtonListener() {
 		View.OnClickListener listener = v -> {

@@ -3,7 +3,7 @@ package com.myAgeEducation.cbseClass3.maths.fractions;
 import android.util.Log;
 
 import com.myAgeEducation.cbseClass3.maths.datetimecalendar.ChoiceFractionData;
-import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 import java.util.List;
 import java.util.Random;

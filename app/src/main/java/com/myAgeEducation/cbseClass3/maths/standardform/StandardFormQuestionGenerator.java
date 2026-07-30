@@ -1,8 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.standardform;
 
-import android.util.Log;
-
-import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbsecommon.Question;
 
 import java.util.ArrayList;

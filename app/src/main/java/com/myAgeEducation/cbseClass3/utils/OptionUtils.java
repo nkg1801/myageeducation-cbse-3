@@ -1,6 +1,4 @@
-package com.myAgeEducation.cbseClass3;
-
-import android.util.Log;
+package com.myAgeEducation.cbseClass3.utils;
 
 import com.myAgeEducation.cbsecommon.Question;
 

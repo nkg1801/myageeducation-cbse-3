@@ -24,7 +24,7 @@ public class PersonNameUtil
                     "Madhav", "Manish", "Manjunath", "Manoj", "Mohan", "Mohit",
                     "Nagaraj", "Nand", "Nataraj", "Nilay", "Nitin",
                     "Om", "Omprakash", "Omkar",
-                    "Pavan", "Pradeep", "Prabhu", "Prasanth", "Praveen", "Pronit",
+                    "Pavan", "Peter", "Pradeep", "Prabhu", "Prasanth", "Praveen", "Pronit",
                     "Raghupathi", "Rahul", "Rajat", "Rajeev", "Rajnish", "Ram", "Raman", "Ramesh",   "Ranjeet", "Ravi", "Rohan", "Rupam",
                     "Sachin", "Sai", "Sandeep", "Sanjay", "Sanjeev", "Satya", "Shashi", "Srihari", "Suresh", "Sohan", "Sridhar", "Srikanth", "Sunil",  "Sudeep", "Sumit",
                     "Vasu", "Vijay", "Vikram", "Vinay", "Vinod", "Virat", "Vivaan"
@@ -34,13 +34,14 @@ public class PersonNameUtil
             {
                     "Aditi", "Anika", "Anita", "Anjali", "Anu", "Arushi", "Asha",
                     "Gauri", "Gita", "Geeta",
-                    "Karishma", "Karuna", "Kavya", "Karina",
+                    "Karishma", "Karuna", "Kavya", "Karina", "Kavitha",
                     "Lakshmi",
                     "Manju", "Meena", "Meenu", "Meera", "Megha", "Mihika",
                     "Nandita", "Neha", "Nisha", "Nita", "Neeta",
                     "Pooja", "Poonam", "Preeti", "Priya", "Priyanka",
                     "Rita", "Ritu", "Riya",
-                    "Sanjana", "Sanju", "Saniya", "Shruti", "Simran", "Sita", "Sneha", "Sunita", "Sushma"
+                    "Sanjana", "Sanju", "Saniya", "Shruti", "Simran", "Sita", "Sneha", "Sunita", "Sushma",
+                    "Veena"
             };
 
 
@@ -92,7 +93,6 @@ public class PersonNameUtil
         Collections.shuffle(list);
         return list.subList(0, count).toArray(new String[count]);
     }
-
 
     private PersonNameUtil()
     {

@@ -1,15 +1,12 @@
 package com.myAgeEducation.cbseClass3.maths.shapes;
 
-import android.util.Log;
-
-import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.OptionUtil;
 import com.myAgeEducation.cbsecommon.Question;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Random;
 import java.util.Set;
 
 public class ShapePictureQuestionGenerator

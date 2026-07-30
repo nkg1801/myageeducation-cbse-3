@@ -1,6 +1,6 @@
 package com.myAgeEducation.cbseClass3.maths.divisions.facts;
 
-import com.myAgeEducation.cbseClass3.OptionUtils;
+import com.myAgeEducation.cbseClass3.utils.OptionUtils;
 import com.myAgeEducation.cbseClass3.maths.utils.OptionUtil;
 import com.myAgeEducation.cbsecommon.Question;
 
